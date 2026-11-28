@@ -21,31 +21,25 @@ pip install -r requirements-gpu.txt
 
 Pinned versions matter: `concrete-ml==1.9.0`, `numpy==1.26.4`. Do not upgrade these independently.
 
-FHE device: `PPML_FHE_DEVICE=auto|cpu|cuda`, or `--device` on `run_all_and_report.py` and `compile_screen_fhe.py`. Default `auto` uses CUDA when the GPU Concrete wheel reports available+enabled; otherwise CPU.
+FHE device: `PPML_FHE_DEVICE=auto|cpu|cuda`, or `--device` on `compile_screen_fhe.py`. Default `auto` uses CUDA when the GPU Concrete wheel reports available+enabled; otherwise CPU.
 
 ## Running
 
-**Training / FHE circuit compilation** (run from inside each model directory — scripts use relative paths):
+**Feature-set screen, FHE circuit compilation, and clear inference timing** (run from inside each model directory — scripts use relative paths):
 
 ```bash
-cd cicids2018-kdd-models && PPML_FHE_DEVICE=auto python svd_model.py
+cd cicids2018-kdd-models && python screen_feature_sets.py
+cd cicids2018-kdd-models && python compile_screen_fhe.py --device auto
+cd cicids2018-kdd-models && python time_plaintext_models.py
+
 cd cicunswnb15-models && python screen_feature_sets.py
-cd cicunswnb15-models && python compile_screen_fhe.py
-# CIC-IDS full suite + run_logs/<timestamp>/report.txt from inside that model directory.
-python run_all_and_report.py --device auto
+cd cicunswnb15-models && python compile_screen_fhe.py --device auto
+cd cicunswnb15-models && python time_plaintext_models.py
 ```
 
-**Single-record inference timing:**
+FHE circuit compilation for deeper/larger forests can take hours across a full grid.
 
-```bash
-python cicids2018-kdd-models/best_model_single_record.py
-```
-
-FHE circuit compilation for large models (many estimators / deep trees) can take hours.
-
-The current CIC-IDS-2018 latency step is `cicids2018-kdd-models/qualified_fhe_benchmark.py`. Run it on the dataset machine. The command and pass rule are in `STATUS.md`.
-
-The current CIC-UNSW-NB15 step is `cicunswnb15-models/compile_screen_fhe.py`. Run it on the dataset machine after the feature-set screen. The command and pass rule are in `STATUS.md`.
+Both `cicids2018-kdd-models/` and `cicunswnb15-models/` follow the same three-script pipeline (`FEATURES.md`, `screen_feature_sets.py`, `compile_screen_fhe.py`, `time_plaintext_models.py`). Commands and pass rules are in `STATUS.md`. Superseded CIC-IDS-2018 scripts (`svd_model.py`, `qualified_fhe_benchmark.py`, etc.) live in `cicids2018-kdd-models/legacy/`.
 
 ## Datasets
 
@@ -56,20 +50,18 @@ Datasets are **not** in the repo (`*.csv` is gitignored). They must be downloade
 | `cicids2018-kdd-models/` | CSE-CIC-IDS-2018 | `aws s3 sync --no-sign-request s3://cse-cic-ids2018/ CIC-IDS-2018/` |
 | `cicunswnb15-models/` | CIC-UNSW-NB15 (2024) | `wget -r -np -nd -A "*.csv" http://cicresearch.ca/CICDataset/CIC-UNSW/` |
 
-Training scripts expect data at the working directory (e.g. `CIC-IDS-2018/` folder or `CICFlowMeter_out.csv`).
+Training scripts expect data relative to each model directory (`CIC-IDS-2018/*.csv` in `cicids2018-kdd-models/`, and `dataset/Data.csv` + `dataset/Label.csv` in `cicunswnb15-models/`).
 
 ## Architecture
 
 - No package structure, no tests, no CI, no linter/formatter — each directory is a standalone experiment.
-- `cicids2018-kdd-models/` is a **binary** classifier (benign/attack), training with `TruncatedSVD` at 15, 25, 40, and 100 components (`svd_model.py`, 5-bit quantization).
-- `cicunswnb15-models/` is a **binary** classifier (benign/attack) on CIC-UNSW-NB15. `screen_feature_sets.py` screens the columns in `FEATURES.md`. `compile_screen_fhe.py` compiles those winning forests and times 100 real FHE records.
-- CIC-IDS-2018 uses the 7-feature CICFlowMeter schema: `syn_flag_cnt`, `ack_flag_cnt`, `fin_flag_cnt`, `rst_flag_cnt`, `totlen_fwd_pkts` (numerical) + `protocol`, `dst_port` (categorical). Its preprocessing is `MinMaxScaler` + `OneHotEncoder` → `TruncatedSVD(n_components)` → saved as `.pkl`.
+- `cicids2018-kdd-models/` is a **binary** classifier (benign/attack, `Infilteration` excluded) on CSE-CIC-IDS-2018 (`2,000,000`-row stratified sample, `seed = 0`). `screen_feature_sets.py` screens the 8 feature sets in `FEATURES.md` across trees `2, 3, 4, 5` and depths `2, 3, 4, 5` (`128` shapes) and quantizes winners at `8, 7, 6, 5` bits. `compile_screen_fhe.py` compiles forests and times 100 real FHE records. `time_plaintext_models.py` times clear inference on all `256` quantized models (`5` and `8` bits). `gpu_utils.py` stays at the root of `cicids2018-kdd-models/` and is shared by both model directories.
+- `cicunswnb15-models/` is a **binary** classifier (benign/attack) on CIC-UNSW-NB15 using the same three-script design across trees `3, 4, 5` and depths `3, 4, 5` (`72` shapes).
 
 ## Gotchas
 
-- **CWD matters.** All scripts use relative paths. Run the selected trainer from inside the model directory.
-- **`*.pkl` is gitignored**, but some legacy `.pkl` files were committed before the gitignore rule. Do not assume all preprocessors are in the repo.
-- **`cicids2018-kdd-models/`** trains with `TruncatedSVD` at 15, 25, 40, and 100 components.
-- `cicids2018-kdd-models/best_model_single_record.py` re-reads the CSV and applies the saved preprocessor/SVD on every invocation. This is a known performance issue documented in README TODOs.
-- The `cicunswnb15-models/` label column is `Label` (capital L), while the CIC-IDS-2018 models use `label` (lowercase) after `clean_col_names()`.
+- **CWD matters.** All scripts use relative paths. Run scripts from inside the model directory.
+- **20 GiB RAM cap on CSE-CIC-IDS-2018.** Do not pass `--sample-rows 0`; `screen_feature_sets.py` streams needed columns in chunks and stratified-samples `2,000,000` clean rows by default.
+- **`*.pkl` is gitignored**, and legacy `.pkl`/SVD artifacts belong to the archived scripts in `cicids2018-kdd-models/legacy/`.
+- Raw CSE-CIC-IDS-2018 CSVs use `Label` (with occasional repeated `"Label"` header rows mid-file and `Infilteration` spelling), handled automatically by `cicids2018-kdd-models/screen_feature_sets.py`.
 - `Train.txt` and `Test.txt` at the repo root are legacy KDD Cup 1999 data files — they are **not** used by any current model.

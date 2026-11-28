@@ -1,6 +1,63 @@
 # PPML-5G experiment status
 
-Updated: 2026-11-25
+Updated: 2026-11-28
+
+## CSE-CIC-IDS-2018 feature-set screen, FHE compile, and plaintext timing (refactored)
+
+`cicids2018-kdd-models/` now mirrors the three-script architecture of
+`cicunswnb15-models/` (`screen_feature_sets.py`, `compile_screen_fhe.py`,
+`time_plaintext_models.py`) and widens the forest grid to include `2` trees and
+depth `2`: every tree count in `2, 3, 4, 5` × every depth in `2, 3, 4, 5`
+across `8` feature sets (`128` forest shapes total; `256` quantized clear models
+across `5` and `8` bits). Earlier SVD, anomaly, and logistic-regression scripts
+are archived in `cicids2018-kdd-models/legacy/`, with all completed run folders
+left in place.
+
+Feature sets and protocol (`cicids2018-kdd-models/FEATURES.md`):
+
+- **Scope and sample:** `Infilteration` is excluded per project scope. The ten
+  CSVs in `CIC-IDS-2018/` are streamed in `200,000`-row chunks (`9` columns
+  only), cleaned (`NaN`/`±inf`, repeated headers, negative durations/IATs, and
+  invalid ports removed), and stratified-sampled to `2,000,000` rows at
+  `seed = 0` (`--sample-rows 2000000`; `<= 0` is refused under the `20 GiB` RAM
+  cap), then split `60/20/20` (`1,200,000 / 400,000 / 400,000`) stratified on
+  the `14` scoped label codes. As in `cicunswnb15-models`, this row split is an
+  optimistic screen across all `13` scoped attack families.
+- **Core (`4` behavioral columns, all `log1p`):** `Flow Byts/s`,
+  `TotLen Bwd Pkts`, `Flow Pkts/s`, `Fwd IAT Min`.
+- **Add-ons (`3` header/stack/port columns, all `7` non-empty subsets):**
+  `Fwd Seg Size Min` (`segment`, unchanged), `Init Fwd Win Byts` (`window`,
+  unchanged), `Dst Port` (`port`, `log1p`).
+
+Commands to run on the dataset machine from `cicids2018-kdd-models/`:
+
+```bash
+cd cicids2018-kdd-models
+python screen_feature_sets.py
+python compile_screen_fhe.py --device auto
+python compile_screen_fhe.py --set 2 --bits 5 --device cpu
+python compile_screen_fhe.py --set 4 --bits 5 --device cpu
+python time_plaintext_models.py
+```
+
+`compile_screen_fhe.py` auto-discovers the latest completed
+`screen_runs/<timestamp>/report.txt` when `--source` is omitted:
+
+- `--set 1` (default): the `8` plaintext validation winners, refit at
+  `8, 7, 6, 5` bits (`--bits` overrides the validation bit-width rule).
+- `--set 2`: the best shallow forest (`depth <= 3`) per feature set from
+  `plaintext.csv` beside the source report (requires `--bits`).
+- `--set 3`: every remaining forest in the `128`-model grid not in sets 1 or 2
+  (requires `--bits`).
+- `--set 4`: all `128` forests in the `2..5 × 2..5` grid (requires `--bits`).
+
+Pass rule (matches `cicunswnb15-models/compile_screen_fhe.py`):
+
+- For `--set 1`, refit clear validation and test attack F1 and benign FPR are
+  within `0.001` of the screen report.
+- Clear test attack F1 and FHE simulation attack F1 are `>= 0.70`.
+- Mean FHE inference latency (`server.run` alone, encrypt and decrypt recorded
+  beside it) across `100` shared stratified test records is `<= 0.70` seconds.
 
 ## CIC-UNSW-NB15 feature-set screen
 
@@ -536,9 +593,12 @@ block of the Friday 2018-03-02 capture. Do not repeat this rescore.
 
 ## Next action
 
-None on the CIC-IDS-2018 sample. Cite the sampled test in
-`20261031_170906_440932`. The unsampled run checks those same blocks and
-does not replace that score.
+Run the refactored CIC-IDS-2018 feature-set screen, FHE compile, and plaintext
+timing suite on the dataset machine from `cicids2018-kdd-models/` (see commands
+at the top of this file). For prior known-family LR / anomaly evaluations on the
+disjoint 30-minute block split, cite the completed runs in
+`qualified_fhe_runs/20261031_170906_440932` (scripts archived under
+`cicids2018-kdd-models/legacy/`).
 
 The radio screen finished in
 `netslab-5g-oran-idd/screen_runs/20261107_155459_423954`. No model cleared

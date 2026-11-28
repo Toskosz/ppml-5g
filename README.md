@@ -49,14 +49,12 @@ the relevant starting point — but no labeled attack benchmark exists for those
 | **Year** | 2018 |
 | **Source** | Canadian Institute for Cybersecurity, hosted on AWS S3 |
 | **Info page** | https://www.unb.ca/cic/datasets/ids-2018.html |
-| **Task** | Binary classification: `0` = Benign, `1` = Attack |
-| **Label column** | `label` (after `clean_col_names`); benign value = `'benign'` |
-| **Numerical features** | `syn_cnt`, `ack_cnt`, `fin_cnt`, `rst_cnt`, `tot_l_fw_pkt` |
-| **Categorical features** | `protocol`, `dst_port` |
-| **Preprocessor** | `MinMaxScaler` + `OneHotEncoder` → `TruncatedSVD` at 15, 25, 40, and 100 components |
-| **Saved preprocessor** | `preprocessor_cic_ids_2018.pkl` |
-| **FHE model dirs** | `fhe_model_{n}_estimators_{d}_depth_svd_{15\|25\|40\|100}_components/` |
-| **Attack types** | FTP/SSH BruteForce, DoS (GoldenEye/Slowloris/Hulk), DDoS (LOIC/HOIC), Botnet, Web attacks, Infiltration |
+| **Task** | Binary classification: `0` = Benign, `1` = Anomaly (`Infilteration` excluded per `STATUS.md`) |
+| **Core features (4)** | `Flow Byts/s`, `TotLen Bwd Pkts`, `Flow Pkts/s`, `Fwd IAT Min` (all `log1p`) |
+| **Add-ons (3, all 7 subsets)** | `Fwd Seg Size Min` (raw), `Init Fwd Win Byts` (raw), `Dst Port` (`log1p`) |
+| **Forest grid** | `8` feature sets × trees `2, 3, 4, 5` × depths `2, 3, 4, 5` (`128` shapes), quantized at `8..5` bits |
+| **Scripts** | `screen_feature_sets.py`, `compile_screen_fhe.py`, `time_plaintext_models.py` (legacy scripts in `legacy/`) |
+| **Run outputs** | `screen_runs/<timestamp>/`, `fhe_runs/<timestamp>/`, `plaintext_runs/<timestamp>/` |
 
 **Download:**
 ```bash
@@ -140,36 +138,24 @@ Both should print `True` after installing `requirements-gpu.txt` on a machine wi
 
 ## Running the Models
 
-### Training (compiles FHE circuits)
+Run from inside each model directory (scripts resolve paths relative to CWD):
 
 ```bash
-# cicids2018-kdd-models/ — SVD 15, 25, 40, and 100, n_bits=5 (CWD matters):
-PPML_FHE_DEVICE=auto python svd_model.py           # auto|cpu|cuda
-# cicunswnb15-models/:
-PPML_FHE_DEVICE=auto python svd100_model_fast.py   # auto|cpu|cuda
-PPML_FHE_DEVICE=cuda python svd200_model_fast.py
+# CSE-CIC-IDS-2018 (128 forest shapes: trees 2..5 x depths 2..5 across 8 feature sets)
+cd cicids2018-kdd-models
+python screen_feature_sets.py
+python compile_screen_fhe.py --device auto
+python time_plaintext_models.py
 
-# cicids2018-kdd-models report:
-python run_all_and_report.py --device cuda
-# cicunswnb15-models report:
-python run_all_and_report.py --device cuda --only-fast
+# CIC-UNSW-NB15 (72 forest shapes: trees 3..5 x depths 3..5 across 8 feature sets)
+cd ../cicunswnb15-models
+python screen_feature_sets.py
+python compile_screen_fhe.py --device auto
+python time_plaintext_models.py
 ```
-
-Data files must be in the working directory as listed above
-(`CIC-IDS-2018/` / `CIC-IDS-2018-Combined.csv`, or `CICFlowMeter_out.csv`).
 
 FHE circuits compiled with `device='cuda'` require the GPU Concrete runtime at inference time.
 Each saved model directory gets an `fhe_device.txt` marker (`cpu` or `cuda`).
-
-### Single-record inference timing
-
-```bash
-# From each model directory:
-python best_model_single_record.py      # cicids2018-kdd-models/
-python single_record_inference.py       # cicunswnb15-models/
-```
-
-These scripts measure per-record plaintext and FHE encrypt/inference/decrypt latency.
 
 ---
 
