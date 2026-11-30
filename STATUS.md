@@ -37,6 +37,7 @@ python screen_feature_sets.py
 python compile_screen_fhe.py --device auto
 python compile_screen_fhe.py --set 2 --bits 5 --device cpu
 python compile_screen_fhe.py --set 4 --bits 5 --device cpu
+python compile_screen_fhe.py --set 5 --bits 5 --device cpu
 python time_plaintext_models.py
 ```
 
@@ -50,6 +51,9 @@ python time_plaintext_models.py
 - `--set 3`: every remaining forest in the `128`-model grid not in sets 1 or 2
   (requires `--bits`).
 - `--set 4`: all `128` forests in the `2..5 × 2..5` grid (requires `--bits`).
+- `--set 5`: the `8` plaintext validation winners plus latency-feasible
+  candidates from `plaintext.csv` (`attack_f1 >= 0.70` and
+  `trees * 2**depth <= 32` leaves, deduplicated; requires `--bits`).
 
 Pass rule (matches `cicunswnb15-models/compile_screen_fhe.py`):
 

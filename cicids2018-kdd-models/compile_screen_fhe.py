@@ -78,13 +78,16 @@ BIT_WIDTHS = (8, 7, 6, 5)
 BEST_SHALLOW = "best_shallow"
 REMAINING = "remaining"
 ALL = "all"
+WINNERS_AND_FEASIBLE = "winners_and_feasible"
 FROM_SHAPE = "from"
 SHALLOW_MAX_DEPTH = 3
+FEASIBLE_MAX_LEAVES = 32
 MODEL_SETS: dict[int, tuple[str, tuple | str | None]] = {
     1: ("validation winners", None),
     2: (f"best depth <= {SHALLOW_MAX_DEPTH} per feature set", BEST_SHALLOW),
     3: ("remaining forests in the 128-model grid", REMAINING),
     4: ("all 128 forests", ALL),
+    5: ("validation winners and latency-feasible candidates", WINNERS_AND_FEASIBLE),
 }
 TARGET_F1 = 0.70
 MAX_INFERENCE_S = 0.70
@@ -238,6 +241,43 @@ def best_shallow_shapes(source_report: Path, max_depth: int = SHALLOW_MAX_DEPTH)
         (name, int(chosen[name]["n_estimators"]), int(chosen[name]["max_depth"]))
         for name in FEATURE_SETS
     )
+
+
+def winners_and_feasible_shapes(
+    winners: list[dict],
+    source_report: Path,
+    max_leaves: int = FEASIBLE_MAX_LEAVES,
+    min_f1: float = TARGET_F1,
+) -> tuple[tuple[str, int, int], ...]:
+    """Validation winners plus shapes with validation F1 >= min_f1 and trees * 2**depth <= max_leaves."""
+    plaintext_csv = source_report.parent / "plaintext.csv"
+    if not plaintext_csv.is_file():
+        raise SystemExit(
+            f"--set 5 needs {plaintext_csv} beside {source_report} to filter feasible candidates"
+        )
+    selected: list[tuple[str, int, int]] = [
+        (str(row["feature_set"]), int(row["trees"]), int(row["depth"]))
+        for row in winners
+    ]
+    seen = set(selected)
+    feasible: list[tuple[str, int, int]] = []
+    feature_order = {name: idx for idx, name in enumerate(FEATURE_SETS)}
+    with plaintext_csv.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("phase") != "plaintext" or row.get("split") != "validation" or row.get("error"):
+                continue
+            if float(row["attack_f1"]) < min_f1:
+                continue
+            trees = int(row["n_estimators"])
+            depth = int(row["max_depth"])
+            if trees * (1 << depth) > max_leaves:
+                continue
+            shape = (str(row["feature_set"]), trees, depth)
+            if shape not in seen:
+                seen.add(shape)
+                feasible.append(shape)
+    feasible.sort(key=lambda s: (feature_order.get(s[0], len(FEATURE_SETS)), s[1], s[2]))
+    return tuple(selected + feasible)
 
 
 def remaining_shapes(
@@ -1124,7 +1164,9 @@ def parse_args() -> argparse.Namespace:
             "Which model set to compile. 1 is the validation winners (8). "
             "Set 2 is the best depth<=3 forest per feature set (8). "
             "Set 3 is the remaining forests in the 128-model grid. "
-            "Set 4 is all 128 forests. Explicit sets require --bits."
+            "Set 4 is all 128 forests. "
+            "Set 5 is the validation winners plus latency-feasible candidates (F1 >= 0.70 "
+            f"and trees * 2**depth <= {FEASIBLE_MAX_LEAVES} leaves). Explicit sets require --bits."
         ),
     )
     parser.add_argument("--only", nargs="+", choices=FEATURE_SETS, default=None)
@@ -1188,6 +1230,8 @@ def main() -> None:
             raise SystemExit(
                 f"--set 4 resolved to {len(shapes)} forests, expected {expected_grid_size}"
             )
+    elif shapes == WINNERS_AND_FEASIBLE:
+        shapes = winners_and_feasible_shapes(winners, source)
     elif isinstance(shapes, tuple) and shapes and shapes[0] == FROM_SHAPE:
         start = (str(shapes[1]), int(shapes[2]), int(shapes[3]))
         shapes = shapes_from(start, screen.TREES, screen.DEPTHS)
