@@ -1,0 +1,382 @@
+CSE-CIC-IDS-2018 FHE compile
+source=screen_runs/20261128_135323_012712/report.txt
+seed=0 sample_rows=2000000 device=cpu p_error=0.01
+train/validation/test=1200000/400000/400000. The split is the screen's 60/20/20 stratified row split (Infilteration excluded).
+Flows from the same capture day/session can sit on both sides, so these scores are an optimistic screen.
+Models: set 5, validation winners and latency-feasible candidates. Bit width: 5 bits on every matrix.
+Clear scores are a new fit at the same seed and shape, predict(..., fhe='disable').
+Simulation scores every test row with fhe='simulate'.
+Inference latency is the mean of the inference phase on 100 shared test records. Encrypt, decrypt, and their sum are recorded beside it. Key generation is outside both means.
+Set 5 shapes that are not quantized winners in the source report are not checked against it. A model passes when clear and simulation F1 are >= 0.70 and mean inference latency is <= 0.70s.
+Simulation minus clear, on the same rows, is printed for attack F1 and benign FPR. That difference does not change the gate.
+Real-FHE label mismatches on the timed records are printed. They do not change the gate.
+
+A star marks the compiled bit width.
+
+core  trees=4 depth=5 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min
+  validation rule chose 8 bits; this run compiled 5
+  * q5 clear validation f1=0.7453 fpr=0.1090  test f1=0.7456 fpr=0.1091 precision=0.6221 recall=0.9303
+  clear test recalls Bot=0.978 DoS_Slowloris=0.309 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.133 BruteForce_XSS=0.000 SQL_Injection=0.500
+  screen test recalls Bot=0.978 DoS_Slowloris=0.309 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.133 BruteForce_XSS=0.000 SQL_Injection=0.500
+  simulation rows=400000 f1=0.7559 fpr=0.0925 precision=0.6522 recall=0.8986  clear-on-same-rows f1=0.7456 fpr=0.1091  disagree=11731/400000
+  simulation minus clear: f1=+0.0103 fpr=-0.0166
+  simulation recalls Bot=0.958 DoS_Slowloris=0.313 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.133 BruteForce_XSS=0.000 SQL_Injection=0.500
+  compile_seconds=762.0
+  mean inference of 100 records=2.957104s std=0.082094s (encrypt and decrypt excluded)
+  mean encrypt=0.003231s std=0.000043s  mean decrypt=0.001467s std=0.000052s  mean end-to-end=2.961801s std=0.082137s
+  keygen_seconds=1.8208 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 2.9571s is above 0.70s
+
+core+segment  trees=2 depth=5 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min
+  validation rule chose 8 bits; this run compiled 5
+  * q5 clear validation f1=0.7517 fpr=0.1178  test f1=0.7530 fpr=0.1170 precision=0.6155 recall=0.9695
+  clear test recalls Bot=0.978 DoS_Slowloris=0.309 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.500
+  screen test recalls Bot=0.978 DoS_Slowloris=0.309 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.500
+  simulation rows=400000 f1=0.7240 fpr=0.1079 precision=0.6129 recall=0.8843  clear-on-same-rows f1=0.7530 fpr=0.1170  disagree=14424/400000
+  simulation minus clear: f1=-0.0290 fpr=-0.0091
+  simulation recalls Bot=0.871 DoS_Slowloris=0.324 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.133 BruteForce_XSS=0.000 SQL_Injection=0.500
+  compile_seconds=752.6
+  mean inference of 100 records=1.884945s std=0.074930s (encrypt and decrypt excluded)
+  mean encrypt=0.003508s std=0.000037s  mean decrypt=0.001447s std=0.000040s  mean end-to-end=1.889900s std=0.074974s
+  keygen_seconds=1.9593 (once, outside both means)
+  real-fhe label disagreements=7/100
+  mean inference 1.8849s is above 0.70s
+
+core+window  trees=2 depth=5 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Init Fwd Win Byts
+  validation rule chose 6 bits; this run compiled 5
+  * q5 clear validation f1=0.7155 fpr=0.1461  test f1=0.7147 fpr=0.1471 precision=0.5626 recall=0.9797
+  clear test recalls Bot=0.994 DoS_Slowloris=0.215 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.133 BruteForce_XSS=0.000 SQL_Injection=0.000
+  screen test recalls Bot=0.994 DoS_Slowloris=0.215 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.133 BruteForce_XSS=0.000 SQL_Injection=0.000
+  simulation rows=400000 f1=0.6855 fpr=0.1367 precision=0.5572 recall=0.8905  clear-on-same-rows f1=0.7147 fpr=0.1471  disagree=15942/400000
+  simulation minus clear: f1=-0.0292 fpr=-0.0104
+  simulation recalls Bot=0.892 DoS_Slowloris=0.204 DDoS_LOIC_UDP=0.023 BruteForce_Web=0.133 BruteForce_XSS=0.000 SQL_Injection=0.000
+  compile_seconds=752.7
+  mean inference of 100 records=1.801850s std=0.064524s (encrypt and decrypt excluded)
+  mean encrypt=0.003425s std=0.000046s  mean decrypt=0.001395s std=0.000043s  mean end-to-end=1.806670s std=0.064547s
+  keygen_seconds=1.8378 (once, outside both means)
+  real-fhe label disagreements=7/100
+  simulation F1 0.6855 is below 0.70
+  mean inference 1.8018s is above 0.70s
+
+core+port  trees=2 depth=5 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Dst Port
+  validation rule chose 8 bits; this run compiled 5
+  * q5 clear validation f1=0.8831 fpr=0.0474  test f1=0.8847 fpr=0.0466 precision=0.8031 recall=0.9848
+  clear test recalls Bot=0.983 DoS_Slowloris=0.407 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.333 BruteForce_XSS=0.333 SQL_Injection=1.000
+  screen test recalls Bot=0.983 DoS_Slowloris=0.407 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.333 BruteForce_XSS=0.333 SQL_Injection=1.000
+  simulation rows=400000 f1=0.8335 fpr=0.0459 precision=0.7881 recall=0.8845  clear-on-same-rows f1=0.8847 fpr=0.0466  disagree=10112/400000
+  simulation minus clear: f1=-0.0512 fpr=-0.0007
+  simulation recalls Bot=0.898 DoS_Slowloris=0.378 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.267 BruteForce_XSS=0.333 SQL_Injection=1.000
+  compile_seconds=744.6
+  mean inference of 100 records=1.548187s std=0.062899s (encrypt and decrypt excluded)
+  mean encrypt=0.003433s std=0.000173s  mean decrypt=0.001344s std=0.000093s  mean end-to-end=1.552963s std=0.062924s
+  keygen_seconds=1.8638 (once, outside both means)
+  real-fhe label disagreements=3/100
+  mean inference 1.5482s is above 0.70s
+
+core+segment+window  trees=2 depth=5 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min, Init Fwd Win Byts
+  validation rule chose 8 bits; this run compiled 5
+  * q5 clear validation f1=0.7251 fpr=0.1382  test f1=0.7249 fpr=0.1386 precision=0.5764 recall=0.9765
+  clear test recalls Bot=0.941 DoS_Slowloris=0.418 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.000
+  screen test recalls Bot=0.941 DoS_Slowloris=0.418 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.000
+  simulation rows=400000 f1=0.7096 fpr=0.1198 precision=0.5896 recall=0.8909  clear-on-same-rows f1=0.7249 fpr=0.1386  disagree=15341/400000
+  simulation minus clear: f1=-0.0153 fpr=-0.0189
+  simulation recalls Bot=0.841 DoS_Slowloris=0.393 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.000
+  compile_seconds=748.5
+  mean inference of 100 records=1.891004s std=0.062174s (encrypt and decrypt excluded)
+  mean encrypt=0.003521s std=0.000051s  mean decrypt=0.001356s std=0.000051s  mean end-to-end=1.895881s std=0.062204s
+  keygen_seconds=1.8430 (once, outside both means)
+  real-fhe label disagreements=2/100
+  mean inference 1.8910s is above 0.70s
+
+core+segment+port  trees=2 depth=5 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min, Dst Port
+  validation rule chose 8 bits; this run compiled 5
+  * q5 clear validation f1=0.8877 fpr=0.0475  test f1=0.8894 fpr=0.0467 precision=0.8045 recall=0.9944
+  clear test recalls Bot=0.983 DoS_Slowloris=1.000 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.333 BruteForce_XSS=0.333 SQL_Injection=1.000
+  screen test recalls Bot=0.983 DoS_Slowloris=1.000 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.333 BruteForce_XSS=0.333 SQL_Injection=1.000
+  simulation rows=400000 f1=0.8399 fpr=0.0473 precision=0.7863 recall=0.9013  clear-on-same-rows f1=0.8894 fpr=0.0467  disagree=9813/400000
+  simulation minus clear: f1=-0.0495 fpr=+0.0006
+  simulation recalls Bot=0.901 DoS_Slowloris=0.953 DDoS_LOIC_UDP=0.070 BruteForce_Web=0.400 BruteForce_XSS=0.333 SQL_Injection=0.500
+  compile_seconds=753.3
+  mean inference of 100 records=1.483565s std=0.060357s (encrypt and decrypt excluded)
+  mean encrypt=0.003575s std=0.000208s  mean decrypt=0.001449s std=0.000095s  mean end-to-end=1.488590s std=0.060388s
+  keygen_seconds=1.8101 (once, outside both means)
+  real-fhe label disagreements=3/100
+  mean inference 1.4836s is above 0.70s
+
+core+window+port  trees=4 depth=5 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Init Fwd Win Byts, Dst Port
+  validation rule chose 8 bits; this run compiled 5
+  * q5 clear validation f1=0.8806 fpr=0.0502  test f1=0.8824 fpr=0.0493 precision=0.7951 recall=0.9912
+  clear test recalls Bot=0.983 DoS_Slowloris=0.895 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  screen test recalls Bot=0.983 DoS_Slowloris=0.895 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.8753 fpr=0.0490 precision=0.7937 recall=0.9757  clear-on-same-rows f1=0.8824 fpr=0.0493  disagree=1688/400000
+  simulation minus clear: f1=-0.0070 fpr=-0.0004
+  simulation recalls Bot=0.959 DoS_Slowloris=0.887 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  compile_seconds=754.5
+  mean inference of 100 records=3.137978s std=0.081935s (encrypt and decrypt excluded)
+  mean encrypt=0.003564s std=0.000341s  mean decrypt=0.001462s std=0.000056s  mean end-to-end=3.143004s std=0.081983s
+  keygen_seconds=1.8417 (once, outside both means)
+  real-fhe label disagreements=1/100
+  mean inference 3.1380s is above 0.70s
+
+core+segment+window+port  trees=4 depth=5 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min, Init Fwd Win Byts, Dst Port
+  validation rule chose 8 bits; this run compiled 5
+  * q5 clear validation f1=0.8809 fpr=0.0500  test f1=0.8827 fpr=0.0492 precision=0.7956 recall=0.9912
+  clear test recalls Bot=0.983 DoS_Slowloris=0.895 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  screen test recalls Bot=0.983 DoS_Slowloris=0.895 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.8750 fpr=0.0485 precision=0.7950 recall=0.9729  clear-on-same-rows f1=0.8827 fpr=0.0492  disagree=1827/400000
+  simulation minus clear: f1=-0.0077 fpr=-0.0007
+  simulation recalls Bot=0.957 DoS_Slowloris=0.880 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  compile_seconds=753.6
+  mean inference of 100 records=3.137026s std=0.079171s (encrypt and decrypt excluded)
+  mean encrypt=0.003886s std=0.000520s  mean decrypt=0.001773s std=0.000766s  mean end-to-end=3.142685s std=0.079241s
+  keygen_seconds=1.9481 (once, outside both means)
+  real-fhe label disagreements=7/100
+  mean inference 3.1370s is above 0.70s
+
+core  trees=2 depth=4 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min
+  * q5 clear validation f1=0.7224 fpr=0.0952  test f1=0.7229 fpr=0.0947 precision=0.6324 recall=0.8435
+  clear test recalls Bot=0.983 DoS_Slowloris=0.898 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.400 BruteForce_XSS=0.000 SQL_Injection=0.000
+  simulation rows=400000 f1=0.6953 fpr=0.1039 precision=0.6037 recall=0.8196  clear-on-same-rows f1=0.7229 fpr=0.0947  disagree=9687/400000
+  simulation minus clear: f1=-0.0276 fpr=+0.0092
+  simulation recalls Bot=0.917 DoS_Slowloris=0.833 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.400 BruteForce_XSS=0.000 SQL_Injection=0.000
+  compile_seconds=746.1
+  mean inference of 100 records=0.974319s std=0.069803s (encrypt and decrypt excluded)
+  mean encrypt=0.003435s std=0.000125s  mean decrypt=0.001514s std=0.000104s  mean end-to-end=0.979267s std=0.069842s
+  keygen_seconds=1.8043 (once, outside both means)
+  real-fhe label disagreements=5/100
+  simulation F1 0.6953 is below 0.70
+  mean inference 0.9743s is above 0.70s
+
+core+segment  trees=2 depth=3 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min
+  * q5 clear validation f1=0.5958 fpr=0.2331  test f1=0.5971 fpr=0.2324 precision=0.4380 recall=0.9376
+  clear test recalls Bot=0.503 DoS_Slowloris=0.418 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.500
+  simulation rows=400000 f1=0.5932 fpr=0.2152 precision=0.4445 recall=0.8915  clear-on-same-rows f1=0.5971 fpr=0.2324  disagree=10362/400000
+  simulation minus clear: f1=-0.0038 fpr=-0.0172
+  simulation recalls Bot=0.485 DoS_Slowloris=0.404 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.500
+  compile_seconds=746.5
+  mean inference of 100 records=0.491283s std=0.052723s (encrypt and decrypt excluded)
+  mean encrypt=0.003426s std=0.000198s  mean decrypt=0.001418s std=0.000112s  mean end-to-end=0.496126s std=0.052755s
+  keygen_seconds=1.5134 (once, outside both means)
+  real-fhe label disagreements=2/100
+  clear test F1 0.5971 is below 0.70
+  simulation F1 0.5932 is below 0.70
+
+core+segment  trees=2 depth=4 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min
+  * q5 clear validation f1=0.7482 fpr=0.0866  test f1=0.7491 fpr=0.0856 precision=0.6610 recall=0.8643
+  clear test recalls Bot=0.983 DoS_Slowloris=0.716 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.400 BruteForce_XSS=0.000 SQL_Injection=0.000
+  simulation rows=400000 f1=0.7222 fpr=0.0906 precision=0.6390 recall=0.8303  clear-on-same-rows f1=0.7491 fpr=0.0856  disagree=8977/400000
+  simulation minus clear: f1=-0.0269 fpr=+0.0050
+  simulation recalls Bot=0.894 DoS_Slowloris=0.640 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.267 BruteForce_XSS=0.000 SQL_Injection=0.000
+  compile_seconds=741.5
+  mean inference of 100 records=0.968000s std=0.058620s (encrypt and decrypt excluded)
+  mean encrypt=0.003463s std=0.000336s  mean decrypt=0.001409s std=0.000230s  mean end-to-end=0.972871s std=0.058665s
+  keygen_seconds=1.7103 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 0.9680s is above 0.70s
+
+core+segment  trees=3 depth=3 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min
+  * q5 clear validation f1=0.5958 fpr=0.2331  test f1=0.5971 fpr=0.2324 precision=0.4380 recall=0.9376
+  clear test recalls Bot=0.503 DoS_Slowloris=0.418 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.500
+  simulation rows=400000 f1=0.6050 fpr=0.2076 precision=0.4556 recall=0.8998  clear-on-same-rows f1=0.5971 fpr=0.2324  disagree=11082/400000
+  simulation minus clear: f1=+0.0079 fpr=-0.0248
+  simulation recalls Bot=0.500 DoS_Slowloris=0.418 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.000
+  compile_seconds=749.9
+  mean inference of 100 records=0.693569s std=0.053606s (encrypt and decrypt excluded)
+  mean encrypt=0.003572s std=0.000585s  mean decrypt=0.001603s std=0.000433s  mean end-to-end=0.698744s std=0.053660s
+  keygen_seconds=1.5164 (once, outside both means)
+  real-fhe label disagreements=2/100
+  clear test F1 0.5971 is below 0.70
+  simulation F1 0.6050 is below 0.70
+
+core+segment  trees=4 depth=3 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min
+  * q5 clear validation f1=0.5958 fpr=0.2331  test f1=0.5971 fpr=0.2324 precision=0.4380 recall=0.9376
+  clear test recalls Bot=0.503 DoS_Slowloris=0.418 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.500
+  simulation rows=400000 f1=0.6060 fpr=0.2054 precision=0.4576 recall=0.8971  clear-on-same-rows f1=0.5971 fpr=0.2324  disagree=11750/400000
+  simulation minus clear: f1=+0.0090 fpr=-0.0270
+  simulation recalls Bot=0.500 DoS_Slowloris=0.418 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.500
+  compile_seconds=745.0
+  mean inference of 100 records=0.830700s std=0.055071s (encrypt and decrypt excluded)
+  mean encrypt=0.003438s std=0.000067s  mean decrypt=0.001531s std=0.000089s  mean end-to-end=0.835669s std=0.055145s
+  keygen_seconds=1.5345 (once, outside both means)
+  real-fhe label disagreements=4/100
+  clear test F1 0.5971 is below 0.70
+  simulation F1 0.6060 is below 0.70
+  mean inference 0.8307s is above 0.70s
+
+core+window  trees=2 depth=4 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Init Fwd Win Byts
+  * q5 clear validation f1=0.7412 fpr=0.0846  test f1=0.7414 fpr=0.0845 precision=0.6593 recall=0.8468
+  clear test recalls Bot=0.989 DoS_Slowloris=0.407 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.000
+  simulation rows=400000 f1=0.7028 fpr=0.0976 precision=0.6174 recall=0.8156  clear-on-same-rows f1=0.7414 fpr=0.0845  disagree=11599/400000
+  simulation minus clear: f1=-0.0386 fpr=+0.0131
+  simulation recalls Bot=0.933 DoS_Slowloris=0.415 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.133 BruteForce_XSS=0.167 SQL_Injection=0.000
+  compile_seconds=745.4
+  mean inference of 100 records=0.981008s std=0.074767s (encrypt and decrypt excluded)
+  mean encrypt=0.003585s std=0.000487s  mean decrypt=0.001528s std=0.000154s  mean end-to-end=0.986121s std=0.074830s
+  keygen_seconds=1.8080 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 0.9810s is above 0.70s
+
+core+port  trees=2 depth=3 bits=5  device=cpu  gate=PASS
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Dst Port
+  * q5 clear validation f1=0.7382 fpr=0.1145  test f1=0.7403 fpr=0.1137 precision=0.6133 recall=0.9336
+  clear test recalls Bot=0.504 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7152 fpr=0.1057 precision=0.6114 recall=0.8614  clear-on-same-rows f1=0.7403 fpr=0.1137  disagree=8419/400000
+  simulation minus clear: f1=-0.0251 fpr=-0.0080
+  simulation recalls Bot=0.484 DoS_Slowloris=0.182 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=0.500
+  compile_seconds=740.6
+  mean inference of 100 records=0.484242s std=0.052825s (encrypt and decrypt excluded)
+  mean encrypt=0.003413s std=0.000099s  mean decrypt=0.001410s std=0.000071s  mean end-to-end=0.489066s std=0.052850s
+  keygen_seconds=1.5172 (once, outside both means)
+  real-fhe label disagreements=2/100
+
+core+port  trees=2 depth=4 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Dst Port
+  * q5 clear validation f1=0.7816 fpr=0.1035  test f1=0.7822 fpr=0.1031 precision=0.6486 recall=0.9850
+  clear test recalls Bot=0.983 DoS_Slowloris=0.407 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7541 fpr=0.1012 precision=0.6377 recall=0.9226  clear-on-same-rows f1=0.7822 fpr=0.1031  disagree=9761/400000
+  simulation minus clear: f1=-0.0280 fpr=-0.0018
+  simulation recalls Bot=0.900 DoS_Slowloris=0.418 DDoS_LOIC_UDP=0.023 BruteForce_Web=0.333 BruteForce_XSS=0.833 SQL_Injection=0.500
+  compile_seconds=745.3
+  mean inference of 100 records=0.876876s std=0.059655s (encrypt and decrypt excluded)
+  mean encrypt=0.003515s std=0.000453s  mean decrypt=0.001487s std=0.000262s  mean end-to-end=0.881878s std=0.059676s
+  keygen_seconds=1.7105 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 0.8769s is above 0.70s
+
+core+port  trees=3 depth=3 bits=5  device=cpu  gate=PASS
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Dst Port
+  * q5 clear validation f1=0.7382 fpr=0.1145  test f1=0.7403 fpr=0.1137 precision=0.6133 recall=0.9336
+  clear test recalls Bot=0.504 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7354 fpr=0.1131 precision=0.6116 recall=0.9220  clear-on-same-rows f1=0.7403 fpr=0.1137  disagree=1860/400000
+  simulation minus clear: f1=-0.0049 fpr=-0.0006
+  simulation recalls Bot=0.512 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  compile_seconds=751.5
+  mean inference of 100 records=0.680883s std=0.065016s (encrypt and decrypt excluded)
+  mean encrypt=0.003413s std=0.000130s  mean decrypt=0.001501s std=0.000080s  mean end-to-end=0.685796s std=0.065092s
+  keygen_seconds=1.5908 (once, outside both means)
+  real-fhe label disagreements=4/100
+
+core+port  trees=4 depth=3 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Dst Port
+  * q5 clear validation f1=0.7382 fpr=0.1145  test f1=0.7403 fpr=0.1137 precision=0.6133 recall=0.9336
+  clear test recalls Bot=0.504 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7377 fpr=0.1128 precision=0.6132 recall=0.9256  clear-on-same-rows f1=0.7403 fpr=0.1137  disagree=1120/400000
+  simulation minus clear: f1=-0.0026 fpr=-0.0009
+  simulation recalls Bot=0.511 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  compile_seconds=749.5
+  mean inference of 100 records=0.828289s std=0.054969s (encrypt and decrypt excluded)
+  mean encrypt=0.003460s std=0.000334s  mean decrypt=0.001586s std=0.000202s  mean end-to-end=0.833334s std=0.055034s
+  keygen_seconds=1.5119 (once, outside both means)
+  real-fhe label disagreements=2/100
+  mean inference 0.8283s is above 0.70s
+
+core+segment+window  trees=2 depth=4 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min, Init Fwd Win Byts
+  * q5 clear validation f1=0.7694 fpr=0.0750  test f1=0.7698 fpr=0.0745 precision=0.6921 recall=0.8673
+  clear test recalls Bot=0.989 DoS_Slowloris=0.225 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.000
+  simulation rows=400000 f1=0.7354 fpr=0.0777 precision=0.6697 recall=0.8154  clear-on-same-rows f1=0.7698 fpr=0.0745  disagree=8630/400000
+  simulation minus clear: f1=-0.0345 fpr=+0.0032
+  simulation recalls Bot=0.901 DoS_Slowloris=0.265 DDoS_LOIC_UDP=0.023 BruteForce_Web=0.200 BruteForce_XSS=0.000 SQL_Injection=0.000
+  compile_seconds=749.0
+  mean inference of 100 records=0.965850s std=0.059461s (encrypt and decrypt excluded)
+  mean encrypt=0.003576s std=0.000259s  mean decrypt=0.001410s std=0.000142s  mean end-to-end=0.970836s std=0.059497s
+  keygen_seconds=1.7148 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 0.9659s is above 0.70s
+
+core+segment+port  trees=2 depth=3 bits=5  device=cpu  gate=PASS
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min, Dst Port
+  * q5 clear validation f1=0.7382 fpr=0.1145  test f1=0.7403 fpr=0.1137 precision=0.6133 recall=0.9336
+  clear test recalls Bot=0.504 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7143 fpr=0.1055 precision=0.6113 recall=0.8591  clear-on-same-rows f1=0.7403 fpr=0.1137  disagree=8561/400000
+  simulation minus clear: f1=-0.0260 fpr=-0.0082
+  simulation recalls Bot=0.478 DoS_Slowloris=0.167 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.400 BruteForce_XSS=1.000 SQL_Injection=1.000
+  compile_seconds=745.3
+  mean inference of 100 records=0.484633s std=0.051647s (encrypt and decrypt excluded)
+  mean encrypt=0.003621s std=0.000401s  mean decrypt=0.001442s std=0.000143s  mean end-to-end=0.489697s std=0.051942s
+  keygen_seconds=1.5128 (once, outside both means)
+  real-fhe label disagreements=6/100
+
+core+segment+port  trees=2 depth=4 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min, Dst Port
+  * q5 clear validation f1=0.7834 fpr=0.1041  test f1=0.7842 fpr=0.1036 precision=0.6488 recall=0.9911
+  clear test recalls Bot=0.983 DoS_Slowloris=0.989 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7634 fpr=0.1012 precision=0.6424 recall=0.9407  clear-on-same-rows f1=0.7842 fpr=0.1036  disagree=8681/400000
+  simulation minus clear: f1=-0.0208 fpr=-0.0025
+  simulation recalls Bot=0.894 DoS_Slowloris=0.945 DDoS_LOIC_UDP=0.023 BruteForce_Web=0.467 BruteForce_XSS=0.833 SQL_Injection=1.000
+  compile_seconds=744.5
+  mean inference of 100 records=0.911233s std=0.069876s (encrypt and decrypt excluded)
+  mean encrypt=0.003695s std=0.000170s  mean decrypt=0.001627s std=0.000153s  mean end-to-end=0.916556s std=0.069991s
+  keygen_seconds=1.8208 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 0.9112s is above 0.70s
+
+core+segment+port  trees=3 depth=3 bits=5  device=cpu  gate=PASS
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min, Dst Port
+  * q5 clear validation f1=0.7382 fpr=0.1145  test f1=0.7403 fpr=0.1137 precision=0.6133 recall=0.9336
+  clear test recalls Bot=0.504 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7348 fpr=0.1135 precision=0.6107 recall=0.9220  clear-on-same-rows f1=0.7403 fpr=0.1137  disagree=1874/400000
+  simulation minus clear: f1=-0.0055 fpr=-0.0002
+  simulation recalls Bot=0.514 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  compile_seconds=749.1
+  mean inference of 100 records=0.682297s std=0.051990s (encrypt and decrypt excluded)
+  mean encrypt=0.003571s std=0.000454s  mean decrypt=0.001488s std=0.000076s  mean end-to-end=0.687356s std=0.052048s
+  keygen_seconds=1.5139 (once, outside both means)
+  real-fhe label disagreements=2/100
+
+core+segment+port  trees=4 depth=3 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min, Dst Port
+  * q5 clear validation f1=0.7382 fpr=0.1145  test f1=0.7403 fpr=0.1137 precision=0.6133 recall=0.9336
+  clear test recalls Bot=0.504 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7374 fpr=0.1130 precision=0.6128 recall=0.9256  clear-on-same-rows f1=0.7403 fpr=0.1137  disagree=1106/400000
+  simulation minus clear: f1=-0.0029 fpr=-0.0007
+  simulation recalls Bot=0.513 DoS_Slowloris=0.193 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  compile_seconds=751.0
+  mean inference of 100 records=0.822184s std=0.053360s (encrypt and decrypt excluded)
+  mean encrypt=0.003630s std=0.000439s  mean decrypt=0.001608s std=0.000232s  mean end-to-end=0.827422s std=0.053416s
+  keygen_seconds=1.5133 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 0.8222s is above 0.70s
+
+core+window+port  trees=2 depth=4 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Init Fwd Win Byts, Dst Port
+  * q5 clear validation f1=0.7555 fpr=0.1214  test f1=0.7566 fpr=0.1206 precision=0.6128 recall=0.9886
+  clear test recalls Bot=0.984 DoS_Slowloris=0.407 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7316 fpr=0.1203 precision=0.6004 recall=0.9361  clear-on-same-rows f1=0.7566 fpr=0.1206  disagree=9397/400000
+  simulation minus clear: f1=-0.0251 fpr=-0.0003
+  simulation recalls Bot=0.867 DoS_Slowloris=0.422 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  compile_seconds=745.3
+  mean inference of 100 records=0.954623s std=0.059101s (encrypt and decrypt excluded)
+  mean encrypt=0.003588s std=0.000270s  mean decrypt=0.001416s std=0.000132s  mean end-to-end=0.959627s std=0.059129s
+  keygen_seconds=1.7040 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 0.9546s is above 0.70s
+
+core+segment+window+port  trees=2 depth=4 bits=5  device=cpu  gate=FAIL
+  columns: Flow Byts/s, TotLen Bwd Pkts, Flow Pkts/s, Fwd IAT Min, Fwd Seg Size Min, Init Fwd Win Byts, Dst Port
+  * q5 clear validation f1=0.7555 fpr=0.1214  test f1=0.7566 fpr=0.1206 precision=0.6128 recall=0.9886
+  clear test recalls Bot=0.984 DoS_Slowloris=0.407 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.467 BruteForce_XSS=1.000 SQL_Injection=1.000
+  simulation rows=400000 f1=0.7311 fpr=0.1205 precision=0.5999 recall=0.9358  clear-on-same-rows f1=0.7566 fpr=0.1206  disagree=9236/400000
+  simulation minus clear: f1=-0.0256 fpr=-0.0001
+  simulation recalls Bot=0.869 DoS_Slowloris=0.433 DDoS_LOIC_UDP=0.000 BruteForce_Web=0.400 BruteForce_XSS=0.833 SQL_Injection=1.000
+  compile_seconds=748.1
+  mean inference of 100 records=0.949858s std=0.059417s (encrypt and decrypt excluded)
+  mean encrypt=0.003738s std=0.000092s  mean decrypt=0.001465s std=0.000057s  mean end-to-end=0.955061s std=0.059439s
+  keygen_seconds=1.7190 (once, outside both means)
+  real-fhe label disagreements=9/100
+  mean inference 0.9499s is above 0.70s
