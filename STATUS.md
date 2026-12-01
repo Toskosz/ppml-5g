@@ -1,6 +1,55 @@
 # PPML-5G experiment status
 
-Updated: 2026-11-28
+Updated: 2026-12-01
+
+## NSL-KDD (KDD99) feature-set screen, FHE compile, and plaintext timing
+
+`kdd99-models/` brings back the repository's original NSL-KDD split from `main`
+(`Train.txt` and `Test.txt` at the repo root) and applies the standardized
+three-script Random Forest methodology from `cicids2018-kdd-models/` and
+`cicunswnb15-models/` (`screen_feature_sets.py`, `compile_screen_fhe.py`,
+`time_plaintext_models.py`, sharing `cicids2018-kdd-models/gpu_utils.py`):
+every tree count in `2, 3, 4, 5` × every depth in `2, 3, 4, 5` across `8`
+feature sets (`128` forest shapes total; `256` quantized clear models across
+`5` and `8` bits).
+
+Feature sets and protocol (`kdd99-models/FEATURES.md`):
+
+- **Split and scope:** Uses the official NSL-KDD split (`../Train.txt`,
+  `125,973` rows; `../Test.txt`, `22,544` rows). `difficulty_level` is dropped
+  to prevent benchmark-metadata leakage. `Train.txt` is split `75/25`
+  (`94,479 / 31,494`) stratified on the `5` canonical family codes (`Benign`,
+  `DoS`, `Probe`, `R2L`, `U2R`) at `seed = 0`, while `Test.txt` is held strictly
+  untouched as `test` (including its `17` novel attack subtypes unseen in
+  `Train.txt`).
+- **Core (`4` behavioral columns):** `src_bytes` (`log1p`), `dst_bytes`
+  (`log1p`), `count` (`log1p`), `same_srv_rate` (`identity`).
+- **Add-ons (`3` host-history / session-state columns, all `7` non-empty
+  subsets):** `dst_host_srv_count` (`host`, `identity`),
+  `dst_host_same_src_port_rate` (`srcport`, `identity`), `logged_in` (`login`,
+  `identity`).
+
+Commands to run on the dataset machine from `kdd99-models/`:
+
+```bash
+cd kdd99-models
+python screen_feature_sets.py
+python compile_screen_fhe.py --device auto
+python compile_screen_fhe.py --set 2 --bits 5 --device cpu
+python compile_screen_fhe.py --set 5 --bits 5 --device cpu
+python compile_screen_fhe.py --set 5 --bits 8 --device cpu
+python time_plaintext_models.py
+```
+
+`compile_screen_fhe.py` auto-discovers the latest completed
+`screen_runs/<timestamp>/report.txt` when `--source` is omitted and supports
+the same `--set 1..5` tiers and pass rule as `cicids2018-kdd-models/`:
+
+- For `--set 1`, refit clear validation and test attack F1 and benign FPR are
+  within `0.001` of the screen report.
+- Clear test attack F1 and FHE simulation attack F1 are `>= 0.70`.
+- Mean FHE inference latency (`server.run` alone, encrypt and decrypt recorded
+  beside it) across `100` shared stratified test records is `<= 0.70` seconds.
 
 ## CSE-CIC-IDS-2018 feature-set screen, FHE compile, and plaintext timing (refactored)
 

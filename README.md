@@ -97,6 +97,21 @@ wget -r -np -nd -A "*.csv" http://cicresearch.ca/CICDataset/CIC-UNSW/
 
 ---
 
+### 3. `kdd99-models/` — Binary Classification (NSL-KDD)
+
+| Property | Value |
+|---|---|
+| **Dataset** | NSL-KDD (`Train.txt` / `Test.txt` at repository root, preserved from `main`) |
+| **Task** | Binary classification: `0` = `Benign` (`normal`), `1` = Anomaly (`DoS`, `Probe`, `R2L`, `U2R`) |
+| **Split** | Official NSL-KDD split: `Train.txt` (`125,973` rows) split `75/25` stratified for train/validation; `Test.txt` (`22,544` rows, including `17` unseen attack subtypes) held out as test (`difficulty_level` dropped) |
+| **Core features (4)** | `src_bytes` (`log1p`), `dst_bytes` (`log1p`), `count` (`log1p`), `same_srv_rate` (raw) |
+| **Add-ons (3, all 7 subsets)** | `dst_host_srv_count` (`host`, raw), `dst_host_same_src_port_rate` (`srcport`, raw), `logged_in` (`login`, raw) |
+| **Forest grid** | `8` feature sets × trees `2, 3, 4, 5` × depths `2, 3, 4, 5` (`128` shapes), quantized at `8..5` bits |
+| **Scripts** | `screen_feature_sets.py`, `compile_screen_fhe.py`, `time_plaintext_models.py` |
+| **Run outputs** | `screen_runs/<timestamp>/`, `fhe_runs/<timestamp>/`, `plaintext_runs/<timestamp>/` |
+
+---
+
 ## Shared Feature Schema (both model families)
 
 Both model families now use the same CICFlowMeter-V3 feature set after migration to
@@ -149,6 +164,12 @@ python time_plaintext_models.py
 
 # CIC-UNSW-NB15 (72 forest shapes: trees 3..5 x depths 3..5 across 8 feature sets)
 cd ../cicunswnb15-models
+python screen_feature_sets.py
+python compile_screen_fhe.py --device auto
+python time_plaintext_models.py
+
+# NSL-KDD / KDD99 (128 forest shapes: trees 2..5 x depths 2..5 across 8 feature sets)
+cd ../kdd99-models
 python screen_feature_sets.py
 python compile_screen_fhe.py --device auto
 python time_plaintext_models.py
