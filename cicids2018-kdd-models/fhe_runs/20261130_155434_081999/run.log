@@ -1,0 +1,1018 @@
+[2026-11-30T15:54:34-03:00] New isolated run directory: fhe_runs/20261130_155434_081999
+[2026-11-30T15:54:34-03:00] Source report: screen_runs/20261128_135323_012712/report.txt
+[2026-11-30T15:54:34-03:00] Streaming CSV 1/10: Friday-02-03-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:54:37-03:00] Streaming CSV 2/10: Friday-16-02-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:54:41-03:00] Streaming CSV 3/10: Friday-23-02-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:54:45-03:00] Streaming CSV 4/10: Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:55:16-03:00] Streaming CSV 5/10: Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:55:18-03:00] Streaming CSV 6/10: Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:55:22-03:00] Streaming CSV 7/10: Thursday-22-02-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:55:25-03:00] Streaming CSV 8/10: Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:55:28-03:00] Streaming CSV 9/10: Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:55:31-03:00] Streaming CSV 10/10: Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv
+[2026-11-30T15:55:39-03:00] Streamed 16,233,002 raw rows (repeated headers=59, excluded Infilteration=161,934, invalid numeric=94,480) -> 15,976,529 clean scoped rows; stratified sample=2,000,000 (seed=0).
+[2026-11-30T15:55:40-03:00] Set=5, models=25, bits=[8], seed=0, train/validation/test=1200000/400000/400000.
+[2026-11-30T15:55:41-03:00] core/trees4_depth5/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T15:55:51-03:00] core/trees4_depth5/q8: validation F1=0.9173, test F1=0.9161, test FPR=0.0243, fit=3.373s
+[2026-11-30T15:55:51-03:00] core/trees4_depth5/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T15:55:51-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T15:55:51-03:00] FHE device: cpu (requested)
+[2026-11-30T15:55:51-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T16:08:38-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T16:08:38-03:00] core/trees4_depth5/q8: compiled in 766.5s on device=cpu.
+[2026-11-30T16:08:38-03:00] core/trees4_depth5/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core_trees4_depth5_q8/cpu'.
+[2026-11-30T16:08:38-03:00] core/trees4_depth5/q8: simulate on 400,000 rows...
+[2026-11-30T16:11:19-03:00] core/trees4_depth5/q8: simulated 40,960/400,000
+[2026-11-30T16:13:59-03:00] core/trees4_depth5/q8: simulated 81,920/400,000
+[2026-11-30T16:16:37-03:00] core/trees4_depth5/q8: simulated 122,880/400,000
+[2026-11-30T16:19:16-03:00] core/trees4_depth5/q8: simulated 163,840/400,000
+[2026-11-30T16:21:39-03:00] core/trees4_depth5/q8: simulated 200,704/400,000
+[2026-11-30T16:24:19-03:00] core/trees4_depth5/q8: simulated 241,664/400,000
+[2026-11-30T16:26:58-03:00] core/trees4_depth5/q8: simulated 282,624/400,000
+[2026-11-30T16:29:38-03:00] core/trees4_depth5/q8: simulated 323,584/400,000
+[2026-11-30T16:32:01-03:00] core/trees4_depth5/q8: simulated 360,448/400,000
+[2026-11-30T16:34:35-03:00] core/trees4_depth5/q8: simulated 400,000/400,000
+[2026-11-30T16:34:35-03:00] core/trees4_depth5/q8: simulation F1=0.8839, clear F1=0.9161, F1 gap=-0.0321, simulation FPR=0.0324, clear FPR=0.0243, FPR gap=+0.0081, disagree=5405/400000
+[2026-11-30T16:34:35-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core_trees4_depth5_q8/cpu' for latency measurement...
+[2026-11-30T16:34:35-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T16:34:37-03:00] Generating evaluation keys...
+[2026-11-30T16:34:40-03:00] Evaluation keys ready in 2.432s (54,817,688 bytes).
+[2026-11-30T16:34:40-03:00] Evaluation keys deserialized once in 0.082s.
+[2026-11-30T16:34:40-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T16:35:30-03:00]   10/100 — avg encrypt=0.003430s, avg infer=4.979585s, avg decrypt=0.001537s
+[2026-11-30T16:36:19-03:00]   20/100 — avg encrypt=0.003420s, avg infer=4.938450s, avg decrypt=0.001495s
+[2026-11-30T16:37:08-03:00]   30/100 — avg encrypt=0.003412s, avg infer=4.918458s, avg decrypt=0.001490s
+[2026-11-30T16:37:56-03:00]   40/100 — avg encrypt=0.003409s, avg infer=4.904731s, avg decrypt=0.001496s
+[2026-11-30T16:38:45-03:00]   50/100 — avg encrypt=0.003410s, avg infer=4.894106s, avg decrypt=0.001497s
+[2026-11-30T16:39:33-03:00]   60/100 — avg encrypt=0.003407s, avg infer=4.889805s, avg decrypt=0.001490s
+[2026-11-30T16:40:22-03:00]   70/100 — avg encrypt=0.003403s, avg infer=4.890004s, avg decrypt=0.001485s
+[2026-11-30T16:41:12-03:00]   80/100 — avg encrypt=0.003400s, avg infer=4.893011s, avg decrypt=0.001486s
+[2026-11-30T16:42:01-03:00]   90/100 — avg encrypt=0.003400s, avg infer=4.896908s, avg decrypt=0.001483s
+[2026-11-30T16:42:50-03:00]   100/100 — avg encrypt=0.003435s, avg infer=4.901708s, avg decrypt=0.001481s
+[2026-11-30T16:42:50-03:00] core/trees4_depth5/q8: mean inference=4.901708s on 100 records (encrypt=0.003435s, decrypt=0.001481s, end-to-end=4.906623s), real disagreements=5.
+[2026-11-30T16:42:50-03:00] core/trees4_depth5/q8: gate=FAIL
+[2026-11-30T16:42:50-03:00] core/trees4_depth5/q8: mean inference 4.9017s is above 0.70s
+[2026-11-30T16:42:51-03:00] core+segment/trees2_depth5/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T16:42:56-03:00] core+segment/trees2_depth5/q8: validation F1=0.9086, test F1=0.9100, test FPR=0.0355, fit=2.746s
+[2026-11-30T16:42:56-03:00] core+segment/trees2_depth5/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T16:42:56-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T16:42:56-03:00] FHE device: cpu (requested)
+[2026-11-30T16:42:56-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T16:55:39-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T16:55:39-03:00] core+segment/trees2_depth5/q8: compiled in 763.0s on device=cpu.
+[2026-11-30T16:55:39-03:00] core+segment/trees2_depth5/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees2_depth5_q8/cpu'.
+[2026-11-30T16:55:40-03:00] core+segment/trees2_depth5/q8: simulate on 400,000 rows...
+[2026-11-30T16:58:15-03:00] core+segment/trees2_depth5/q8: simulated 40,960/400,000
+[2026-11-30T17:00:49-03:00] core+segment/trees2_depth5/q8: simulated 81,920/400,000
+[2026-11-30T17:03:24-03:00] core+segment/trees2_depth5/q8: simulated 122,880/400,000
+[2026-11-30T17:05:57-03:00] core+segment/trees2_depth5/q8: simulated 163,840/400,000
+[2026-11-30T17:08:15-03:00] core+segment/trees2_depth5/q8: simulated 200,704/400,000
+[2026-11-30T17:10:49-03:00] core+segment/trees2_depth5/q8: simulated 241,664/400,000
+[2026-11-30T17:13:22-03:00] core+segment/trees2_depth5/q8: simulated 282,624/400,000
+[2026-11-30T17:15:56-03:00] core+segment/trees2_depth5/q8: simulated 323,584/400,000
+[2026-11-30T17:18:14-03:00] core+segment/trees2_depth5/q8: simulated 360,448/400,000
+[2026-11-30T17:20:42-03:00] core+segment/trees2_depth5/q8: simulated 400,000/400,000
+[2026-11-30T17:20:42-03:00] core+segment/trees2_depth5/q8: simulation F1=0.8135, clear F1=0.9100, F1 gap=-0.0964, simulation FPR=0.0514, clear FPR=0.0355, FPR gap=+0.0158, disagree=17780/400000
+[2026-11-30T17:20:43-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees2_depth5_q8/cpu' for latency measurement...
+[2026-11-30T17:20:43-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T17:20:44-03:00] Generating evaluation keys...
+[2026-11-30T17:20:47-03:00] Evaluation keys ready in 2.437s (54,817,688 bytes).
+[2026-11-30T17:20:47-03:00] Evaluation keys deserialized once in 0.098s.
+[2026-11-30T17:20:47-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T17:21:14-03:00]   10/100 — avg encrypt=0.003645s, avg infer=2.677670s, avg decrypt=0.001491s
+[2026-11-30T17:21:40-03:00]   20/100 — avg encrypt=0.003668s, avg infer=2.640093s, avg decrypt=0.001504s
+[2026-11-30T17:22:06-03:00]   30/100 — avg encrypt=0.003655s, avg infer=2.628408s, avg decrypt=0.001503s
+[2026-11-30T17:22:32-03:00]   40/100 — avg encrypt=0.003653s, avg infer=2.619560s, avg decrypt=0.001499s
+[2026-11-30T17:22:58-03:00]   50/100 — avg encrypt=0.003646s, avg infer=2.612017s, avg decrypt=0.001496s
+[2026-11-30T17:23:24-03:00]   60/100 — avg encrypt=0.003645s, avg infer=2.606538s, avg decrypt=0.001493s
+[2026-11-30T17:23:50-03:00]   70/100 — avg encrypt=0.003649s, avg infer=2.602713s, avg decrypt=0.001532s
+[2026-11-30T17:24:15-03:00]   80/100 — avg encrypt=0.003686s, avg infer=2.600845s, avg decrypt=0.001526s
+[2026-11-30T17:24:42-03:00]   90/100 — avg encrypt=0.003677s, avg infer=2.601925s, avg decrypt=0.001520s
+[2026-11-30T17:25:10-03:00]   100/100 — avg encrypt=0.003668s, avg infer=2.625294s, avg decrypt=0.001510s
+[2026-11-30T17:25:10-03:00] core+segment/trees2_depth5/q8: mean inference=2.625294s on 100 records (encrypt=0.003668s, decrypt=0.001510s, end-to-end=2.630472s), real disagreements=7.
+[2026-11-30T17:25:10-03:00] core+segment/trees2_depth5/q8: gate=FAIL
+[2026-11-30T17:25:10-03:00] core+segment/trees2_depth5/q8: mean inference 2.6253s is above 0.70s
+[2026-11-30T17:25:11-03:00] core+window/trees2_depth5/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T17:25:15-03:00] core+window/trees2_depth5/q8: validation F1=0.8796, test F1=0.8797, test FPR=0.0483, fit=2.574s
+[2026-11-30T17:25:15-03:00] core+window/trees2_depth5/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T17:25:15-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T17:25:15-03:00] FHE device: cpu (requested)
+[2026-11-30T17:25:15-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T17:38:03-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T17:38:03-03:00] core+window/trees2_depth5/q8: compiled in 767.9s on device=cpu.
+[2026-11-30T17:38:03-03:00] core+window/trees2_depth5/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+window_trees2_depth5_q8/cpu'.
+[2026-11-30T17:38:03-03:00] core+window/trees2_depth5/q8: simulate on 400,000 rows...
+[2026-11-30T17:40:37-03:00] core+window/trees2_depth5/q8: simulated 40,960/400,000
+[2026-11-30T17:43:10-03:00] core+window/trees2_depth5/q8: simulated 81,920/400,000
+[2026-11-30T17:45:42-03:00] core+window/trees2_depth5/q8: simulated 122,880/400,000
+[2026-11-30T17:48:14-03:00] core+window/trees2_depth5/q8: simulated 163,840/400,000
+[2026-11-30T17:50:31-03:00] core+window/trees2_depth5/q8: simulated 200,704/400,000
+[2026-11-30T17:53:03-03:00] core+window/trees2_depth5/q8: simulated 241,664/400,000
+[2026-11-30T17:55:35-03:00] core+window/trees2_depth5/q8: simulated 282,624/400,000
+[2026-11-30T17:58:07-03:00] core+window/trees2_depth5/q8: simulated 323,584/400,000
+[2026-11-30T18:00:24-03:00] core+window/trees2_depth5/q8: simulated 360,448/400,000
+[2026-11-30T18:02:51-03:00] core+window/trees2_depth5/q8: simulated 400,000/400,000
+[2026-11-30T18:02:51-03:00] core+window/trees2_depth5/q8: simulation F1=0.7887, clear F1=0.8797, F1 gap=-0.0909, simulation FPR=0.0640, clear FPR=0.0483, FPR gap=+0.0157, disagree=16975/400000
+[2026-11-30T18:02:51-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+window_trees2_depth5_q8/cpu' for latency measurement...
+[2026-11-30T18:02:51-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T18:02:53-03:00] Generating evaluation keys...
+[2026-11-30T18:02:56-03:00] Evaluation keys ready in 2.428s (54,817,688 bytes).
+[2026-11-30T18:02:56-03:00] Evaluation keys deserialized once in 0.092s.
+[2026-11-30T18:02:56-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T18:03:20-03:00]   10/100 — avg encrypt=0.003820s, avg infer=2.397488s, avg decrypt=0.001527s
+[2026-11-30T18:03:43-03:00]   20/100 — avg encrypt=0.003711s, avg infer=2.340678s, avg decrypt=0.001493s
+[2026-11-30T18:04:06-03:00]   30/100 — avg encrypt=0.003695s, avg infer=2.320923s, avg decrypt=0.001483s
+[2026-11-30T18:04:28-03:00]   40/100 — avg encrypt=0.003682s, avg infer=2.311409s, avg decrypt=0.001475s
+[2026-11-30T18:04:51-03:00]   50/100 — avg encrypt=0.003675s, avg infer=2.304768s, avg decrypt=0.001476s
+[2026-11-30T18:05:14-03:00]   60/100 — avg encrypt=0.003774s, avg infer=2.299984s, avg decrypt=0.001484s
+[2026-11-30T18:05:37-03:00]   70/100 — avg encrypt=0.003754s, avg infer=2.296804s, avg decrypt=0.001483s
+[2026-11-30T18:06:00-03:00]   80/100 — avg encrypt=0.003734s, avg infer=2.296695s, avg decrypt=0.001479s
+[2026-11-30T18:06:23-03:00]   90/100 — avg encrypt=0.003769s, avg infer=2.296811s, avg decrypt=0.001515s
+[2026-11-30T18:06:46-03:00]   100/100 — avg encrypt=0.003769s, avg infer=2.296095s, avg decrypt=0.001512s
+[2026-11-30T18:06:46-03:00] core+window/trees2_depth5/q8: mean inference=2.296095s on 100 records (encrypt=0.003769s, decrypt=0.001512s, end-to-end=2.301375s), real disagreements=4.
+[2026-11-30T18:06:46-03:00] core+window/trees2_depth5/q8: gate=FAIL
+[2026-11-30T18:06:46-03:00] core+window/trees2_depth5/q8: mean inference 2.2961s is above 0.70s
+[2026-11-30T18:06:47-03:00] core+port/trees2_depth5/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T18:06:51-03:00] core+port/trees2_depth5/q8: validation F1=0.8905, test F1=0.8921, test FPR=0.0445, fit=2.436s
+[2026-11-30T18:06:51-03:00] core+port/trees2_depth5/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T18:06:51-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T18:06:51-03:00] FHE device: cpu (requested)
+[2026-11-30T18:06:51-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T18:19:30-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T18:19:30-03:00] core+port/trees2_depth5/q8: compiled in 758.8s on device=cpu.
+[2026-11-30T18:19:30-03:00] core+port/trees2_depth5/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+port_trees2_depth5_q8/cpu'.
+[2026-11-30T18:19:30-03:00] core+port/trees2_depth5/q8: simulate on 400,000 rows...
+[2026-11-30T18:22:03-03:00] core+port/trees2_depth5/q8: simulated 40,960/400,000
+[2026-11-30T18:24:34-03:00] core+port/trees2_depth5/q8: simulated 81,920/400,000
+[2026-11-30T18:27:06-03:00] core+port/trees2_depth5/q8: simulated 122,880/400,000
+[2026-11-30T18:29:37-03:00] core+port/trees2_depth5/q8: simulated 163,840/400,000
+[2026-11-30T18:31:53-03:00] core+port/trees2_depth5/q8: simulated 200,704/400,000
+[2026-11-30T18:34:26-03:00] core+port/trees2_depth5/q8: simulated 241,664/400,000
+[2026-11-30T18:36:58-03:00] core+port/trees2_depth5/q8: simulated 282,624/400,000
+[2026-11-30T18:39:29-03:00] core+port/trees2_depth5/q8: simulated 323,584/400,000
+[2026-11-30T18:41:44-03:00] core+port/trees2_depth5/q8: simulated 360,448/400,000
+[2026-11-30T18:44:09-03:00] core+port/trees2_depth5/q8: simulated 400,000/400,000
+[2026-11-30T18:44:09-03:00] core+port/trees2_depth5/q8: simulation F1=0.7722, clear F1=0.8921, F1 gap=-0.1200, simulation FPR=0.0534, clear FPR=0.0445, FPR gap=+0.0089, disagree=21910/400000
+[2026-11-30T18:44:09-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+port_trees2_depth5_q8/cpu' for latency measurement...
+[2026-11-30T18:44:09-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T18:44:11-03:00] Generating evaluation keys...
+[2026-11-30T18:44:13-03:00] Evaluation keys ready in 2.435s (54,817,688 bytes).
+[2026-11-30T18:44:14-03:00] Evaluation keys deserialized once in 0.090s.
+[2026-11-30T18:44:14-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T18:44:35-03:00]   10/100 — avg encrypt=0.003575s, avg infer=2.122417s, avg decrypt=0.001382s
+[2026-11-30T18:44:55-03:00]   20/100 — avg encrypt=0.003564s, avg infer=2.081067s, avg decrypt=0.001388s
+[2026-11-30T18:45:16-03:00]   30/100 — avg encrypt=0.003591s, avg infer=2.062696s, avg decrypt=0.001404s
+[2026-11-30T18:45:36-03:00]   40/100 — avg encrypt=0.003596s, avg infer=2.053723s, avg decrypt=0.001413s
+[2026-11-30T18:45:56-03:00]   50/100 — avg encrypt=0.003593s, avg infer=2.051632s, avg decrypt=0.001434s
+[2026-11-30T18:46:17-03:00]   60/100 — avg encrypt=0.003620s, avg infer=2.050596s, avg decrypt=0.001426s
+[2026-11-30T18:46:37-03:00]   70/100 — avg encrypt=0.003644s, avg infer=2.049601s, avg decrypt=0.001424s
+[2026-11-30T18:46:58-03:00]   80/100 — avg encrypt=0.003632s, avg infer=2.049232s, avg decrypt=0.001424s
+[2026-11-30T18:47:19-03:00]   90/100 — avg encrypt=0.003623s, avg infer=2.050512s, avg decrypt=0.001419s
+[2026-11-30T18:47:39-03:00]   100/100 — avg encrypt=0.003619s, avg infer=2.050386s, avg decrypt=0.001420s
+[2026-11-30T18:47:39-03:00] core+port/trees2_depth5/q8: mean inference=2.050386s on 100 records (encrypt=0.003619s, decrypt=0.001420s, end-to-end=2.055425s), real disagreements=8.
+[2026-11-30T18:47:39-03:00] core+port/trees2_depth5/q8: gate=FAIL
+[2026-11-30T18:47:39-03:00] core+port/trees2_depth5/q8: mean inference 2.0504s is above 0.70s
+[2026-11-30T18:47:40-03:00] core+segment+window/trees2_depth5/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T18:47:45-03:00] core+segment+window/trees2_depth5/q8: validation F1=0.9313, test F1=0.9326, test FPR=0.0232, fit=2.756s
+[2026-11-30T18:47:45-03:00] core+segment+window/trees2_depth5/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T18:47:45-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T18:47:45-03:00] FHE device: cpu (requested)
+[2026-11-30T18:47:45-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T19:00:34-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T19:00:34-03:00] core+segment+window/trees2_depth5/q8: compiled in 768.4s on device=cpu.
+[2026-11-30T19:00:34-03:00] core+segment+window/trees2_depth5/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment+window_trees2_depth5_q8/cpu'.
+[2026-11-30T19:00:34-03:00] core+segment+window/trees2_depth5/q8: simulate on 400,000 rows...
+[2026-11-30T19:03:10-03:00] core+segment+window/trees2_depth5/q8: simulated 40,960/400,000
+[2026-11-30T19:05:45-03:00] core+segment+window/trees2_depth5/q8: simulated 81,920/400,000
+[2026-11-30T19:08:20-03:00] core+segment+window/trees2_depth5/q8: simulated 122,880/400,000
+[2026-11-30T19:10:53-03:00] core+segment+window/trees2_depth5/q8: simulated 163,840/400,000
+[2026-11-30T19:13:11-03:00] core+segment+window/trees2_depth5/q8: simulated 200,704/400,000
+[2026-11-30T19:15:43-03:00] core+segment+window/trees2_depth5/q8: simulated 241,664/400,000
+[2026-11-30T19:18:15-03:00] core+segment+window/trees2_depth5/q8: simulated 282,624/400,000
+[2026-11-30T19:20:48-03:00] core+segment+window/trees2_depth5/q8: simulated 323,584/400,000
+[2026-11-30T19:23:06-03:00] core+segment+window/trees2_depth5/q8: simulated 360,448/400,000
+[2026-11-30T19:25:34-03:00] core+segment+window/trees2_depth5/q8: simulated 400,000/400,000
+[2026-11-30T19:25:34-03:00] core+segment+window/trees2_depth5/q8: simulation F1=0.8487, clear F1=0.9326, F1 gap=-0.0839, simulation FPR=0.0362, clear FPR=0.0232, FPR gap=+0.0130, disagree=12923/400000
+[2026-11-30T19:25:34-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment+window_trees2_depth5_q8/cpu' for latency measurement...
+[2026-11-30T19:25:34-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T19:25:36-03:00] Generating evaluation keys...
+[2026-11-30T19:25:39-03:00] Evaluation keys ready in 2.447s (54,817,688 bytes).
+[2026-11-30T19:25:39-03:00] Evaluation keys deserialized once in 0.089s.
+[2026-11-30T19:25:39-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T19:26:05-03:00]   10/100 — avg encrypt=0.003759s, avg infer=2.679009s, avg decrypt=0.001432s
+[2026-11-30T19:26:31-03:00]   20/100 — avg encrypt=0.003750s, avg infer=2.598764s, avg decrypt=0.001440s
+[2026-11-30T19:26:56-03:00]   30/100 — avg encrypt=0.003770s, avg infer=2.571027s, avg decrypt=0.001434s
+[2026-11-30T19:27:21-03:00]   40/100 — avg encrypt=0.003805s, avg infer=2.558270s, avg decrypt=0.001457s
+[2026-11-30T19:27:46-03:00]   50/100 — avg encrypt=0.003790s, avg infer=2.546193s, avg decrypt=0.001446s
+[2026-11-30T19:28:11-03:00]   60/100 — avg encrypt=0.003793s, avg infer=2.536578s, avg decrypt=0.001447s
+[2026-11-30T19:28:36-03:00]   70/100 — avg encrypt=0.003786s, avg infer=2.528828s, avg decrypt=0.001448s
+[2026-11-30T19:29:01-03:00]   80/100 — avg encrypt=0.003813s, avg infer=2.527295s, avg decrypt=0.001456s
+[2026-11-30T19:29:26-03:00]   90/100 — avg encrypt=0.003807s, avg infer=2.516370s, avg decrypt=0.001455s
+[2026-11-30T19:29:50-03:00]   100/100 — avg encrypt=0.003818s, avg infer=2.503777s, avg decrypt=0.001459s
+[2026-11-30T19:29:50-03:00] core+segment+window/trees2_depth5/q8: mean inference=2.503777s on 100 records (encrypt=0.003818s, decrypt=0.001459s, end-to-end=2.509054s), real disagreements=3.
+[2026-11-30T19:29:50-03:00] core+segment+window/trees2_depth5/q8: gate=FAIL
+[2026-11-30T19:29:50-03:00] core+segment+window/trees2_depth5/q8: mean inference 2.5038s is above 0.70s
+[2026-11-30T19:29:50-03:00] core+segment+port/trees2_depth5/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T19:29:54-03:00] core+segment+port/trees2_depth5/q8: validation F1=0.8935, test F1=0.8952, test FPR=0.0444, fit=2.380s
+[2026-11-30T19:29:54-03:00] core+segment+port/trees2_depth5/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T19:29:54-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T19:29:54-03:00] FHE device: cpu (requested)
+[2026-11-30T19:29:54-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T19:42:30-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T19:42:30-03:00] core+segment+port/trees2_depth5/q8: compiled in 755.5s on device=cpu.
+[2026-11-30T19:42:30-03:00] core+segment+port/trees2_depth5/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees2_depth5_q8/cpu'.
+[2026-11-30T19:42:30-03:00] core+segment+port/trees2_depth5/q8: simulate on 400,000 rows...
+[2026-11-30T19:45:03-03:00] core+segment+port/trees2_depth5/q8: simulated 40,960/400,000
+[2026-11-30T19:47:35-03:00] core+segment+port/trees2_depth5/q8: simulated 81,920/400,000
+[2026-11-30T19:50:05-03:00] core+segment+port/trees2_depth5/q8: simulated 122,880/400,000
+[2026-11-30T19:52:36-03:00] core+segment+port/trees2_depth5/q8: simulated 163,840/400,000
+[2026-11-30T19:54:52-03:00] core+segment+port/trees2_depth5/q8: simulated 200,704/400,000
+[2026-11-30T19:57:24-03:00] core+segment+port/trees2_depth5/q8: simulated 241,664/400,000
+[2026-11-30T19:59:55-03:00] core+segment+port/trees2_depth5/q8: simulated 282,624/400,000
+[2026-11-30T20:02:26-03:00] core+segment+port/trees2_depth5/q8: simulated 323,584/400,000
+[2026-11-30T20:04:41-03:00] core+segment+port/trees2_depth5/q8: simulated 360,448/400,000
+[2026-11-30T20:07:07-03:00] core+segment+port/trees2_depth5/q8: simulated 400,000/400,000
+[2026-11-30T20:07:07-03:00] core+segment+port/trees2_depth5/q8: simulation F1=0.7952, clear F1=0.8952, F1 gap=-0.0999, simulation FPR=0.0430, clear FPR=0.0444, FPR gap=-0.0014, disagree=19250/400000
+[2026-11-30T20:07:07-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees2_depth5_q8/cpu' for latency measurement...
+[2026-11-30T20:07:07-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T20:07:09-03:00] Generating evaluation keys...
+[2026-11-30T20:07:12-03:00] Evaluation keys ready in 2.394s (54,817,688 bytes).
+[2026-11-30T20:07:12-03:00] Evaluation keys deserialized once in 0.079s.
+[2026-11-30T20:07:12-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T20:07:36-03:00]   10/100 — avg encrypt=0.003679s, avg infer=2.469574s, avg decrypt=0.001426s
+[2026-11-30T20:08:00-03:00]   20/100 — avg encrypt=0.003719s, avg infer=2.430394s, avg decrypt=0.001408s
+[2026-11-30T20:08:24-03:00]   30/100 — avg encrypt=0.003738s, avg infer=2.415617s, avg decrypt=0.001410s
+[2026-11-30T20:08:48-03:00]   40/100 — avg encrypt=0.003729s, avg infer=2.411471s, avg decrypt=0.001408s
+[2026-11-30T20:09:12-03:00]   50/100 — avg encrypt=0.003718s, avg infer=2.409997s, avg decrypt=0.001404s
+[2026-11-30T20:09:37-03:00]   60/100 — avg encrypt=0.003712s, avg infer=2.412924s, avg decrypt=0.001403s
+[2026-11-30T20:10:01-03:00]   70/100 — avg encrypt=0.003708s, avg infer=2.415414s, avg decrypt=0.001400s
+[2026-11-30T20:10:25-03:00]   80/100 — avg encrypt=0.003706s, avg infer=2.417314s, avg decrypt=0.001395s
+[2026-11-30T20:10:50-03:00]   90/100 — avg encrypt=0.003778s, avg infer=2.418630s, avg decrypt=0.001397s
+[2026-11-30T20:11:14-03:00]   100/100 — avg encrypt=0.003768s, avg infer=2.420399s, avg decrypt=0.001398s
+[2026-11-30T20:11:14-03:00] core+segment+port/trees2_depth5/q8: mean inference=2.420399s on 100 records (encrypt=0.003768s, decrypt=0.001398s, end-to-end=2.425565s), real disagreements=6.
+[2026-11-30T20:11:14-03:00] core+segment+port/trees2_depth5/q8: gate=FAIL
+[2026-11-30T20:11:14-03:00] core+segment+port/trees2_depth5/q8: mean inference 2.4204s is above 0.70s
+[2026-11-30T20:11:15-03:00] core+window+port/trees4_depth5/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T20:11:22-03:00] core+window+port/trees4_depth5/q8: validation F1=0.8887, test F1=0.8906, test FPR=0.0464, fit=3.262s
+[2026-11-30T20:11:22-03:00] core+window+port/trees4_depth5/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T20:11:22-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T20:11:22-03:00] FHE device: cpu (requested)
+[2026-11-30T20:11:22-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T20:24:03-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T20:24:03-03:00] core+window+port/trees4_depth5/q8: compiled in 760.5s on device=cpu.
+[2026-11-30T20:24:03-03:00] core+window+port/trees4_depth5/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+window+port_trees4_depth5_q8/cpu'.
+[2026-11-30T20:24:03-03:00] core+window+port/trees4_depth5/q8: simulate on 400,000 rows...
+[2026-11-30T20:26:41-03:00] core+window+port/trees4_depth5/q8: simulated 40,960/400,000
+[2026-11-30T20:29:19-03:00] core+window+port/trees4_depth5/q8: simulated 81,920/400,000
+[2026-11-30T20:31:56-03:00] core+window+port/trees4_depth5/q8: simulated 122,880/400,000
+[2026-11-30T20:34:34-03:00] core+window+port/trees4_depth5/q8: simulated 163,840/400,000
+[2026-11-30T20:36:56-03:00] core+window+port/trees4_depth5/q8: simulated 200,704/400,000
+[2026-11-30T20:39:34-03:00] core+window+port/trees4_depth5/q8: simulated 241,664/400,000
+[2026-11-30T20:42:11-03:00] core+window+port/trees4_depth5/q8: simulated 282,624/400,000
+[2026-11-30T20:44:49-03:00] core+window+port/trees4_depth5/q8: simulated 323,584/400,000
+[2026-11-30T20:47:11-03:00] core+window+port/trees4_depth5/q8: simulated 360,448/400,000
+[2026-11-30T20:49:43-03:00] core+window+port/trees4_depth5/q8: simulated 400,000/400,000
+[2026-11-30T20:49:43-03:00] core+window+port/trees4_depth5/q8: simulation F1=0.8671, clear F1=0.8906, F1 gap=-0.0235, simulation FPR=0.0449, clear FPR=0.0464, FPR gap=-0.0015, disagree=5358/400000
+[2026-11-30T20:49:43-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+window+port_trees4_depth5_q8/cpu' for latency measurement...
+[2026-11-30T20:49:43-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T20:49:45-03:00] Generating evaluation keys...
+[2026-11-30T20:49:47-03:00] Evaluation keys ready in 2.399s (54,817,688 bytes).
+[2026-11-30T20:49:48-03:00] Evaluation keys deserialized once in 0.079s.
+[2026-11-30T20:49:48-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T20:50:39-03:00]   10/100 — avg encrypt=0.003697s, avg infer=5.128862s, avg decrypt=0.001661s
+[2026-11-30T20:51:29-03:00]   20/100 — avg encrypt=0.003710s, avg infer=5.085692s, avg decrypt=0.001612s
+[2026-11-30T20:52:20-03:00]   30/100 — avg encrypt=0.003705s, avg infer=5.071582s, avg decrypt=0.001612s
+[2026-11-30T20:53:11-03:00]   40/100 — avg encrypt=0.003710s, avg infer=5.068439s, avg decrypt=0.001609s
+[2026-11-30T20:54:01-03:00]   50/100 — avg encrypt=0.003710s, avg infer=5.066736s, avg decrypt=0.001598s
+[2026-11-30T20:54:52-03:00]   60/100 — avg encrypt=0.003711s, avg infer=5.068369s, avg decrypt=0.001589s
+[2026-11-30T20:55:43-03:00]   70/100 — avg encrypt=0.003709s, avg infer=5.069965s, avg decrypt=0.001584s
+[2026-11-30T20:56:34-03:00]   80/100 — avg encrypt=0.003744s, avg infer=5.071114s, avg decrypt=0.001590s
+[2026-11-30T20:57:25-03:00]   90/100 — avg encrypt=0.003739s, avg infer=5.073481s, avg decrypt=0.001585s
+[2026-11-30T20:58:16-03:00]   100/100 — avg encrypt=0.003733s, avg infer=5.077210s, avg decrypt=0.001582s
+[2026-11-30T20:58:16-03:00] core+window+port/trees4_depth5/q8: mean inference=5.077210s on 100 records (encrypt=0.003733s, decrypt=0.001582s, end-to-end=5.082525s), real disagreements=4.
+[2026-11-30T20:58:16-03:00] core+window+port/trees4_depth5/q8: gate=FAIL
+[2026-11-30T20:58:16-03:00] core+window+port/trees4_depth5/q8: mean inference 5.0772s is above 0.70s
+[2026-11-30T20:58:16-03:00] core+segment+window+port/trees4_depth5/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T20:58:24-03:00] core+segment+window+port/trees4_depth5/q8: validation F1=0.8890, test F1=0.8909, test FPR=0.0463, fit=3.428s
+[2026-11-30T20:58:24-03:00] core+segment+window+port/trees4_depth5/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T20:58:24-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T20:58:24-03:00] FHE device: cpu (requested)
+[2026-11-30T20:58:24-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T21:11:06-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T21:11:06-03:00] core+segment+window+port/trees4_depth5/q8: compiled in 761.6s on device=cpu.
+[2026-11-30T21:11:06-03:00] core+segment+window+port/trees4_depth5/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment+window+port_trees4_depth5_q8/cpu'.
+[2026-11-30T21:11:06-03:00] core+segment+window+port/trees4_depth5/q8: simulate on 400,000 rows...
+[2026-11-30T21:13:45-03:00] core+segment+window+port/trees4_depth5/q8: simulated 40,960/400,000
+[2026-11-30T21:16:24-03:00] core+segment+window+port/trees4_depth5/q8: simulated 81,920/400,000
+[2026-11-30T21:19:02-03:00] core+segment+window+port/trees4_depth5/q8: simulated 122,880/400,000
+[2026-11-30T21:21:39-03:00] core+segment+window+port/trees4_depth5/q8: simulated 163,840/400,000
+[2026-11-30T21:24:01-03:00] core+segment+window+port/trees4_depth5/q8: simulated 200,704/400,000
+[2026-11-30T21:26:39-03:00] core+segment+window+port/trees4_depth5/q8: simulated 241,664/400,000
+[2026-11-30T21:29:17-03:00] core+segment+window+port/trees4_depth5/q8: simulated 282,624/400,000
+[2026-11-30T21:31:54-03:00] core+segment+window+port/trees4_depth5/q8: simulated 323,584/400,000
+[2026-11-30T21:34:16-03:00] core+segment+window+port/trees4_depth5/q8: simulated 360,448/400,000
+[2026-11-30T21:36:49-03:00] core+segment+window+port/trees4_depth5/q8: simulated 400,000/400,000
+[2026-11-30T21:36:49-03:00] core+segment+window+port/trees4_depth5/q8: simulation F1=0.8613, clear F1=0.8909, F1 gap=-0.0295, simulation FPR=0.0441, clear FPR=0.0463, FPR gap=-0.0022, disagree=6583/400000
+[2026-11-30T21:36:49-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment+window+port_trees4_depth5_q8/cpu' for latency measurement...
+[2026-11-30T21:36:49-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T21:36:51-03:00] Generating evaluation keys...
+[2026-11-30T21:36:53-03:00] Evaluation keys ready in 2.395s (54,817,688 bytes).
+[2026-11-30T21:36:53-03:00] Evaluation keys deserialized once in 0.079s.
+[2026-11-30T21:36:53-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T21:37:44-03:00]   10/100 — avg encrypt=0.003862s, avg infer=5.031933s, avg decrypt=0.001549s
+[2026-11-30T21:38:33-03:00]   20/100 — avg encrypt=0.003858s, avg infer=4.991536s, avg decrypt=0.001521s
+[2026-11-30T21:39:23-03:00]   30/100 — avg encrypt=0.003850s, avg infer=4.982876s, avg decrypt=0.001517s
+[2026-11-30T21:40:12-03:00]   40/100 — avg encrypt=0.003853s, avg infer=4.966246s, avg decrypt=0.001538s
+[2026-11-30T21:41:02-03:00]   50/100 — avg encrypt=0.003854s, avg infer=4.965756s, avg decrypt=0.001530s
+[2026-11-30T21:41:52-03:00]   60/100 — avg encrypt=0.003853s, avg infer=4.966062s, avg decrypt=0.001524s
+[2026-11-30T21:42:41-03:00]   70/100 — avg encrypt=0.003850s, avg infer=4.965774s, avg decrypt=0.001526s
+[2026-11-30T21:43:31-03:00]   80/100 — avg encrypt=0.003850s, avg infer=4.965442s, avg decrypt=0.001526s
+[2026-11-30T21:44:21-03:00]   90/100 — avg encrypt=0.003848s, avg infer=4.965588s, avg decrypt=0.001525s
+[2026-11-30T21:45:11-03:00]   100/100 — avg encrypt=0.003847s, avg infer=4.967593s, avg decrypt=0.001523s
+[2026-11-30T21:45:11-03:00] core+segment+window+port/trees4_depth5/q8: mean inference=4.967593s on 100 records (encrypt=0.003847s, decrypt=0.001523s, end-to-end=4.972963s), real disagreements=7.
+[2026-11-30T21:45:11-03:00] core+segment+window+port/trees4_depth5/q8: gate=FAIL
+[2026-11-30T21:45:11-03:00] core+segment+window+port/trees4_depth5/q8: mean inference 4.9676s is above 0.70s
+[2026-11-30T21:45:11-03:00] core/trees2_depth4/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T21:45:14-03:00] core/trees2_depth4/q8: validation F1=0.8062, test F1=0.8067, test FPR=0.0805, fit=1.748s
+[2026-11-30T21:45:14-03:00] core/trees2_depth4/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T21:45:14-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T21:45:14-03:00] FHE device: cpu (requested)
+[2026-11-30T21:45:14-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T21:57:44-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T21:57:44-03:00] core/trees2_depth4/q8: compiled in 750.7s on device=cpu.
+[2026-11-30T21:57:44-03:00] core/trees2_depth4/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core_trees2_depth4_q8/cpu'.
+[2026-11-30T21:57:44-03:00] core/trees2_depth4/q8: simulate on 400,000 rows...
+[2026-11-30T22:00:15-03:00] core/trees2_depth4/q8: simulated 40,960/400,000
+[2026-11-30T22:02:44-03:00] core/trees2_depth4/q8: simulated 81,920/400,000
+[2026-11-30T22:05:14-03:00] core/trees2_depth4/q8: simulated 122,880/400,000
+[2026-11-30T22:07:44-03:00] core/trees2_depth4/q8: simulated 163,840/400,000
+[2026-11-30T22:09:58-03:00] core/trees2_depth4/q8: simulated 200,704/400,000
+[2026-11-30T22:12:28-03:00] core/trees2_depth4/q8: simulated 241,664/400,000
+[2026-11-30T22:14:58-03:00] core/trees2_depth4/q8: simulated 282,624/400,000
+[2026-11-30T22:17:28-03:00] core/trees2_depth4/q8: simulated 323,584/400,000
+[2026-11-30T22:19:42-03:00] core/trees2_depth4/q8: simulated 360,448/400,000
+[2026-11-30T22:22:07-03:00] core/trees2_depth4/q8: simulated 400,000/400,000
+[2026-11-30T22:22:07-03:00] core/trees2_depth4/q8: simulation F1=0.7208, clear F1=0.8067, F1 gap=-0.0859, simulation FPR=0.1110, clear FPR=0.0805, FPR gap=+0.0305, disagree=22482/400000
+[2026-11-30T22:22:07-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core_trees2_depth4_q8/cpu' for latency measurement...
+[2026-11-30T22:22:07-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T22:22:09-03:00] Generating evaluation keys...
+[2026-11-30T22:22:11-03:00] Evaluation keys ready in 2.403s (54,817,688 bytes).
+[2026-11-30T22:22:11-03:00] Evaluation keys deserialized once in 0.080s.
+[2026-11-30T22:22:11-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T22:22:27-03:00]   10/100 — avg encrypt=0.003802s, avg infer=1.637716s, avg decrypt=0.001417s
+[2026-11-30T22:22:43-03:00]   20/100 — avg encrypt=0.003600s, avg infer=1.598389s, avg decrypt=0.001392s
+[2026-11-30T22:22:59-03:00]   30/100 — avg encrypt=0.003532s, avg infer=1.585456s, avg decrypt=0.001390s
+[2026-11-30T22:23:14-03:00]   40/100 — avg encrypt=0.003492s, avg infer=1.578305s, avg decrypt=0.001385s
+[2026-11-30T22:23:30-03:00]   50/100 — avg encrypt=0.003466s, avg infer=1.575243s, avg decrypt=0.001386s
+[2026-11-30T22:23:46-03:00]   60/100 — avg encrypt=0.003465s, avg infer=1.572828s, avg decrypt=0.001390s
+[2026-11-30T22:24:01-03:00]   70/100 — avg encrypt=0.003456s, avg infer=1.571121s, avg decrypt=0.001391s
+[2026-11-30T22:24:17-03:00]   80/100 — avg encrypt=0.003447s, avg infer=1.570038s, avg decrypt=0.001390s
+[2026-11-30T22:24:33-03:00]   90/100 — avg encrypt=0.003439s, avg infer=1.568867s, avg decrypt=0.001388s
+[2026-11-30T22:24:48-03:00]   100/100 — avg encrypt=0.003446s, avg infer=1.568171s, avg decrypt=0.001395s
+[2026-11-30T22:24:48-03:00] core/trees2_depth4/q8: mean inference=1.568171s on 100 records (encrypt=0.003446s, decrypt=0.001395s, end-to-end=1.573013s), real disagreements=7.
+[2026-11-30T22:24:48-03:00] core/trees2_depth4/q8: gate=FAIL
+[2026-11-30T22:24:48-03:00] core/trees2_depth4/q8: mean inference 1.5682s is above 0.70s
+[2026-11-30T22:24:49-03:00] core+segment/trees2_depth3/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T22:24:51-03:00] core+segment/trees2_depth3/q8: validation F1=0.7715, test F1=0.7727, test FPR=0.0831, fit=1.482s
+[2026-11-30T22:24:51-03:00] core+segment/trees2_depth3/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T22:24:51-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T22:24:51-03:00] FHE device: cpu (requested)
+[2026-11-30T22:24:51-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T22:37:23-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T22:37:23-03:00] core+segment/trees2_depth3/q8: compiled in 751.9s on device=cpu.
+[2026-11-30T22:37:23-03:00] core+segment/trees2_depth3/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees2_depth3_q8/cpu'.
+[2026-11-30T22:37:23-03:00] core+segment/trees2_depth3/q8: simulate on 400,000 rows...
+[2026-11-30T22:39:52-03:00] core+segment/trees2_depth3/q8: simulated 40,960/400,000
+[2026-11-30T22:42:20-03:00] core+segment/trees2_depth3/q8: simulated 81,920/400,000
+[2026-11-30T22:44:48-03:00] core+segment/trees2_depth3/q8: simulated 122,880/400,000
+[2026-11-30T22:47:16-03:00] core+segment/trees2_depth3/q8: simulated 163,840/400,000
+[2026-11-30T22:49:29-03:00] core+segment/trees2_depth3/q8: simulated 200,704/400,000
+[2026-11-30T22:51:57-03:00] core+segment/trees2_depth3/q8: simulated 241,664/400,000
+[2026-11-30T22:54:24-03:00] core+segment/trees2_depth3/q8: simulated 282,624/400,000
+[2026-11-30T22:56:52-03:00] core+segment/trees2_depth3/q8: simulated 323,584/400,000
+[2026-11-30T22:59:04-03:00] core+segment/trees2_depth3/q8: simulated 360,448/400,000
+[2026-11-30T23:01:27-03:00] core+segment/trees2_depth3/q8: simulated 400,000/400,000
+[2026-11-30T23:01:27-03:00] core+segment/trees2_depth3/q8: simulation F1=0.6901, clear F1=0.7727, F1 gap=-0.0826, simulation FPR=0.1290, clear FPR=0.0831, FPR gap=+0.0459, disagree=19640/400000
+[2026-11-30T23:01:27-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees2_depth3_q8/cpu' for latency measurement...
+[2026-11-30T23:01:27-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T23:01:29-03:00] Generating evaluation keys...
+[2026-11-30T23:01:31-03:00] Evaluation keys ready in 2.085s (46,521,240 bytes).
+[2026-11-30T23:01:31-03:00] Evaluation keys deserialized once in 0.069s.
+[2026-11-30T23:01:31-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T23:01:39-03:00]   10/100 — avg encrypt=0.003721s, avg infer=0.855753s, avg decrypt=0.001441s
+[2026-11-30T23:01:47-03:00]   20/100 — avg encrypt=0.003623s, avg infer=0.822306s, avg decrypt=0.001404s
+[2026-11-30T23:01:55-03:00]   30/100 — avg encrypt=0.003588s, avg infer=0.810385s, avg decrypt=0.001387s
+[2026-11-30T23:02:03-03:00]   40/100 — avg encrypt=0.003644s, avg infer=0.804139s, avg decrypt=0.001384s
+[2026-11-30T23:02:11-03:00]   50/100 — avg encrypt=0.003625s, avg infer=0.800705s, avg decrypt=0.001381s
+[2026-11-30T23:02:19-03:00]   60/100 — avg encrypt=0.003611s, avg infer=0.798477s, avg decrypt=0.001379s
+[2026-11-30T23:02:27-03:00]   70/100 — avg encrypt=0.003598s, avg infer=0.797053s, avg decrypt=0.001383s
+[2026-11-30T23:02:35-03:00]   80/100 — avg encrypt=0.003634s, avg infer=0.796040s, avg decrypt=0.001405s
+[2026-11-30T23:02:43-03:00]   90/100 — avg encrypt=0.003621s, avg infer=0.795134s, avg decrypt=0.001402s
+[2026-11-30T23:02:51-03:00]   100/100 — avg encrypt=0.003610s, avg infer=0.794610s, avg decrypt=0.001398s
+[2026-11-30T23:02:51-03:00] core+segment/trees2_depth3/q8: mean inference=0.794610s on 100 records (encrypt=0.003610s, decrypt=0.001398s, end-to-end=0.799619s), real disagreements=10.
+[2026-11-30T23:02:51-03:00] core+segment/trees2_depth3/q8: gate=FAIL
+[2026-11-30T23:02:51-03:00] core+segment/trees2_depth3/q8: simulation F1 0.6901 is below 0.70
+[2026-11-30T23:02:51-03:00] core+segment/trees2_depth3/q8: mean inference 0.7946s is above 0.70s
+[2026-11-30T23:02:51-03:00] core+segment/trees2_depth4/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T23:02:54-03:00] core+segment/trees2_depth4/q8: validation F1=0.8604, test F1=0.8621, test FPR=0.0576, fit=1.792s
+[2026-11-30T23:02:54-03:00] core+segment/trees2_depth4/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T23:02:54-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T23:02:54-03:00] FHE device: cpu (requested)
+[2026-11-30T23:02:54-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T23:15:27-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T23:15:27-03:00] core+segment/trees2_depth4/q8: compiled in 753.3s on device=cpu.
+[2026-11-30T23:15:27-03:00] core+segment/trees2_depth4/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees2_depth4_q8/cpu'.
+[2026-11-30T23:15:27-03:00] core+segment/trees2_depth4/q8: simulate on 400,000 rows...
+[2026-11-30T23:17:57-03:00] core+segment/trees2_depth4/q8: simulated 40,960/400,000
+[2026-11-30T23:20:26-03:00] core+segment/trees2_depth4/q8: simulated 81,920/400,000
+[2026-11-30T23:22:56-03:00] core+segment/trees2_depth4/q8: simulated 122,880/400,000
+[2026-11-30T23:25:25-03:00] core+segment/trees2_depth4/q8: simulated 163,840/400,000
+[2026-11-30T23:27:39-03:00] core+segment/trees2_depth4/q8: simulated 200,704/400,000
+[2026-11-30T23:30:08-03:00] core+segment/trees2_depth4/q8: simulated 241,664/400,000
+[2026-11-30T23:32:37-03:00] core+segment/trees2_depth4/q8: simulated 282,624/400,000
+[2026-11-30T23:35:06-03:00] core+segment/trees2_depth4/q8: simulated 323,584/400,000
+[2026-11-30T23:37:21-03:00] core+segment/trees2_depth4/q8: simulated 360,448/400,000
+[2026-11-30T23:39:46-03:00] core+segment/trees2_depth4/q8: simulated 400,000/400,000
+[2026-11-30T23:39:46-03:00] core+segment/trees2_depth4/q8: simulation F1=0.7662, clear F1=0.8621, F1 gap=-0.0959, simulation FPR=0.0857, clear FPR=0.0576, FPR gap=+0.0281, disagree=21174/400000
+[2026-11-30T23:39:46-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees2_depth4_q8/cpu' for latency measurement...
+[2026-11-30T23:39:46-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-11-30T23:39:47-03:00] Generating evaluation keys...
+[2026-11-30T23:39:50-03:00] Evaluation keys ready in 2.398s (54,817,688 bytes).
+[2026-11-30T23:39:50-03:00] Evaluation keys deserialized once in 0.079s.
+[2026-11-30T23:39:50-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-11-30T23:40:06-03:00]   10/100 — avg encrypt=0.003574s, avg infer=1.630870s, avg decrypt=0.001411s
+[2026-11-30T23:40:22-03:00]   20/100 — avg encrypt=0.003746s, avg infer=1.591555s, avg decrypt=0.001379s
+[2026-11-30T23:40:37-03:00]   30/100 — avg encrypt=0.003672s, avg infer=1.578871s, avg decrypt=0.001367s
+[2026-11-30T23:40:53-03:00]   40/100 — avg encrypt=0.003635s, avg infer=1.572414s, avg decrypt=0.001359s
+[2026-11-30T23:41:09-03:00]   50/100 — avg encrypt=0.003614s, avg infer=1.568086s, avg decrypt=0.001358s
+[2026-11-30T23:41:24-03:00]   60/100 — avg encrypt=0.003603s, avg infer=1.565436s, avg decrypt=0.001365s
+[2026-11-30T23:41:40-03:00]   70/100 — avg encrypt=0.003645s, avg infer=1.563438s, avg decrypt=0.001363s
+[2026-11-30T23:41:55-03:00]   80/100 — avg encrypt=0.003631s, avg infer=1.562548s, avg decrypt=0.001364s
+[2026-11-30T23:42:11-03:00]   90/100 — avg encrypt=0.003657s, avg infer=1.561365s, avg decrypt=0.001383s
+[2026-11-30T23:42:26-03:00]   100/100 — avg encrypt=0.003646s, avg infer=1.560421s, avg decrypt=0.001379s
+[2026-11-30T23:42:26-03:00] core+segment/trees2_depth4/q8: mean inference=1.560421s on 100 records (encrypt=0.003646s, decrypt=0.001379s, end-to-end=1.565446s), real disagreements=6.
+[2026-11-30T23:42:26-03:00] core+segment/trees2_depth4/q8: gate=FAIL
+[2026-11-30T23:42:26-03:00] core+segment/trees2_depth4/q8: mean inference 1.5604s is above 0.70s
+[2026-11-30T23:42:27-03:00] core+segment/trees3_depth3/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-11-30T23:42:29-03:00] core+segment/trees3_depth3/q8: validation F1=0.7715, test F1=0.7727, test FPR=0.0831, fit=1.636s
+[2026-11-30T23:42:29-03:00] core+segment/trees3_depth3/q8: compiling FHE circuit (this can take a long time)...
+[2026-11-30T23:42:29-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-11-30T23:42:29-03:00] FHE device: cpu (requested)
+[2026-11-30T23:42:29-03:00] Compiling FHE circuit with device='cpu'...
+[2026-11-30T23:55:04-03:00] FHE compilation succeeded on device='cpu'.
+[2026-11-30T23:55:04-03:00] core+segment/trees3_depth3/q8: compiled in 754.8s on device=cpu.
+[2026-11-30T23:55:04-03:00] core+segment/trees3_depth3/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees3_depth3_q8/cpu'.
+[2026-11-30T23:55:04-03:00] core+segment/trees3_depth3/q8: simulate on 400,000 rows...
+[2026-11-30T23:57:34-03:00] core+segment/trees3_depth3/q8: simulated 40,960/400,000
+[2026-12-01T00:00:03-03:00] core+segment/trees3_depth3/q8: simulated 81,920/400,000
+[2026-12-01T00:02:33-03:00] core+segment/trees3_depth3/q8: simulated 122,880/400,000
+[2026-12-01T00:05:02-03:00] core+segment/trees3_depth3/q8: simulated 163,840/400,000
+[2026-12-01T00:07:17-03:00] core+segment/trees3_depth3/q8: simulated 200,704/400,000
+[2026-12-01T00:09:46-03:00] core+segment/trees3_depth3/q8: simulated 241,664/400,000
+[2026-12-01T00:12:15-03:00] core+segment/trees3_depth3/q8: simulated 282,624/400,000
+[2026-12-01T00:14:45-03:00] core+segment/trees3_depth3/q8: simulated 323,584/400,000
+[2026-12-01T00:16:59-03:00] core+segment/trees3_depth3/q8: simulated 360,448/400,000
+[2026-12-01T00:19:23-03:00] core+segment/trees3_depth3/q8: simulated 400,000/400,000
+[2026-12-01T00:19:23-03:00] core+segment/trees3_depth3/q8: simulation F1=0.7514, clear F1=0.7727, F1 gap=-0.0213, simulation FPR=0.0915, clear FPR=0.0831, FPR gap=+0.0084, disagree=5216/400000
+[2026-12-01T00:19:23-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees3_depth3_q8/cpu' for latency measurement...
+[2026-12-01T00:19:23-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T00:19:25-03:00] Generating evaluation keys...
+[2026-12-01T00:19:27-03:00] Evaluation keys ready in 2.093s (46,521,240 bytes).
+[2026-12-01T00:19:27-03:00] Evaluation keys deserialized once in 0.069s.
+[2026-12-01T00:19:27-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T00:19:39-03:00]   10/100 — avg encrypt=0.003584s, avg infer=1.190743s, avg decrypt=0.001479s
+[2026-12-01T00:19:50-03:00]   20/100 — avg encrypt=0.003584s, avg infer=1.155878s, avg decrypt=0.001464s
+[2026-12-01T00:20:02-03:00]   30/100 — avg encrypt=0.003571s, avg infer=1.144091s, avg decrypt=0.001455s
+[2026-12-01T00:20:13-03:00]   40/100 — avg encrypt=0.003569s, avg infer=1.138051s, avg decrypt=0.001517s
+[2026-12-01T00:20:24-03:00]   50/100 — avg encrypt=0.003636s, avg infer=1.134389s, avg decrypt=0.001506s
+[2026-12-01T00:20:35-03:00]   60/100 — avg encrypt=0.003626s, avg infer=1.132329s, avg decrypt=0.001502s
+[2026-12-01T00:20:47-03:00]   70/100 — avg encrypt=0.003619s, avg infer=1.130691s, avg decrypt=0.001502s
+[2026-12-01T00:20:58-03:00]   80/100 — avg encrypt=0.003612s, avg infer=1.129584s, avg decrypt=0.001497s
+[2026-12-01T00:21:09-03:00]   90/100 — avg encrypt=0.003603s, avg infer=1.128671s, avg decrypt=0.001494s
+[2026-12-01T00:21:21-03:00]   100/100 — avg encrypt=0.003599s, avg infer=1.128238s, avg decrypt=0.001488s
+[2026-12-01T00:21:21-03:00] core+segment/trees3_depth3/q8: mean inference=1.128238s on 100 records (encrypt=0.003599s, decrypt=0.001488s, end-to-end=1.133325s), real disagreements=5.
+[2026-12-01T00:21:21-03:00] core+segment/trees3_depth3/q8: gate=FAIL
+[2026-12-01T00:21:21-03:00] core+segment/trees3_depth3/q8: mean inference 1.1282s is above 0.70s
+[2026-12-01T00:21:21-03:00] core+segment/trees4_depth3/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T00:21:24-03:00] core+segment/trees4_depth3/q8: validation F1=0.7715, test F1=0.7727, test FPR=0.0831, fit=1.782s
+[2026-12-01T00:21:24-03:00] core+segment/trees4_depth3/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T00:21:24-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T00:21:24-03:00] FHE device: cpu (requested)
+[2026-12-01T00:21:24-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T00:33:57-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T00:33:57-03:00] core+segment/trees4_depth3/q8: compiled in 753.1s on device=cpu.
+[2026-12-01T00:33:57-03:00] core+segment/trees4_depth3/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees4_depth3_q8/cpu'.
+[2026-12-01T00:33:57-03:00] core+segment/trees4_depth3/q8: simulate on 400,000 rows...
+[2026-12-01T00:36:28-03:00] core+segment/trees4_depth3/q8: simulated 40,960/400,000
+[2026-12-01T00:38:58-03:00] core+segment/trees4_depth3/q8: simulated 81,920/400,000
+[2026-12-01T00:41:28-03:00] core+segment/trees4_depth3/q8: simulated 122,880/400,000
+[2026-12-01T00:43:59-03:00] core+segment/trees4_depth3/q8: simulated 163,840/400,000
+[2026-12-01T00:46:14-03:00] core+segment/trees4_depth3/q8: simulated 200,704/400,000
+[2026-12-01T00:48:44-03:00] core+segment/trees4_depth3/q8: simulated 241,664/400,000
+[2026-12-01T00:51:15-03:00] core+segment/trees4_depth3/q8: simulated 282,624/400,000
+[2026-12-01T00:53:45-03:00] core+segment/trees4_depth3/q8: simulated 323,584/400,000
+[2026-12-01T00:56:00-03:00] core+segment/trees4_depth3/q8: simulated 360,448/400,000
+[2026-12-01T00:58:25-03:00] core+segment/trees4_depth3/q8: simulated 400,000/400,000
+[2026-12-01T00:58:25-03:00] core+segment/trees4_depth3/q8: simulation F1=0.7610, clear F1=0.7727, F1 gap=-0.0117, simulation FPR=0.0878, clear FPR=0.0831, FPR gap=+0.0047, disagree=2916/400000
+[2026-12-01T00:58:25-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment_trees4_depth3_q8/cpu' for latency measurement...
+[2026-12-01T00:58:25-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T00:58:27-03:00] Generating evaluation keys...
+[2026-12-01T00:58:29-03:00] Evaluation keys ready in 2.094s (46,521,240 bytes).
+[2026-12-01T00:58:29-03:00] Evaluation keys deserialized once in 0.068s.
+[2026-12-01T00:58:29-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T00:58:43-03:00]   10/100 — avg encrypt=0.003566s, avg infer=1.442585s, avg decrypt=0.001566s
+[2026-12-01T00:58:57-03:00]   20/100 — avg encrypt=0.003553s, avg infer=1.411686s, avg decrypt=0.001528s
+[2026-12-01T00:59:11-03:00]   30/100 — avg encrypt=0.003557s, avg infer=1.401179s, avg decrypt=0.001534s
+[2026-12-01T00:59:25-03:00]   40/100 — avg encrypt=0.003555s, avg infer=1.395813s, avg decrypt=0.001529s
+[2026-12-01T00:59:39-03:00]   50/100 — avg encrypt=0.003602s, avg infer=1.391378s, avg decrypt=0.001549s
+[2026-12-01T00:59:52-03:00]   60/100 — avg encrypt=0.003592s, avg infer=1.388634s, avg decrypt=0.001545s
+[2026-12-01T01:00:06-03:00]   70/100 — avg encrypt=0.003585s, avg infer=1.385835s, avg decrypt=0.001540s
+[2026-12-01T01:00:20-03:00]   80/100 — avg encrypt=0.003581s, avg infer=1.384213s, avg decrypt=0.001538s
+[2026-12-01T01:00:34-03:00]   90/100 — avg encrypt=0.003575s, avg infer=1.382663s, avg decrypt=0.001536s
+[2026-12-01T01:00:48-03:00]   100/100 — avg encrypt=0.003588s, avg infer=1.381812s, avg decrypt=0.001540s
+[2026-12-01T01:00:48-03:00] core+segment/trees4_depth3/q8: mean inference=1.381812s on 100 records (encrypt=0.003588s, decrypt=0.001540s, end-to-end=1.386940s), real disagreements=8.
+[2026-12-01T01:00:48-03:00] core+segment/trees4_depth3/q8: gate=FAIL
+[2026-12-01T01:00:48-03:00] core+segment/trees4_depth3/q8: mean inference 1.3818s is above 0.70s
+[2026-12-01T01:00:48-03:00] core+window/trees2_depth4/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T01:00:51-03:00] core+window/trees2_depth4/q8: validation F1=0.8460, test F1=0.8465, test FPR=0.0465, fit=1.793s
+[2026-12-01T01:00:51-03:00] core+window/trees2_depth4/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T01:00:51-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T01:00:51-03:00] FHE device: cpu (requested)
+[2026-12-01T01:00:51-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T01:13:23-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T01:13:23-03:00] core+window/trees2_depth4/q8: compiled in 752.2s on device=cpu.
+[2026-12-01T01:13:23-03:00] core+window/trees2_depth4/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+window_trees2_depth4_q8/cpu'.
+[2026-12-01T01:13:23-03:00] core+window/trees2_depth4/q8: simulate on 400,000 rows...
+[2026-12-01T01:15:53-03:00] core+window/trees2_depth4/q8: simulated 40,960/400,000
+[2026-12-01T01:18:23-03:00] core+window/trees2_depth4/q8: simulated 81,920/400,000
+[2026-12-01T01:20:52-03:00] core+window/trees2_depth4/q8: simulated 122,880/400,000
+[2026-12-01T01:23:22-03:00] core+window/trees2_depth4/q8: simulated 163,840/400,000
+[2026-12-01T01:25:37-03:00] core+window/trees2_depth4/q8: simulated 200,704/400,000
+[2026-12-01T01:28:06-03:00] core+window/trees2_depth4/q8: simulated 241,664/400,000
+[2026-12-01T01:30:36-03:00] core+window/trees2_depth4/q8: simulated 282,624/400,000
+[2026-12-01T01:33:05-03:00] core+window/trees2_depth4/q8: simulated 323,584/400,000
+[2026-12-01T01:35:20-03:00] core+window/trees2_depth4/q8: simulated 360,448/400,000
+[2026-12-01T01:37:44-03:00] core+window/trees2_depth4/q8: simulated 400,000/400,000
+[2026-12-01T01:37:44-03:00] core+window/trees2_depth4/q8: simulation F1=0.7495, clear F1=0.8465, F1 gap=-0.0971, simulation FPR=0.0709, clear FPR=0.0465, FPR gap=+0.0244, disagree=18637/400000
+[2026-12-01T01:37:44-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+window_trees2_depth4_q8/cpu' for latency measurement...
+[2026-12-01T01:37:44-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T01:37:46-03:00] Generating evaluation keys...
+[2026-12-01T01:37:48-03:00] Evaluation keys ready in 2.386s (54,817,688 bytes).
+[2026-12-01T01:37:48-03:00] Evaluation keys deserialized once in 0.078s.
+[2026-12-01T01:37:48-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T01:38:05-03:00]   10/100 — avg encrypt=0.003546s, avg infer=1.639892s, avg decrypt=0.001411s
+[2026-12-01T01:38:20-03:00]   20/100 — avg encrypt=0.003539s, avg infer=1.601261s, avg decrypt=0.001396s
+[2026-12-01T01:38:36-03:00]   30/100 — avg encrypt=0.003544s, avg infer=1.589706s, avg decrypt=0.001392s
+[2026-12-01T01:38:52-03:00]   40/100 — avg encrypt=0.003550s, avg infer=1.583957s, avg decrypt=0.001384s
+[2026-12-01T01:39:07-03:00]   50/100 — avg encrypt=0.003549s, avg infer=1.580064s, avg decrypt=0.001387s
+[2026-12-01T01:39:23-03:00]   60/100 — avg encrypt=0.003548s, avg infer=1.578573s, avg decrypt=0.001385s
+[2026-12-01T01:39:39-03:00]   70/100 — avg encrypt=0.003549s, avg infer=1.578205s, avg decrypt=0.001387s
+[2026-12-01T01:39:55-03:00]   80/100 — avg encrypt=0.003548s, avg infer=1.577371s, avg decrypt=0.001389s
+[2026-12-01T01:40:11-03:00]   90/100 — avg encrypt=0.003549s, avg infer=1.576969s, avg decrypt=0.001388s
+[2026-12-01T01:40:26-03:00]   100/100 — avg encrypt=0.003550s, avg infer=1.576017s, avg decrypt=0.001389s
+[2026-12-01T01:40:26-03:00] core+window/trees2_depth4/q8: mean inference=1.576017s on 100 records (encrypt=0.003550s, decrypt=0.001389s, end-to-end=1.580957s), real disagreements=7.
+[2026-12-01T01:40:26-03:00] core+window/trees2_depth4/q8: gate=FAIL
+[2026-12-01T01:40:26-03:00] core+window/trees2_depth4/q8: mean inference 1.5760s is above 0.70s
+[2026-12-01T01:40:27-03:00] core+port/trees2_depth3/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T01:40:29-03:00] core+port/trees2_depth3/q8: validation F1=0.7420, test F1=0.7441, test FPR=0.1112, fit=1.470s
+[2026-12-01T01:40:29-03:00] core+port/trees2_depth3/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T01:40:29-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T01:40:29-03:00] FHE device: cpu (requested)
+[2026-12-01T01:40:29-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T01:53:02-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T01:53:02-03:00] core+port/trees2_depth3/q8: compiled in 753.4s on device=cpu.
+[2026-12-01T01:53:02-03:00] core+port/trees2_depth3/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+port_trees2_depth3_q8/cpu'.
+[2026-12-01T01:53:02-03:00] core+port/trees2_depth3/q8: simulate on 400,000 rows...
+[2026-12-01T01:55:31-03:00] core+port/trees2_depth3/q8: simulated 40,960/400,000
+[2026-12-01T01:58:00-03:00] core+port/trees2_depth3/q8: simulated 81,920/400,000
+[2026-12-01T02:00:28-03:00] core+port/trees2_depth3/q8: simulated 122,880/400,000
+[2026-12-01T02:02:57-03:00] core+port/trees2_depth3/q8: simulated 163,840/400,000
+[2026-12-01T02:05:10-03:00] core+port/trees2_depth3/q8: simulated 200,704/400,000
+[2026-12-01T02:07:38-03:00] core+port/trees2_depth3/q8: simulated 241,664/400,000
+[2026-12-01T02:10:07-03:00] core+port/trees2_depth3/q8: simulated 282,624/400,000
+[2026-12-01T02:12:35-03:00] core+port/trees2_depth3/q8: simulated 323,584/400,000
+[2026-12-01T02:14:49-03:00] core+port/trees2_depth3/q8: simulated 360,448/400,000
+[2026-12-01T02:17:12-03:00] core+port/trees2_depth3/q8: simulated 400,000/400,000
+[2026-12-01T02:17:12-03:00] core+port/trees2_depth3/q8: simulation F1=0.6920, clear F1=0.7441, F1 gap=-0.0522, simulation FPR=0.0977, clear FPR=0.1112, FPR gap=-0.0134, disagree=15768/400000
+[2026-12-01T02:17:12-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+port_trees2_depth3_q8/cpu' for latency measurement...
+[2026-12-01T02:17:12-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T02:17:13-03:00] Generating evaluation keys...
+[2026-12-01T02:17:15-03:00] Evaluation keys ready in 2.089s (46,521,240 bytes).
+[2026-12-01T02:17:16-03:00] Evaluation keys deserialized once in 0.068s.
+[2026-12-01T02:17:16-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T02:17:24-03:00]   10/100 — avg encrypt=0.003531s, avg infer=0.875278s, avg decrypt=0.001377s
+[2026-12-01T02:17:32-03:00]   20/100 — avg encrypt=0.003532s, avg infer=0.841046s, avg decrypt=0.001360s
+[2026-12-01T02:17:41-03:00]   30/100 — avg encrypt=0.003533s, avg infer=0.829250s, avg decrypt=0.001359s
+[2026-12-01T02:17:49-03:00]   40/100 — avg encrypt=0.003545s, avg infer=0.823903s, avg decrypt=0.001372s
+[2026-12-01T02:17:57-03:00]   50/100 — avg encrypt=0.003587s, avg infer=0.821258s, avg decrypt=0.001391s
+[2026-12-01T02:18:05-03:00]   60/100 — avg encrypt=0.003579s, avg infer=0.818878s, avg decrypt=0.001390s
+[2026-12-01T02:18:13-03:00]   70/100 — avg encrypt=0.003654s, avg infer=0.817727s, avg decrypt=0.001385s
+[2026-12-01T02:18:21-03:00]   80/100 — avg encrypt=0.003640s, avg infer=0.816590s, avg decrypt=0.001386s
+[2026-12-01T02:18:29-03:00]   90/100 — avg encrypt=0.003663s, avg infer=0.815723s, avg decrypt=0.001386s
+[2026-12-01T02:18:38-03:00]   100/100 — avg encrypt=0.003653s, avg infer=0.814805s, avg decrypt=0.001385s
+[2026-12-01T02:18:38-03:00] core+port/trees2_depth3/q8: mean inference=0.814805s on 100 records (encrypt=0.003653s, decrypt=0.001385s, end-to-end=0.819843s), real disagreements=4.
+[2026-12-01T02:18:38-03:00] core+port/trees2_depth3/q8: gate=FAIL
+[2026-12-01T02:18:38-03:00] core+port/trees2_depth3/q8: simulation F1 0.6920 is below 0.70
+[2026-12-01T02:18:38-03:00] core+port/trees2_depth3/q8: mean inference 0.8148s is above 0.70s
+[2026-12-01T02:18:38-03:00] core+port/trees2_depth4/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T02:18:41-03:00] core+port/trees2_depth4/q8: validation F1=0.7822, test F1=0.7829, test FPR=0.1043, fit=1.749s
+[2026-12-01T02:18:41-03:00] core+port/trees2_depth4/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T02:18:41-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T02:18:41-03:00] FHE device: cpu (requested)
+[2026-12-01T02:18:41-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T02:31:12-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T02:31:12-03:00] core+port/trees2_depth4/q8: compiled in 751.2s on device=cpu.
+[2026-12-01T02:31:12-03:00] core+port/trees2_depth4/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+port_trees2_depth4_q8/cpu'.
+[2026-12-01T02:31:12-03:00] core+port/trees2_depth4/q8: simulate on 400,000 rows...
+[2026-12-01T02:33:42-03:00] core+port/trees2_depth4/q8: simulated 40,960/400,000
+[2026-12-01T02:36:11-03:00] core+port/trees2_depth4/q8: simulated 81,920/400,000
+[2026-12-01T02:38:40-03:00] core+port/trees2_depth4/q8: simulated 122,880/400,000
+[2026-12-01T02:41:09-03:00] core+port/trees2_depth4/q8: simulated 163,840/400,000
+[2026-12-01T02:43:24-03:00] core+port/trees2_depth4/q8: simulated 200,704/400,000
+[2026-12-01T02:45:53-03:00] core+port/trees2_depth4/q8: simulated 241,664/400,000
+[2026-12-01T02:48:23-03:00] core+port/trees2_depth4/q8: simulated 282,624/400,000
+[2026-12-01T02:50:52-03:00] core+port/trees2_depth4/q8: simulated 323,584/400,000
+[2026-12-01T02:53:07-03:00] core+port/trees2_depth4/q8: simulated 360,448/400,000
+[2026-12-01T02:55:32-03:00] core+port/trees2_depth4/q8: simulated 400,000/400,000
+[2026-12-01T02:55:32-03:00] core+port/trees2_depth4/q8: simulation F1=0.7010, clear F1=0.7829, F1 gap=-0.0819, simulation FPR=0.1108, clear FPR=0.1043, FPR gap=+0.0065, disagree=22861/400000
+[2026-12-01T02:55:32-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+port_trees2_depth4_q8/cpu' for latency measurement...
+[2026-12-01T02:55:32-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T02:55:33-03:00] Generating evaluation keys...
+[2026-12-01T02:55:36-03:00] Evaluation keys ready in 2.533s (54,817,688 bytes).
+[2026-12-01T02:55:36-03:00] Evaluation keys deserialized once in 0.138s.
+[2026-12-01T02:55:36-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T02:55:51-03:00]   10/100 — avg encrypt=0.003602s, avg infer=1.462052s, avg decrypt=0.001412s
+[2026-12-01T02:56:05-03:00]   20/100 — avg encrypt=0.003590s, avg infer=1.421673s, avg decrypt=0.001399s
+[2026-12-01T02:56:18-03:00]   30/100 — avg encrypt=0.003582s, avg infer=1.407923s, avg decrypt=0.001389s
+[2026-12-01T02:56:32-03:00]   40/100 — avg encrypt=0.003590s, avg infer=1.399900s, avg decrypt=0.001400s
+[2026-12-01T02:56:46-03:00]   50/100 — avg encrypt=0.003581s, avg infer=1.395919s, avg decrypt=0.001392s
+[2026-12-01T02:57:00-03:00]   60/100 — avg encrypt=0.003572s, avg infer=1.393690s, avg decrypt=0.001391s
+[2026-12-01T02:57:14-03:00]   70/100 — avg encrypt=0.003566s, avg infer=1.391833s, avg decrypt=0.001389s
+[2026-12-01T02:57:28-03:00]   80/100 — avg encrypt=0.003561s, avg infer=1.390542s, avg decrypt=0.001385s
+[2026-12-01T02:57:41-03:00]   90/100 — avg encrypt=0.003561s, avg infer=1.389389s, avg decrypt=0.001382s
+[2026-12-01T02:57:55-03:00]   100/100 — avg encrypt=0.003559s, avg infer=1.388447s, avg decrypt=0.001379s
+[2026-12-01T02:57:55-03:00] core+port/trees2_depth4/q8: mean inference=1.388447s on 100 records (encrypt=0.003559s, decrypt=0.001379s, end-to-end=1.393386s), real disagreements=7.
+[2026-12-01T02:57:55-03:00] core+port/trees2_depth4/q8: gate=FAIL
+[2026-12-01T02:57:55-03:00] core+port/trees2_depth4/q8: mean inference 1.3884s is above 0.70s
+[2026-12-01T02:57:56-03:00] core+port/trees3_depth3/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T02:57:58-03:00] core+port/trees3_depth3/q8: validation F1=0.7420, test F1=0.7441, test FPR=0.1112, fit=1.828s
+[2026-12-01T02:57:58-03:00] core+port/trees3_depth3/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T02:57:58-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T02:57:58-03:00] FHE device: cpu (requested)
+[2026-12-01T02:57:58-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T03:10:38-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T03:10:38-03:00] core+port/trees3_depth3/q8: compiled in 759.5s on device=cpu.
+[2026-12-01T03:10:38-03:00] core+port/trees3_depth3/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+port_trees3_depth3_q8/cpu'.
+[2026-12-01T03:10:38-03:00] core+port/trees3_depth3/q8: simulate on 400,000 rows...
+[2026-12-01T03:13:08-03:00] core+port/trees3_depth3/q8: simulated 40,960/400,000
+[2026-12-01T03:15:37-03:00] core+port/trees3_depth3/q8: simulated 81,920/400,000
+[2026-12-01T03:18:07-03:00] core+port/trees3_depth3/q8: simulated 122,880/400,000
+[2026-12-01T03:20:35-03:00] core+port/trees3_depth3/q8: simulated 163,840/400,000
+[2026-12-01T03:22:49-03:00] core+port/trees3_depth3/q8: simulated 200,704/400,000
+[2026-12-01T03:25:18-03:00] core+port/trees3_depth3/q8: simulated 241,664/400,000
+[2026-12-01T03:27:47-03:00] core+port/trees3_depth3/q8: simulated 282,624/400,000
+[2026-12-01T03:30:15-03:00] core+port/trees3_depth3/q8: simulated 323,584/400,000
+[2026-12-01T03:32:29-03:00] core+port/trees3_depth3/q8: simulated 360,448/400,000
+[2026-12-01T03:34:53-03:00] core+port/trees3_depth3/q8: simulated 400,000/400,000
+[2026-12-01T03:34:53-03:00] core+port/trees3_depth3/q8: simulation F1=0.7307, clear F1=0.7441, F1 gap=-0.0134, simulation FPR=0.1109, clear FPR=0.1112, FPR gap=-0.0003, disagree=4176/400000
+[2026-12-01T03:34:53-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+port_trees3_depth3_q8/cpu' for latency measurement...
+[2026-12-01T03:34:53-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T03:34:54-03:00] Generating evaluation keys...
+[2026-12-01T03:34:56-03:00] Evaluation keys ready in 2.100s (46,521,240 bytes).
+[2026-12-01T03:34:56-03:00] Evaluation keys deserialized once in 0.069s.
+[2026-12-01T03:34:56-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T03:35:09-03:00]   10/100 — avg encrypt=0.003573s, avg infer=1.199734s, avg decrypt=0.001471s
+[2026-12-01T03:35:20-03:00]   20/100 — avg encrypt=0.003552s, avg infer=1.167927s, avg decrypt=0.001444s
+[2026-12-01T03:35:31-03:00]   30/100 — avg encrypt=0.003556s, avg infer=1.161395s, avg decrypt=0.001450s
+[2026-12-01T03:35:43-03:00]   40/100 — avg encrypt=0.003550s, avg infer=1.157154s, avg decrypt=0.001447s
+[2026-12-01T03:35:54-03:00]   50/100 — avg encrypt=0.003549s, avg infer=1.153818s, avg decrypt=0.001446s
+[2026-12-01T03:36:06-03:00]   60/100 — avg encrypt=0.003547s, avg infer=1.152562s, avg decrypt=0.001444s
+[2026-12-01T03:36:17-03:00]   70/100 — avg encrypt=0.003571s, avg infer=1.152117s, avg decrypt=0.001455s
+[2026-12-01T03:36:29-03:00]   80/100 — avg encrypt=0.003568s, avg infer=1.151282s, avg decrypt=0.001454s
+[2026-12-01T03:36:40-03:00]   90/100 — avg encrypt=0.003562s, avg infer=1.150444s, avg decrypt=0.001454s
+[2026-12-01T03:36:52-03:00]   100/100 — avg encrypt=0.003563s, avg infer=1.149697s, avg decrypt=0.001456s
+[2026-12-01T03:36:52-03:00] core+port/trees3_depth3/q8: mean inference=1.149697s on 100 records (encrypt=0.003563s, decrypt=0.001456s, end-to-end=1.154716s), real disagreements=7.
+[2026-12-01T03:36:52-03:00] core+port/trees3_depth3/q8: gate=FAIL
+[2026-12-01T03:36:52-03:00] core+port/trees3_depth3/q8: mean inference 1.1497s is above 0.70s
+[2026-12-01T03:36:52-03:00] core+port/trees4_depth3/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T03:36:55-03:00] core+port/trees4_depth3/q8: validation F1=0.7420, test F1=0.7441, test FPR=0.1112, fit=1.845s
+[2026-12-01T03:36:55-03:00] core+port/trees4_depth3/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T03:36:55-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T03:36:55-03:00] FHE device: cpu (requested)
+[2026-12-01T03:36:55-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T03:49:27-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T03:49:27-03:00] core+port/trees4_depth3/q8: compiled in 752.4s on device=cpu.
+[2026-12-01T03:49:27-03:00] core+port/trees4_depth3/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+port_trees4_depth3_q8/cpu'.
+[2026-12-01T03:49:27-03:00] core+port/trees4_depth3/q8: simulate on 400,000 rows...
+[2026-12-01T03:51:58-03:00] core+port/trees4_depth3/q8: simulated 40,960/400,000
+[2026-12-01T03:54:28-03:00] core+port/trees4_depth3/q8: simulated 81,920/400,000
+[2026-12-01T03:56:58-03:00] core+port/trees4_depth3/q8: simulated 122,880/400,000
+[2026-12-01T03:59:27-03:00] core+port/trees4_depth3/q8: simulated 163,840/400,000
+[2026-12-01T04:01:42-03:00] core+port/trees4_depth3/q8: simulated 200,704/400,000
+[2026-12-01T04:04:12-03:00] core+port/trees4_depth3/q8: simulated 241,664/400,000
+[2026-12-01T04:06:42-03:00] core+port/trees4_depth3/q8: simulated 282,624/400,000
+[2026-12-01T04:09:11-03:00] core+port/trees4_depth3/q8: simulated 323,584/400,000
+[2026-12-01T04:11:26-03:00] core+port/trees4_depth3/q8: simulated 360,448/400,000
+[2026-12-01T04:13:52-03:00] core+port/trees4_depth3/q8: simulated 400,000/400,000
+[2026-12-01T04:13:52-03:00] core+port/trees4_depth3/q8: simulation F1=0.7332, clear F1=0.7441, F1 gap=-0.0110, simulation FPR=0.1082, clear FPR=0.1112, FPR gap=-0.0030, disagree=3643/400000
+[2026-12-01T04:13:52-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+port_trees4_depth3_q8/cpu' for latency measurement...
+[2026-12-01T04:13:52-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T04:13:53-03:00] Generating evaluation keys...
+[2026-12-01T04:13:55-03:00] Evaluation keys ready in 2.096s (46,521,240 bytes).
+[2026-12-01T04:13:55-03:00] Evaluation keys deserialized once in 0.072s.
+[2026-12-01T04:13:55-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T04:14:10-03:00]   10/100 — avg encrypt=0.003572s, avg infer=1.423195s, avg decrypt=0.001575s
+[2026-12-01T04:14:23-03:00]   20/100 — avg encrypt=0.003564s, avg infer=1.387206s, avg decrypt=0.001542s
+[2026-12-01T04:14:37-03:00]   30/100 — avg encrypt=0.003560s, avg infer=1.376427s, avg decrypt=0.001529s
+[2026-12-01T04:14:51-03:00]   40/100 — avg encrypt=0.003560s, avg infer=1.370593s, avg decrypt=0.001529s
+[2026-12-01T04:15:04-03:00]   50/100 — avg encrypt=0.003557s, avg infer=1.366914s, avg decrypt=0.001519s
+[2026-12-01T04:15:18-03:00]   60/100 — avg encrypt=0.003564s, avg infer=1.365113s, avg decrypt=0.001520s
+[2026-12-01T04:15:31-03:00]   70/100 — avg encrypt=0.003625s, avg infer=1.363500s, avg decrypt=0.001544s
+[2026-12-01T04:15:45-03:00]   80/100 — avg encrypt=0.003618s, avg infer=1.362973s, avg decrypt=0.001543s
+[2026-12-01T04:15:59-03:00]   90/100 — avg encrypt=0.003612s, avg infer=1.362161s, avg decrypt=0.001543s
+[2026-12-01T04:16:12-03:00]   100/100 — avg encrypt=0.003619s, avg infer=1.361549s, avg decrypt=0.001544s
+[2026-12-01T04:16:12-03:00] core+port/trees4_depth3/q8: mean inference=1.361549s on 100 records (encrypt=0.003619s, decrypt=0.001544s, end-to-end=1.366712s), real disagreements=7.
+[2026-12-01T04:16:12-03:00] core+port/trees4_depth3/q8: gate=FAIL
+[2026-12-01T04:16:12-03:00] core+port/trees4_depth3/q8: mean inference 1.3615s is above 0.70s
+[2026-12-01T04:16:13-03:00] core+segment+window/trees2_depth4/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T04:16:15-03:00] core+segment+window/trees2_depth4/q8: validation F1=0.8810, test F1=0.8831, test FPR=0.0350, fit=1.879s
+[2026-12-01T04:16:15-03:00] core+segment+window/trees2_depth4/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T04:16:15-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T04:16:15-03:00] FHE device: cpu (requested)
+[2026-12-01T04:16:15-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T04:28:49-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T04:28:49-03:00] core+segment+window/trees2_depth4/q8: compiled in 753.3s on device=cpu.
+[2026-12-01T04:28:49-03:00] core+segment+window/trees2_depth4/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment+window_trees2_depth4_q8/cpu'.
+[2026-12-01T04:28:49-03:00] core+segment+window/trees2_depth4/q8: simulate on 400,000 rows...
+[2026-12-01T04:31:20-03:00] core+segment+window/trees2_depth4/q8: simulated 40,960/400,000
+[2026-12-01T04:33:51-03:00] core+segment+window/trees2_depth4/q8: simulated 81,920/400,000
+[2026-12-01T04:36:21-03:00] core+segment+window/trees2_depth4/q8: simulated 122,880/400,000
+[2026-12-01T04:38:51-03:00] core+segment+window/trees2_depth4/q8: simulated 163,840/400,000
+[2026-12-01T04:41:06-03:00] core+segment+window/trees2_depth4/q8: simulated 200,704/400,000
+[2026-12-01T04:43:37-03:00] core+segment+window/trees2_depth4/q8: simulated 241,664/400,000
+[2026-12-01T04:46:07-03:00] core+segment+window/trees2_depth4/q8: simulated 282,624/400,000
+[2026-12-01T04:48:37-03:00] core+segment+window/trees2_depth4/q8: simulated 323,584/400,000
+[2026-12-01T04:50:52-03:00] core+segment+window/trees2_depth4/q8: simulated 360,448/400,000
+[2026-12-01T04:53:17-03:00] core+segment+window/trees2_depth4/q8: simulated 400,000/400,000
+[2026-12-01T04:53:17-03:00] core+segment+window/trees2_depth4/q8: simulation F1=0.7958, clear F1=0.8831, F1 gap=-0.0873, simulation FPR=0.0550, clear FPR=0.0350, FPR gap=+0.0199, disagree=15179/400000
+[2026-12-01T04:53:18-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment+window_trees2_depth4_q8/cpu' for latency measurement...
+[2026-12-01T04:53:18-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T04:53:19-03:00] Generating evaluation keys...
+[2026-12-01T04:53:21-03:00] Evaluation keys ready in 2.405s (54,817,688 bytes).
+[2026-12-01T04:53:22-03:00] Evaluation keys deserialized once in 0.081s.
+[2026-12-01T04:53:22-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T04:53:38-03:00]   10/100 — avg encrypt=0.003701s, avg infer=1.641446s, avg decrypt=0.001407s
+[2026-12-01T04:53:54-03:00]   20/100 — avg encrypt=0.003717s, avg infer=1.602700s, avg decrypt=0.001378s
+[2026-12-01T04:54:09-03:00]   30/100 — avg encrypt=0.003838s, avg infer=1.588800s, avg decrypt=0.001445s
+[2026-12-01T04:54:25-03:00]   40/100 — avg encrypt=0.003809s, avg infer=1.581973s, avg decrypt=0.001422s
+[2026-12-01T04:54:41-03:00]   50/100 — avg encrypt=0.003780s, avg infer=1.577686s, avg decrypt=0.001405s
+[2026-12-01T04:54:56-03:00]   60/100 — avg encrypt=0.003768s, avg infer=1.576359s, avg decrypt=0.001400s
+[2026-12-01T04:55:12-03:00]   70/100 — avg encrypt=0.003787s, avg infer=1.574164s, avg decrypt=0.001407s
+[2026-12-01T04:55:28-03:00]   80/100 — avg encrypt=0.003777s, avg infer=1.571191s, avg decrypt=0.001400s
+[2026-12-01T04:55:43-03:00]   90/100 — avg encrypt=0.003768s, avg infer=1.570300s, avg decrypt=0.001396s
+[2026-12-01T04:55:59-03:00]   100/100 — avg encrypt=0.003760s, avg infer=1.569832s, avg decrypt=0.001394s
+[2026-12-01T04:55:59-03:00] core+segment+window/trees2_depth4/q8: mean inference=1.569832s on 100 records (encrypt=0.003760s, decrypt=0.001394s, end-to-end=1.574987s), real disagreements=5.
+[2026-12-01T04:55:59-03:00] core+segment+window/trees2_depth4/q8: gate=FAIL
+[2026-12-01T04:55:59-03:00] core+segment+window/trees2_depth4/q8: mean inference 1.5698s is above 0.70s
+[2026-12-01T04:56:00-03:00] core+segment+port/trees2_depth3/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T04:56:02-03:00] core+segment+port/trees2_depth3/q8: validation F1=0.7420, test F1=0.7441, test FPR=0.1112, fit=1.564s
+[2026-12-01T04:56:02-03:00] core+segment+port/trees2_depth3/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T04:56:02-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T04:56:02-03:00] FHE device: cpu (requested)
+[2026-12-01T04:56:02-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T05:08:33-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T05:08:33-03:00] core+segment+port/trees2_depth3/q8: compiled in 751.5s on device=cpu.
+[2026-12-01T05:08:33-03:00] core+segment+port/trees2_depth3/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees2_depth3_q8/cpu'.
+[2026-12-01T05:08:33-03:00] core+segment+port/trees2_depth3/q8: simulate on 400,000 rows...
+[2026-12-01T05:11:02-03:00] core+segment+port/trees2_depth3/q8: simulated 40,960/400,000
+[2026-12-01T05:13:30-03:00] core+segment+port/trees2_depth3/q8: simulated 81,920/400,000
+[2026-12-01T05:15:59-03:00] core+segment+port/trees2_depth3/q8: simulated 122,880/400,000
+[2026-12-01T05:18:27-03:00] core+segment+port/trees2_depth3/q8: simulated 163,840/400,000
+[2026-12-01T05:20:41-03:00] core+segment+port/trees2_depth3/q8: simulated 200,704/400,000
+[2026-12-01T05:23:09-03:00] core+segment+port/trees2_depth3/q8: simulated 241,664/400,000
+[2026-12-01T05:25:37-03:00] core+segment+port/trees2_depth3/q8: simulated 282,624/400,000
+[2026-12-01T05:28:06-03:00] core+segment+port/trees2_depth3/q8: simulated 323,584/400,000
+[2026-12-01T05:30:19-03:00] core+segment+port/trees2_depth3/q8: simulated 360,448/400,000
+[2026-12-01T05:32:42-03:00] core+segment+port/trees2_depth3/q8: simulated 400,000/400,000
+[2026-12-01T05:32:43-03:00] core+segment+port/trees2_depth3/q8: simulation F1=0.6903, clear F1=0.7441, F1 gap=-0.0538, simulation FPR=0.0979, clear FPR=0.1112, FPR gap=-0.0133, disagree=15776/400000
+[2026-12-01T05:32:43-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees2_depth3_q8/cpu' for latency measurement...
+[2026-12-01T05:32:43-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T05:32:44-03:00] Generating evaluation keys...
+[2026-12-01T05:32:46-03:00] Evaluation keys ready in 2.074s (46,521,240 bytes).
+[2026-12-01T05:32:46-03:00] Evaluation keys deserialized once in 0.075s.
+[2026-12-01T05:32:46-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T05:32:55-03:00]   10/100 — avg encrypt=0.003718s, avg infer=0.858335s, avg decrypt=0.001401s
+[2026-12-01T05:33:03-03:00]   20/100 — avg encrypt=0.003712s, avg infer=0.825635s, avg decrypt=0.001413s
+[2026-12-01T05:33:11-03:00]   30/100 — avg encrypt=0.003728s, avg infer=0.814745s, avg decrypt=0.001413s
+[2026-12-01T05:33:19-03:00]   40/100 — avg encrypt=0.003731s, avg infer=0.809044s, avg decrypt=0.001408s
+[2026-12-01T05:33:27-03:00]   50/100 — avg encrypt=0.003726s, avg infer=0.805885s, avg decrypt=0.001401s
+[2026-12-01T05:33:35-03:00]   60/100 — avg encrypt=0.003724s, avg infer=0.803458s, avg decrypt=0.001398s
+[2026-12-01T05:33:43-03:00]   70/100 — avg encrypt=0.003730s, avg infer=0.802009s, avg decrypt=0.001399s
+[2026-12-01T05:33:51-03:00]   80/100 — avg encrypt=0.003725s, avg infer=0.800373s, avg decrypt=0.001396s
+[2026-12-01T05:33:59-03:00]   90/100 — avg encrypt=0.003726s, avg infer=0.799199s, avg decrypt=0.001406s
+[2026-12-01T05:34:07-03:00]   100/100 — avg encrypt=0.003725s, avg infer=0.798057s, avg decrypt=0.001402s
+[2026-12-01T05:34:07-03:00] core+segment+port/trees2_depth3/q8: mean inference=0.798057s on 100 records (encrypt=0.003725s, decrypt=0.001402s, end-to-end=0.803184s), real disagreements=6.
+[2026-12-01T05:34:07-03:00] core+segment+port/trees2_depth3/q8: gate=FAIL
+[2026-12-01T05:34:07-03:00] core+segment+port/trees2_depth3/q8: simulation F1 0.6903 is below 0.70
+[2026-12-01T05:34:07-03:00] core+segment+port/trees2_depth3/q8: mean inference 0.7981s is above 0.70s
+[2026-12-01T05:34:07-03:00] core+segment+port/trees2_depth4/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T05:34:10-03:00] core+segment+port/trees2_depth4/q8: validation F1=0.7842, test F1=0.7850, test FPR=0.1047, fit=1.816s
+[2026-12-01T05:34:10-03:00] core+segment+port/trees2_depth4/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T05:34:10-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T05:34:10-03:00] FHE device: cpu (requested)
+[2026-12-01T05:34:10-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T05:46:45-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T05:46:45-03:00] core+segment+port/trees2_depth4/q8: compiled in 755.3s on device=cpu.
+[2026-12-01T05:46:45-03:00] core+segment+port/trees2_depth4/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees2_depth4_q8/cpu'.
+[2026-12-01T05:46:45-03:00] core+segment+port/trees2_depth4/q8: simulate on 400,000 rows...
+[2026-12-01T05:49:16-03:00] core+segment+port/trees2_depth4/q8: simulated 40,960/400,000
+[2026-12-01T05:51:48-03:00] core+segment+port/trees2_depth4/q8: simulated 81,920/400,000
+[2026-12-01T05:54:19-03:00] core+segment+port/trees2_depth4/q8: simulated 122,880/400,000
+[2026-12-01T05:56:49-03:00] core+segment+port/trees2_depth4/q8: simulated 163,840/400,000
+[2026-12-01T05:59:03-03:00] core+segment+port/trees2_depth4/q8: simulated 200,704/400,000
+[2026-12-01T06:01:31-03:00] core+segment+port/trees2_depth4/q8: simulated 241,664/400,000
+[2026-12-01T06:04:00-03:00] core+segment+port/trees2_depth4/q8: simulated 282,624/400,000
+[2026-12-01T06:06:29-03:00] core+segment+port/trees2_depth4/q8: simulated 323,584/400,000
+[2026-12-01T06:08:43-03:00] core+segment+port/trees2_depth4/q8: simulated 360,448/400,000
+[2026-12-01T06:11:08-03:00] core+segment+port/trees2_depth4/q8: simulated 400,000/400,000
+[2026-12-01T06:11:08-03:00] core+segment+port/trees2_depth4/q8: simulation F1=0.7184, clear F1=0.7850, F1 gap=-0.0666, simulation FPR=0.1116, clear FPR=0.1047, FPR gap=+0.0069, disagree=20907/400000
+[2026-12-01T06:11:08-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees2_depth4_q8/cpu' for latency measurement...
+[2026-12-01T06:11:08-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T06:11:10-03:00] Generating evaluation keys...
+[2026-12-01T06:11:12-03:00] Evaluation keys ready in 2.521s (54,817,688 bytes).
+[2026-12-01T06:11:12-03:00] Evaluation keys deserialized once in 0.139s.
+[2026-12-01T06:11:12-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T06:11:28-03:00]   10/100 — avg encrypt=0.003845s, avg infer=1.524155s, avg decrypt=0.001441s
+[2026-12-01T06:11:42-03:00]   20/100 — avg encrypt=0.003776s, avg infer=1.470356s, avg decrypt=0.001431s
+[2026-12-01T06:11:56-03:00]   30/100 — avg encrypt=0.003773s, avg infer=1.455261s, avg decrypt=0.001429s
+[2026-12-01T06:12:10-03:00]   40/100 — avg encrypt=0.003768s, avg infer=1.448802s, avg decrypt=0.001423s
+[2026-12-01T06:12:25-03:00]   50/100 — avg encrypt=0.003762s, avg infer=1.445213s, avg decrypt=0.001423s
+[2026-12-01T06:12:39-03:00]   60/100 — avg encrypt=0.003772s, avg infer=1.442464s, avg decrypt=0.001426s
+[2026-12-01T06:12:53-03:00]   70/100 — avg encrypt=0.003779s, avg infer=1.440132s, avg decrypt=0.001426s
+[2026-12-01T06:13:08-03:00]   80/100 — avg encrypt=0.003774s, avg infer=1.438123s, avg decrypt=0.001425s
+[2026-12-01T06:13:22-03:00]   90/100 — avg encrypt=0.003772s, avg infer=1.436488s, avg decrypt=0.001423s
+[2026-12-01T06:13:36-03:00]   100/100 — avg encrypt=0.003777s, avg infer=1.435149s, avg decrypt=0.001427s
+[2026-12-01T06:13:36-03:00] core+segment+port/trees2_depth4/q8: mean inference=1.435149s on 100 records (encrypt=0.003777s, decrypt=0.001427s, end-to-end=1.440353s), real disagreements=3.
+[2026-12-01T06:13:36-03:00] core+segment+port/trees2_depth4/q8: gate=FAIL
+[2026-12-01T06:13:36-03:00] core+segment+port/trees2_depth4/q8: mean inference 1.4351s is above 0.70s
+[2026-12-01T06:13:37-03:00] core+segment+port/trees3_depth3/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T06:13:39-03:00] core+segment+port/trees3_depth3/q8: validation F1=0.7420, test F1=0.7441, test FPR=0.1112, fit=1.674s
+[2026-12-01T06:13:39-03:00] core+segment+port/trees3_depth3/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T06:13:39-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T06:13:39-03:00] FHE device: cpu (requested)
+[2026-12-01T06:13:39-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T06:26:11-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T06:26:11-03:00] core+segment+port/trees3_depth3/q8: compiled in 752.1s on device=cpu.
+[2026-12-01T06:26:11-03:00] core+segment+port/trees3_depth3/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees3_depth3_q8/cpu'.
+[2026-12-01T06:26:11-03:00] core+segment+port/trees3_depth3/q8: simulate on 400,000 rows...
+[2026-12-01T06:28:43-03:00] core+segment+port/trees3_depth3/q8: simulated 40,960/400,000
+[2026-12-01T06:31:13-03:00] core+segment+port/trees3_depth3/q8: simulated 81,920/400,000
+[2026-12-01T06:33:44-03:00] core+segment+port/trees3_depth3/q8: simulated 122,880/400,000
+[2026-12-01T06:36:14-03:00] core+segment+port/trees3_depth3/q8: simulated 163,840/400,000
+[2026-12-01T06:38:30-03:00] core+segment+port/trees3_depth3/q8: simulated 200,704/400,000
+[2026-12-01T06:41:00-03:00] core+segment+port/trees3_depth3/q8: simulated 241,664/400,000
+[2026-12-01T06:43:31-03:00] core+segment+port/trees3_depth3/q8: simulated 282,624/400,000
+[2026-12-01T06:46:01-03:00] core+segment+port/trees3_depth3/q8: simulated 323,584/400,000
+[2026-12-01T06:48:16-03:00] core+segment+port/trees3_depth3/q8: simulated 360,448/400,000
+[2026-12-01T06:50:41-03:00] core+segment+port/trees3_depth3/q8: simulated 400,000/400,000
+[2026-12-01T06:50:42-03:00] core+segment+port/trees3_depth3/q8: simulation F1=0.7301, clear F1=0.7441, F1 gap=-0.0141, simulation FPR=0.1109, clear FPR=0.1112, FPR gap=-0.0002, disagree=4258/400000
+[2026-12-01T06:50:42-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees3_depth3_q8/cpu' for latency measurement...
+[2026-12-01T06:50:42-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T06:50:43-03:00] Generating evaluation keys...
+[2026-12-01T06:50:46-03:00] Evaluation keys ready in 2.208s (46,521,240 bytes).
+[2026-12-01T06:50:46-03:00] Evaluation keys deserialized once in 0.108s.
+[2026-12-01T06:50:46-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T06:50:59-03:00]   10/100 — avg encrypt=0.005029s, avg infer=1.270350s, avg decrypt=0.002667s
+[2026-12-01T06:51:11-03:00]   20/100 — avg encrypt=0.004542s, avg infer=1.231323s, avg decrypt=0.002655s
+[2026-12-01T06:51:22-03:00]   30/100 — avg encrypt=0.004316s, avg infer=1.210525s, avg decrypt=0.002352s
+[2026-12-01T06:51:34-03:00]   40/100 — avg encrypt=0.004170s, avg infer=1.194257s, avg decrypt=0.002135s
+[2026-12-01T06:51:45-03:00]   50/100 — avg encrypt=0.004071s, avg infer=1.183682s, avg decrypt=0.001993s
+[2026-12-01T06:51:57-03:00]   60/100 — avg encrypt=0.004012s, avg infer=1.176819s, avg decrypt=0.001896s
+[2026-12-01T06:52:08-03:00]   70/100 — avg encrypt=0.003971s, avg infer=1.167524s, avg decrypt=0.001830s
+[2026-12-01T06:52:19-03:00]   80/100 — avg encrypt=0.003936s, avg infer=1.160911s, avg decrypt=0.001782s
+[2026-12-01T06:52:31-03:00]   90/100 — avg encrypt=0.003954s, avg infer=1.157943s, avg decrypt=0.001778s
+[2026-12-01T06:52:42-03:00]   100/100 — avg encrypt=0.003932s, avg infer=1.155702s, avg decrypt=0.001745s
+[2026-12-01T06:52:42-03:00] core+segment+port/trees3_depth3/q8: mean inference=1.155702s on 100 records (encrypt=0.003932s, decrypt=0.001745s, end-to-end=1.161379s), real disagreements=7.
+[2026-12-01T06:52:42-03:00] core+segment+port/trees3_depth3/q8: gate=FAIL
+[2026-12-01T06:52:42-03:00] core+segment+port/trees3_depth3/q8: mean inference 1.1557s is above 0.70s
+[2026-12-01T06:52:42-03:00] core+segment+port/trees4_depth3/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T06:52:45-03:00] core+segment+port/trees4_depth3/q8: validation F1=0.7420, test F1=0.7441, test FPR=0.1112, fit=2.071s
+[2026-12-01T06:52:45-03:00] core+segment+port/trees4_depth3/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T06:52:45-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T06:52:45-03:00] FHE device: cpu (requested)
+[2026-12-01T06:52:45-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T07:05:25-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T07:05:25-03:00] core+segment+port/trees4_depth3/q8: compiled in 759.7s on device=cpu.
+[2026-12-01T07:05:25-03:00] core+segment+port/trees4_depth3/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees4_depth3_q8/cpu'.
+[2026-12-01T07:05:25-03:00] core+segment+port/trees4_depth3/q8: simulate on 400,000 rows...
+[2026-12-01T07:07:56-03:00] core+segment+port/trees4_depth3/q8: simulated 40,960/400,000
+[2026-12-01T07:10:27-03:00] core+segment+port/trees4_depth3/q8: simulated 81,920/400,000
+[2026-12-01T07:12:57-03:00] core+segment+port/trees4_depth3/q8: simulated 122,880/400,000
+[2026-12-01T07:15:27-03:00] core+segment+port/trees4_depth3/q8: simulated 163,840/400,000
+[2026-12-01T07:17:42-03:00] core+segment+port/trees4_depth3/q8: simulated 200,704/400,000
+[2026-12-01T07:20:13-03:00] core+segment+port/trees4_depth3/q8: simulated 241,664/400,000
+[2026-12-01T07:22:43-03:00] core+segment+port/trees4_depth3/q8: simulated 282,624/400,000
+[2026-12-01T07:25:13-03:00] core+segment+port/trees4_depth3/q8: simulated 323,584/400,000
+[2026-12-01T07:27:28-03:00] core+segment+port/trees4_depth3/q8: simulated 360,448/400,000
+[2026-12-01T07:29:53-03:00] core+segment+port/trees4_depth3/q8: simulated 400,000/400,000
+[2026-12-01T07:29:54-03:00] core+segment+port/trees4_depth3/q8: simulation F1=0.7334, clear F1=0.7441, F1 gap=-0.0107, simulation FPR=0.1083, clear FPR=0.1112, FPR gap=-0.0029, disagree=3646/400000
+[2026-12-01T07:29:54-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment+port_trees4_depth3_q8/cpu' for latency measurement...
+[2026-12-01T07:29:54-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T07:29:56-03:00] Generating evaluation keys...
+[2026-12-01T07:29:58-03:00] Evaluation keys ready in 2.233s (46,521,240 bytes).
+[2026-12-01T07:29:58-03:00] Evaluation keys deserialized once in 0.116s.
+[2026-12-01T07:29:58-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T07:30:13-03:00]   10/100 — avg encrypt=0.004125s, avg infer=1.507174s, avg decrypt=0.001803s
+[2026-12-01T07:30:27-03:00]   20/100 — avg encrypt=0.003995s, avg infer=1.458795s, avg decrypt=0.001725s
+[2026-12-01T07:30:41-03:00]   30/100 — avg encrypt=0.003941s, avg infer=1.443124s, avg decrypt=0.001701s
+[2026-12-01T07:30:56-03:00]   40/100 — avg encrypt=0.003916s, avg infer=1.434582s, avg decrypt=0.001688s
+[2026-12-01T07:31:10-03:00]   50/100 — avg encrypt=0.004202s, avg infer=1.430469s, avg decrypt=0.001977s
+[2026-12-01T07:31:24-03:00]   60/100 — avg encrypt=0.004189s, avg infer=1.428636s, avg decrypt=0.002039s
+[2026-12-01T07:31:38-03:00]   70/100 — avg encrypt=0.004170s, avg infer=1.427537s, avg decrypt=0.002074s
+[2026-12-01T07:31:52-03:00]   80/100 — avg encrypt=0.004127s, avg infer=1.425274s, avg decrypt=0.002033s
+[2026-12-01T07:32:07-03:00]   90/100 — avg encrypt=0.004095s, avg infer=1.422518s, avg decrypt=0.001994s
+[2026-12-01T07:32:21-03:00]   100/100 — avg encrypt=0.004070s, avg infer=1.419720s, avg decrypt=0.001960s
+[2026-12-01T07:32:21-03:00] core+segment+port/trees4_depth3/q8: mean inference=1.419720s on 100 records (encrypt=0.004070s, decrypt=0.001960s, end-to-end=1.425750s), real disagreements=8.
+[2026-12-01T07:32:21-03:00] core+segment+port/trees4_depth3/q8: gate=FAIL
+[2026-12-01T07:32:21-03:00] core+segment+port/trees4_depth3/q8: mean inference 1.4197s is above 0.70s
+[2026-12-01T07:32:21-03:00] core+window+port/trees2_depth4/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T07:32:25-03:00] core+window+port/trees2_depth4/q8: validation F1=0.7597, test F1=0.7608, test FPR=0.1184, fit=2.289s
+[2026-12-01T07:32:25-03:00] core+window+port/trees2_depth4/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T07:32:25-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T07:32:25-03:00] FHE device: cpu (requested)
+[2026-12-01T07:32:25-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T07:45:01-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T07:45:01-03:00] core+window+port/trees2_depth4/q8: compiled in 756.7s on device=cpu.
+[2026-12-01T07:45:01-03:00] core+window+port/trees2_depth4/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+window+port_trees2_depth4_q8/cpu'.
+[2026-12-01T07:45:01-03:00] core+window+port/trees2_depth4/q8: simulate on 400,000 rows...
+[2026-12-01T07:47:33-03:00] core+window+port/trees2_depth4/q8: simulated 40,960/400,000
+[2026-12-01T07:50:05-03:00] core+window+port/trees2_depth4/q8: simulated 81,920/400,000
+[2026-12-01T07:52:37-03:00] core+window+port/trees2_depth4/q8: simulated 122,880/400,000
+[2026-12-01T07:55:08-03:00] core+window+port/trees2_depth4/q8: simulated 163,840/400,000
+[2026-12-01T07:57:24-03:00] core+window+port/trees2_depth4/q8: simulated 200,704/400,000
+[2026-12-01T07:59:56-03:00] core+window+port/trees2_depth4/q8: simulated 241,664/400,000
+[2026-12-01T08:02:27-03:00] core+window+port/trees2_depth4/q8: simulated 282,624/400,000
+[2026-12-01T08:04:59-03:00] core+window+port/trees2_depth4/q8: simulated 323,584/400,000
+[2026-12-01T08:07:15-03:00] core+window+port/trees2_depth4/q8: simulated 360,448/400,000
+[2026-12-01T08:09:42-03:00] core+window+port/trees2_depth4/q8: simulated 400,000/400,000
+[2026-12-01T08:09:42-03:00] core+window+port/trees2_depth4/q8: simulation F1=0.7094, clear F1=0.7608, F1 gap=-0.0515, simulation FPR=0.1143, clear FPR=0.1184, FPR gap=-0.0041, disagree=16838/400000
+[2026-12-01T08:09:42-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+window+port_trees2_depth4_q8/cpu' for latency measurement...
+[2026-12-01T08:09:42-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T08:09:44-03:00] Generating evaluation keys...
+[2026-12-01T08:09:46-03:00] Evaluation keys ready in 2.545s (54,817,688 bytes).
+[2026-12-01T08:09:46-03:00] Evaluation keys deserialized once in 0.141s.
+[2026-12-01T08:09:46-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T08:10:03-03:00]   10/100 — avg encrypt=0.003854s, avg infer=1.680494s, avg decrypt=0.001572s
+[2026-12-01T08:10:19-03:00]   20/100 — avg encrypt=0.003838s, avg infer=1.637798s, avg decrypt=0.001543s
+[2026-12-01T08:10:35-03:00]   30/100 — avg encrypt=0.003829s, avg infer=1.623983s, avg decrypt=0.001531s
+[2026-12-01T08:10:51-03:00]   40/100 — avg encrypt=0.003827s, avg infer=1.612284s, avg decrypt=0.001527s
+[2026-12-01T08:11:07-03:00]   50/100 — avg encrypt=0.004104s, avg infer=1.605405s, avg decrypt=0.001902s
+[2026-12-01T08:11:23-03:00]   60/100 — avg encrypt=0.004115s, avg infer=1.602973s, avg decrypt=0.001905s
+[2026-12-01T08:11:39-03:00]   70/100 — avg encrypt=0.004070s, avg infer=1.600787s, avg decrypt=0.001864s
+[2026-12-01T08:11:55-03:00]   80/100 — avg encrypt=0.004037s, avg infer=1.599028s, avg decrypt=0.001822s
+[2026-12-01T08:12:11-03:00]   90/100 — avg encrypt=0.004013s, avg infer=1.598831s, avg decrypt=0.001803s
+[2026-12-01T08:12:27-03:00]   100/100 — avg encrypt=0.003994s, avg infer=1.597678s, avg decrypt=0.001775s
+[2026-12-01T08:12:27-03:00] core+window+port/trees2_depth4/q8: mean inference=1.597678s on 100 records (encrypt=0.003994s, decrypt=0.001775s, end-to-end=1.603447s), real disagreements=5.
+[2026-12-01T08:12:27-03:00] core+window+port/trees2_depth4/q8: gate=FAIL
+[2026-12-01T08:12:27-03:00] core+window+port/trees2_depth4/q8: mean inference 1.5977s is above 0.70s
+[2026-12-01T08:12:28-03:00] core+segment+window+port/trees2_depth4/q8: fitting quantized-clear model on 1,200,000 rows...
+[2026-12-01T08:12:31-03:00] core+segment+window+port/trees2_depth4/q8: validation F1=0.7597, test F1=0.7608, test FPR=0.1184, fit=2.104s
+[2026-12-01T08:12:31-03:00] core+segment+window+port/trees2_depth4/q8: compiling FHE circuit (this can take a long time)...
+[2026-12-01T08:12:31-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-01T08:12:31-03:00] FHE device: cpu (requested)
+[2026-12-01T08:12:31-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-01T08:25:12-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-01T08:25:12-03:00] core+segment+window+port/trees2_depth4/q8: compiled in 761.6s on device=cpu.
+[2026-12-01T08:25:12-03:00] core+segment+window+port/trees2_depth4/q8: saved circuit to 'fhe_runs/20261130_155434_081999/fhe/core+segment+window+port_trees2_depth4_q8/cpu'.
+[2026-12-01T08:25:12-03:00] core+segment+window+port/trees2_depth4/q8: simulate on 400,000 rows...
+[2026-12-01T08:27:42-03:00] core+segment+window+port/trees2_depth4/q8: simulated 40,960/400,000
+[2026-12-01T08:30:11-03:00] core+segment+window+port/trees2_depth4/q8: simulated 81,920/400,000
+[2026-12-01T08:32:40-03:00] core+segment+window+port/trees2_depth4/q8: simulated 122,880/400,000
+[2026-12-01T08:35:09-03:00] core+segment+window+port/trees2_depth4/q8: simulated 163,840/400,000
+[2026-12-01T08:37:22-03:00] core+segment+window+port/trees2_depth4/q8: simulated 200,704/400,000
+[2026-12-01T08:39:51-03:00] core+segment+window+port/trees2_depth4/q8: simulated 241,664/400,000
+[2026-12-01T08:42:20-03:00] core+segment+window+port/trees2_depth4/q8: simulated 282,624/400,000
+[2026-12-01T08:44:49-03:00] core+segment+window+port/trees2_depth4/q8: simulated 323,584/400,000
+[2026-12-01T08:47:03-03:00] core+segment+window+port/trees2_depth4/q8: simulated 360,448/400,000
+[2026-12-01T08:49:26-03:00] core+segment+window+port/trees2_depth4/q8: simulated 400,000/400,000
+[2026-12-01T08:49:26-03:00] core+segment+window+port/trees2_depth4/q8: simulation F1=0.7087, clear F1=0.7608, F1 gap=-0.0521, simulation FPR=0.1147, clear FPR=0.1184, FPR gap=-0.0037, disagree=16768/400000
+[2026-12-01T08:49:26-03:00] Loading FHE client/server from 'fhe_runs/20261130_155434_081999/fhe/core+segment+window+port_trees2_depth4_q8/cpu' for latency measurement...
+[2026-12-01T08:49:26-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-01T08:49:28-03:00] Generating evaluation keys...
+[2026-12-01T08:49:30-03:00] Evaluation keys ready in 2.397s (54,817,688 bytes).
+[2026-12-01T08:49:30-03:00] Evaluation keys deserialized once in 0.081s.
+[2026-12-01T08:49:30-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-01T08:49:45-03:00]   10/100 — avg encrypt=0.003863s, avg infer=1.499005s, avg decrypt=0.001431s
+[2026-12-01T08:50:00-03:00]   20/100 — avg encrypt=0.003852s, avg infer=1.458276s, avg decrypt=0.001417s
+[2026-12-01T08:50:14-03:00]   30/100 — avg encrypt=0.003852s, avg infer=1.446042s, avg decrypt=0.001415s
+[2026-12-01T08:50:28-03:00]   40/100 — avg encrypt=0.003852s, avg infer=1.439609s, avg decrypt=0.001419s
+[2026-12-01T08:50:42-03:00]   50/100 — avg encrypt=0.003849s, avg infer=1.436305s, avg decrypt=0.001406s
+[2026-12-01T08:50:57-03:00]   60/100 — avg encrypt=0.003847s, avg infer=1.434368s, avg decrypt=0.001408s
+[2026-12-01T08:51:11-03:00]   70/100 — avg encrypt=0.003884s, avg infer=1.432708s, avg decrypt=0.001424s
+[2026-12-01T08:51:25-03:00]   80/100 — avg encrypt=0.003879s, avg infer=1.430911s, avg decrypt=0.001422s
+[2026-12-01T08:51:40-03:00]   90/100 — avg encrypt=0.003875s, avg infer=1.429901s, avg decrypt=0.001420s
+[2026-12-01T08:51:54-03:00]   100/100 — avg encrypt=0.003873s, avg infer=1.429427s, avg decrypt=0.001424s
+[2026-12-01T08:51:54-03:00] core+segment+window+port/trees2_depth4/q8: mean inference=1.429427s on 100 records (encrypt=0.003873s, decrypt=0.001424s, end-to-end=1.434723s), real disagreements=5.
+[2026-12-01T08:51:54-03:00] core+segment+window+port/trees2_depth4/q8: gate=FAIL
+[2026-12-01T08:51:54-03:00] core+segment+window+port/trees2_depth4/q8: mean inference 1.4294s is above 0.70s
+[2026-12-01T08:51:54-03:00] Experiment complete. 0/25 passed. Read fhe_runs/20261130_155434_081999/report.txt
