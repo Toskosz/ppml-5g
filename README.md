@@ -112,6 +112,23 @@ wget -r -np -nd -A "*.csv" http://cicresearch.ca/CICDataset/CIC-UNSW/
 
 ---
 
+### 4. `cicids2017-models/` — Binary Classification (CIC-IDS-2017)
+
+| Property | Value |
+|---|---|
+| **Dataset** | CIC-IDS-2017 (`MachineLearningCVE` / `TrafficLabelling`, placed under `CIC-IDS-2017/`) |
+| **Year** | 2017 |
+| **Source** | Canadian Institute for Cybersecurity (UNB) |
+| **Info page** | https://www.unb.ca/cic/datasets/ids-2017.html |
+| **Task** | Binary classification: `0` = `Benign`, `1` = Anomaly (all `14` attack families kept) |
+| **Core features (4)** | `Flow Bytes/s`, `Total Length of Bwd Packets`, `Flow Packets/s`, `Fwd IAT Min` (all `log1p`) |
+| **Add-ons (3, all 7 subsets)** | `min_seg_size_forward` (`segment`, raw), `Init_Win_bytes_forward` (`window`, raw), `Destination Port` (`port`, `log1p`) |
+| **Forest grid** | `8` feature sets × trees `2, 3, 4, 5` × depths `2, 3, 4, 5` (`128` shapes), quantized at `8..5` bits |
+| **Scripts** | `screen_feature_sets.py`, `compile_screen_fhe.py`, `time_plaintext_models.py` |
+| **Run outputs** | `screen_runs/<timestamp>/`, `fhe_runs/<timestamp>/`, `plaintext_runs/<timestamp>/` |
+
+---
+
 ## Shared Feature Schema (both model families)
 
 Both model families now use the same CICFlowMeter-V3 feature set after migration to
@@ -170,6 +187,12 @@ python time_plaintext_models.py
 
 # NSL-KDD / KDD99 (128 forest shapes: trees 2..5 x depths 2..5 across 8 feature sets)
 cd ../kdd99-models
+python screen_feature_sets.py
+python compile_screen_fhe.py --device auto
+python time_plaintext_models.py
+
+# CIC-IDS-2017 (128 forest shapes: trees 2..5 x depths 2..5 across 8 feature sets)
+cd ../cicids2017-models
 python screen_feature_sets.py
 python compile_screen_fhe.py --device auto
 python time_plaintext_models.py

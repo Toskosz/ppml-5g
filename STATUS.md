@@ -1,6 +1,55 @@
 # PPML-5G experiment status
 
-Updated: 2026-12-01
+Updated: 2026-12-02
+
+## CIC-IDS-2017 feature-set screen, FHE compile, and plaintext timing
+
+`cicids2017-models/` applies the standardized three-script Random Forest
+methodology from `cicids2018-kdd-models/`, `cicunswnb15-models/`, and
+`kdd99-models/` (`screen_feature_sets.py`, `compile_screen_fhe.py`,
+`time_plaintext_models.py`, sharing `cicids2018-kdd-models/gpu_utils.py`):
+every tree count in `2, 3, 4, 5` × every depth in `2, 3, 4, 5` across `8`
+feature sets (`128` forest shapes total; `256` quantized clear models across
+`5` and `8` bits).
+
+Feature sets and protocol (`cicids2017-models/FEATURES.md`):
+
+- **Scope and sample:** Streams all `*.csv` files under `CIC-IDS-2017/`
+  (accepting `MachineLearningCVE` or `TrafficLabelling` exports) in
+  `200,000`-row chunks with `latin1` encoding, strips whitespace from headers,
+  normalizes `Web Attack` dash/encoding variants, drops blank rows, `NaN`/`±inf`,
+  and negative CICFlowMeter overflow artifacts (including
+  `min_seg_size_forward < 0`), then stratified-samples `2,000,000` rows at
+  `seed = 0` (`--sample-rows 2000000`, `<= 0` refused) before a `60/20/20`
+  (`1,200,000 / 400,000 / 400,000`) row split stratified across all `15`
+  canonical codes (`Benign` + `14` attack families).
+- **Core (`4` behavioral columns, all `log1p`):** `Flow Bytes/s`,
+  `Total Length of Bwd Packets`, `Flow Packets/s`, `Fwd IAT Min`.
+- **Add-ons (`3` header/stack/port columns, all `7` non-empty subsets):**
+  `min_seg_size_forward` (`segment`, unchanged), `Init_Win_bytes_forward`
+  (`window`, unchanged), `Destination Port` (`port`, `log1p`).
+
+Commands to run on the dataset machine from `cicids2017-models/`:
+
+```bash
+cd cicids2017-models
+python screen_feature_sets.py
+python compile_screen_fhe.py --device auto
+python compile_screen_fhe.py --set 2 --bits 5 --device cpu
+python compile_screen_fhe.py --set 5 --bits 5 --device cpu
+python compile_screen_fhe.py --set 5 --bits 8 --device cpu
+python time_plaintext_models.py
+```
+
+`compile_screen_fhe.py` auto-discovers the latest completed
+`screen_runs/<timestamp>/report.txt` when `--source` is omitted and supports
+the same `--set 1..5` tiers and pass rule as `cicids2018-kdd-models/`:
+
+- For `--set 1`, refit clear validation and test attack F1 and benign FPR are
+  within `0.001` of the screen report.
+- Clear test attack F1 and FHE simulation attack F1 are `>= 0.70`.
+- Mean FHE inference latency (`server.run` alone, encrypt and decrypt recorded
+  beside it) across `100` shared stratified test records is `<= 0.70` seconds.
 
 ## NSL-KDD (KDD99) feature-set screen, FHE compile, and plaintext timing
 
