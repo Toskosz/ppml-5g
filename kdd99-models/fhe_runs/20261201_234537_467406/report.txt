@@ -1,0 +1,1016 @@
+NSL-KDD (KDD99) FHE compile
+source=screen_runs/20261201_135420_178641/report.txt
+seed=0 device=cpu p_error=0.01
+train/validation/test=94479/31494/22544. Official NSL-KDD split: Train.txt 75/25 stratified train/validation, Test.txt held out as test.
+Test.txt includes 17 novel attack subtypes unseen in Train.txt; difficulty_level is dropped.
+Models: set 5, validation winners and latency-feasible candidates. Bit width: 8 bits on every matrix.
+Clear scores are a new fit at the same seed and shape, predict(..., fhe='disable').
+Simulation scores every test row with fhe='simulate'.
+Inference latency is the mean of the inference phase on 100 shared test records. Encrypt, decrypt, and their sum are recorded beside it. Key generation is outside both means.
+Set 5 shapes that are not quantized winners in the source report are not checked against it. A model passes when clear and simulation F1 are >= 0.70 and mean inference latency is <= 0.70s.
+Simulation minus clear, on the same rows, is printed for attack F1 and benign FPR. That difference does not change the gate.
+Real-FHE label mismatches on the timed records are printed. They do not change the gate.
+
+A star marks the compiled bit width.
+
+core  trees=3 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate
+  validation rule chose 5 bits; this run compiled 8
+  * q8 clear validation f1=0.9618 fpr=0.0129  test f1=0.7239 fpr=0.0229 precision=0.9709 recall=0.5771
+  clear test recalls DoS=0.755 Probe=0.632 R2L=0.085 U2R=0.000
+  screen test recalls DoS=0.755 Probe=0.632 R2L=0.085 U2R=0.000
+  simulation rows=22544 f1=0.7333 fpr=0.0339 precision=0.9586 recall=0.5937  clear-on-same-rows f1=0.7239 fpr=0.0229  disagree=582/22544
+  simulation minus clear: f1=+0.0094 fpr=+0.0110
+  simulation recalls DoS=0.770 Probe=0.674 R2L=0.084 U2R=0.015
+  compile_seconds=60.9
+  mean inference of 100 records=3.911527s std=0.100402s (encrypt and decrypt excluded)
+  mean encrypt=0.003422s std=0.000276s  mean decrypt=0.001412s std=0.000168s  mean end-to-end=3.916361s std=0.100423s
+  keygen_seconds=2.4075 (once, outside both means)
+  real-fhe label disagreements=1/100
+  mean inference 3.9115s is above 0.70s
+
+core+host  trees=4 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count
+  validation rule chose 7 bits; this run compiled 8
+  * q8 clear validation f1=0.9687 fpr=0.0301  test f1=0.7625 fpr=0.0289 precision=0.9664 recall=0.6297
+  clear test recalls DoS=0.754 Probe=0.873 R2L=0.119 U2R=0.015
+  screen test recalls DoS=0.754 Probe=0.873 R2L=0.119 U2R=0.015
+  simulation rows=22544 f1=0.7678 fpr=0.0327 precision=0.9626 recall=0.6385  clear-on-same-rows f1=0.7625 fpr=0.0289  disagree=314/22544
+  simulation minus clear: f1=+0.0052 fpr=+0.0038
+  simulation recalls DoS=0.771 Probe=0.865 R2L=0.120 U2R=0.030
+  compile_seconds=60.9
+  mean inference of 100 records=5.163417s std=0.097428s (encrypt and decrypt excluded)
+  mean encrypt=0.003554s std=0.000072s  mean decrypt=0.001532s std=0.000063s  mean end-to-end=5.168503s std=0.097450s
+  keygen_seconds=2.4002 (once, outside both means)
+  real-fhe label disagreements=1/100
+  mean inference 5.1634s is above 0.70s
+
+core+srcport  trees=3 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate
+  validation rule chose 6 bits; this run compiled 8
+  * q8 clear validation f1=0.9693 fpr=0.0169  test f1=0.7683 fpr=0.0272 precision=0.9687 recall=0.6366
+  clear test recalls DoS=0.794 Probe=0.783 R2L=0.121 U2R=0.075
+  screen test recalls DoS=0.794 Probe=0.783 R2L=0.121 U2R=0.075
+  simulation rows=22544 f1=0.7652 fpr=0.0377 precision=0.9572 recall=0.6373  clear-on-same-rows f1=0.7683 fpr=0.0272  disagree=434/22544
+  simulation minus clear: f1=-0.0031 fpr=+0.0105
+  simulation recalls DoS=0.791 Probe=0.793 R2L=0.121 U2R=0.075
+  compile_seconds=60.5
+  mean inference of 100 records=3.855780s std=0.117103s (encrypt and decrypt excluded)
+  mean encrypt=0.003916s std=0.000976s  mean decrypt=0.001904s std=0.001360s  mean end-to-end=3.861600s std=0.117764s
+  keygen_seconds=2.4020 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 3.8558s is above 0.70s
+
+core+login  trees=3 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, logged_in
+  * q8 clear validation f1=0.9649 fpr=0.0074  test f1=0.7237 fpr=0.0230 precision=0.9708 recall=0.5769
+  clear test recalls DoS=0.755 Probe=0.632 R2L=0.085 U2R=0.000
+  screen test recalls DoS=0.755 Probe=0.632 R2L=0.085 U2R=0.000
+  simulation rows=22544 f1=0.7374 fpr=0.0370 precision=0.9555 recall=0.6003  clear-on-same-rows f1=0.7237 fpr=0.0230  disagree=583/22544
+  simulation minus clear: f1=+0.0137 fpr=+0.0140
+  simulation recalls DoS=0.772 Probe=0.695 R2L=0.090 U2R=0.015
+  compile_seconds=61.0
+  mean inference of 100 records=3.857171s std=0.083286s (encrypt and decrypt excluded)
+  mean encrypt=0.003610s std=0.000071s  mean decrypt=0.001471s std=0.000065s  mean end-to-end=3.862253s std=0.083323s
+  keygen_seconds=2.4042 (once, outside both means)
+  real-fhe label disagreements=3/100
+  mean inference 3.8572s is above 0.70s
+
+core+host+srcport  trees=5 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate
+  validation rule chose 7 bits; this run compiled 8
+  * q8 clear validation f1=0.9685 fpr=0.0360  test f1=0.7810 fpr=0.0324 precision=0.9640 recall=0.6564
+  clear test recalls DoS=0.800 Probe=0.809 R2L=0.171 U2R=0.075
+  screen test recalls DoS=0.800 Probe=0.809 R2L=0.171 U2R=0.075
+  simulation rows=22544 f1=0.7674 fpr=0.0317 precision=0.9637 recall=0.6376  clear-on-same-rows f1=0.7810 fpr=0.0324  disagree=368/22544
+  simulation minus clear: f1=-0.0135 fpr=-0.0007
+  simulation recalls DoS=0.781 Probe=0.790 R2L=0.151 U2R=0.075
+  compile_seconds=61.7
+  mean inference of 100 records=6.085480s std=0.087105s (encrypt and decrypt excluded)
+  mean encrypt=0.003713s std=0.000126s  mean decrypt=0.001587s std=0.000088s  mean end-to-end=6.090780s std=0.087147s
+  keygen_seconds=2.4047 (once, outside both means)
+  real-fhe label disagreements=8/100
+  mean inference 6.0855s is above 0.70s
+
+core+host+login  trees=4 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, logged_in
+  validation rule chose 7 bits; this run compiled 8
+  * q8 clear validation f1=0.9718 fpr=0.0245  test f1=0.7723 fpr=0.0289 precision=0.9671 recall=0.6428
+  clear test recalls DoS=0.776 Probe=0.873 R2L=0.119 U2R=0.015
+  screen test recalls DoS=0.776 Probe=0.873 R2L=0.119 U2R=0.015
+  simulation rows=22544 f1=0.7747 fpr=0.0316 precision=0.9644 recall=0.6473  clear-on-same-rows f1=0.7723 fpr=0.0289  disagree=318/22544
+  simulation minus clear: f1=+0.0024 fpr=+0.0027
+  simulation recalls DoS=0.786 Probe=0.864 R2L=0.121 U2R=0.015
+  compile_seconds=60.6
+  mean inference of 100 records=4.875641s std=0.082775s (encrypt and decrypt excluded)
+  mean encrypt=0.003804s std=0.000525s  mean decrypt=0.001567s std=0.000311s  mean end-to-end=4.881013s std=0.082777s
+  keygen_seconds=2.3947 (once, outside both means)
+  real-fhe label disagreements=1/100
+  mean inference 4.8756s is above 0.70s
+
+core+srcport+login  trees=3 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate, logged_in
+  validation rule chose 6 bits; this run compiled 8
+  * q8 clear validation f1=0.9695 fpr=0.0166  test f1=0.7681 fpr=0.0276 precision=0.9682 recall=0.6366
+  clear test recalls DoS=0.794 Probe=0.783 R2L=0.121 U2R=0.075
+  screen test recalls DoS=0.794 Probe=0.783 R2L=0.121 U2R=0.075
+  simulation rows=22544 f1=0.7622 fpr=0.0378 precision=0.9568 recall=0.6334  clear-on-same-rows f1=0.7681 fpr=0.0276  disagree=388/22544
+  simulation minus clear: f1=-0.0059 fpr=+0.0102
+  simulation recalls DoS=0.787 Probe=0.786 R2L=0.120 U2R=0.104
+  compile_seconds=60.8
+  mean inference of 100 records=3.932530s std=0.079698s (encrypt and decrypt excluded)
+  mean encrypt=0.003827s std=0.000127s  mean decrypt=0.001546s std=0.000073s  mean end-to-end=3.937903s std=0.079745s
+  keygen_seconds=2.3973 (once, outside both means)
+  real-fhe label disagreements=2/100
+  mean inference 3.9325s is above 0.70s
+
+core+host+srcport+login  trees=2 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate, logged_in
+  validation rule chose 7 bits; this run compiled 8
+  * q8 clear validation f1=0.9715 fpr=0.0306  test f1=0.7810 fpr=0.0326 precision=0.9637 recall=0.6565
+  clear test recalls DoS=0.780 Probe=0.872 R2L=0.169 U2R=0.075
+  screen test recalls DoS=0.780 Probe=0.872 R2L=0.169 U2R=0.075
+  simulation rows=22544 f1=0.7511 fpr=0.0616 precision=0.9311 recall=0.6294  clear-on-same-rows f1=0.7810 fpr=0.0326  disagree=1055/22544
+  simulation minus clear: f1=-0.0299 fpr=+0.0289
+  simulation recalls DoS=0.752 Probe=0.814 R2L=0.172 U2R=0.075
+  compile_seconds=60.7
+  mean inference of 100 records=2.558724s std=0.080292s (encrypt and decrypt excluded)
+  mean encrypt=0.004411s std=0.000756s  mean decrypt=0.001992s std=0.000921s  mean end-to-end=2.565127s std=0.080380s
+  keygen_seconds=2.3992 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 2.5587s is above 0.70s
+
+core  trees=2 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7838 fpr=0.1078 precision=0.8952 recall=0.6970  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=543/22544
+  simulation minus clear: f1=-0.0140 fpr=+0.0219
+  simulation recalls DoS=0.791 Probe=0.964 R2L=0.245 U2R=0.075
+  compile_seconds=59.8
+  mean inference of 100 records=0.444893s std=0.067973s (encrypt and decrypt excluded)
+  mean encrypt=0.003427s std=0.000274s  mean decrypt=0.001375s std=0.000141s  mean end-to-end=0.449694s std=0.068089s
+  keygen_seconds=2.0851 (once, outside both means)
+  real-fhe label disagreements=2/100
+
+core  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate
+  * q8 clear validation f1=0.9404 fpr=0.0321  test f1=0.7728 fpr=0.0328 precision=0.9629 recall=0.6454
+  clear test recalls DoS=0.805 Probe=0.584 R2L=0.298 U2R=0.030
+  simulation rows=22544 f1=0.7738 fpr=0.0447 precision=0.9507 recall=0.6525  clear-on-same-rows f1=0.7728 fpr=0.0328  disagree=654/22544
+  simulation minus clear: f1=+0.0011 fpr=+0.0118
+  simulation recalls DoS=0.804 Probe=0.631 R2L=0.293 U2R=0.045
+  compile_seconds=59.6
+  mean inference of 100 records=0.804655s std=0.067246s (encrypt and decrypt excluded)
+  mean encrypt=0.003399s std=0.000130s  mean decrypt=0.001371s std=0.000090s  mean end-to-end=0.809425s std=0.067270s
+  keygen_seconds=2.0935 (once, outside both means)
+  real-fhe label disagreements=3/100
+  mean inference 0.8047s is above 0.70s
+
+core  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate
+  * q8 clear validation f1=0.9541 fpr=0.0132  test f1=0.7421 fpr=0.0240 precision=0.9707 recall=0.6006
+  clear test recalls DoS=0.765 Probe=0.726 R2L=0.084 U2R=0.000
+  simulation rows=22544 f1=0.7492 fpr=0.0484 precision=0.9443 recall=0.6209  clear-on-same-rows f1=0.7421 fpr=0.0240  disagree=779/22544
+  simulation minus clear: f1=+0.0071 fpr=+0.0244
+  simulation recalls DoS=0.780 Probe=0.749 R2L=0.117 U2R=0.015
+  compile_seconds=59.8
+  mean inference of 100 records=1.574082s std=0.080380s (encrypt and decrypt excluded)
+  mean encrypt=0.003423s std=0.000363s  mean decrypt=0.001365s std=0.000254s  mean end-to-end=1.578870s std=0.080406s
+  keygen_seconds=2.4105 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 1.5741s is above 0.70s
+
+core  trees=3 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7862 fpr=0.0909 precision=0.9096 recall=0.6923  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=306/22544
+  simulation minus clear: f1=-0.0116 fpr=+0.0050
+  simulation recalls DoS=0.789 Probe=0.955 R2L=0.237 U2R=0.075
+  compile_seconds=59.0
+  mean inference of 100 records=0.620916s std=0.067670s (encrypt and decrypt excluded)
+  mean encrypt=0.003404s std=0.000172s  mean decrypt=0.001452s std=0.000090s  mean end-to-end=0.625771s std=0.067691s
+  keygen_seconds=2.0754 (once, outside both means)
+  real-fhe label disagreements=3/100
+
+core  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate
+  * q8 clear validation f1=0.9404 fpr=0.0321  test f1=0.7727 fpr=0.0328 precision=0.9629 recall=0.6453
+  clear test recalls DoS=0.805 Probe=0.584 R2L=0.298 U2R=0.030
+  simulation rows=22544 f1=0.7838 fpr=0.0379 precision=0.9585 recall=0.6630  clear-on-same-rows f1=0.7727 fpr=0.0328  disagree=572/22544
+  simulation minus clear: f1=+0.0111 fpr=+0.0050
+  simulation recalls DoS=0.810 Probe=0.657 R2L=0.303 U2R=0.060
+  compile_seconds=59.7
+  mean inference of 100 records=1.185573s std=0.135492s (encrypt and decrypt excluded)
+  mean encrypt=0.003683s std=0.001130s  mean decrypt=0.001640s std=0.000662s  mean end-to-end=1.190896s std=0.135524s
+  keygen_seconds=2.0899 (once, outside both means)
+  real-fhe label disagreements=2/100
+  mean inference 1.1856s is above 0.70s
+
+core  trees=4 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7950 fpr=0.0912 precision=0.9108 recall=0.7054  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=105/22544
+  simulation minus clear: f1=-0.0027 fpr=+0.0054
+  simulation recalls DoS=0.793 Probe=0.987 R2L=0.256 U2R=0.075
+  compile_seconds=59.4
+  mean inference of 100 records=0.732623s std=0.074733s (encrypt and decrypt excluded)
+  mean encrypt=0.003738s std=0.000708s  mean decrypt=0.001888s std=0.000699s  mean end-to-end=0.738249s std=0.074797s
+  keygen_seconds=2.1378 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 0.7326s is above 0.70s
+
+core  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate
+  * q8 clear validation f1=0.9404 fpr=0.0320  test f1=0.7728 fpr=0.0327 precision=0.9630 recall=0.6453
+  clear test recalls DoS=0.805 Probe=0.584 R2L=0.298 U2R=0.030
+  simulation rows=22544 f1=0.7924 fpr=0.0376 precision=0.9596 recall=0.6748  clear-on-same-rows f1=0.7728 fpr=0.0327  disagree=514/22544
+  simulation minus clear: f1=+0.0196 fpr=+0.0048
+  simulation recalls DoS=0.822 Probe=0.677 R2L=0.307 U2R=0.030
+  compile_seconds=59.7
+  mean inference of 100 records=1.364744s std=0.069451s (encrypt and decrypt excluded)
+  mean encrypt=0.003456s std=0.000344s  mean decrypt=0.001550s std=0.000112s  mean end-to-end=1.369749s std=0.069757s
+  keygen_seconds=2.0848 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 1.3647s is above 0.70s
+
+core  trees=5 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7967 fpr=0.0865 precision=0.9151 recall=0.7054  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=35/22544
+  simulation minus clear: f1=-0.0011 fpr=+0.0006
+  simulation recalls DoS=0.792 Probe=0.989 R2L=0.257 U2R=0.075
+  compile_seconds=59.5
+  mean inference of 100 records=0.843903s std=0.068706s (encrypt and decrypt excluded)
+  mean encrypt=0.003474s std=0.000572s  mean decrypt=0.001588s std=0.000123s  mean end-to-end=0.848965s std=0.068728s
+  keygen_seconds=2.0837 (once, outside both means)
+  real-fhe label disagreements=0/100
+  mean inference 0.8439s is above 0.70s
+
+core+host  trees=2 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7633 fpr=0.0920 precision=0.9046 recall=0.6602  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=261/22544
+  simulation minus clear: f1=+0.0009 fpr=+0.0074
+  simulation recalls DoS=0.732 Probe=0.981 R2L=0.219 U2R=0.149
+  compile_seconds=59.4
+  mean inference of 100 records=0.449515s std=0.069075s (encrypt and decrypt excluded)
+  mean encrypt=0.003616s std=0.000566s  mean decrypt=0.001409s std=0.000228s  mean end-to-end=0.454540s std=0.069246s
+  keygen_seconds=2.0805 (once, outside both means)
+  real-fhe label disagreements=2/100
+
+core+host  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count
+  * q8 clear validation f1=0.9572 fpr=0.0376  test f1=0.7824 fpr=0.0299 precision=0.9668 recall=0.6571
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7672 fpr=0.0399 precision=0.9551 recall=0.6411  clear-on-same-rows f1=0.7824 fpr=0.0299  disagree=540/22544
+  simulation minus clear: f1=-0.0152 fpr=+0.0100
+  simulation recalls DoS=0.744 Probe=0.797 R2L=0.259 U2R=0.030
+  compile_seconds=60.1
+  mean inference of 100 records=0.791298s std=0.069773s (encrypt and decrypt excluded)
+  mean encrypt=0.003546s std=0.000071s  mean decrypt=0.001435s std=0.000543s  mean end-to-end=0.796278s std=0.069810s
+  keygen_seconds=2.0967 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 0.7913s is above 0.70s
+
+core+host  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count
+  * q8 clear validation f1=0.9607 fpr=0.0324  test f1=0.7898 fpr=0.0383 precision=0.9586 recall=0.6715
+  clear test recalls DoS=0.796 Probe=0.962 R2L=0.119 U2R=0.075
+  simulation rows=22544 f1=0.7792 fpr=0.0465 precision=0.9494 recall=0.6608  clear-on-same-rows f1=0.7898 fpr=0.0383  disagree=620/22544
+  simulation minus clear: f1=-0.0106 fpr=+0.0082
+  simulation recalls DoS=0.783 Probe=0.916 R2L=0.144 U2R=0.075
+  compile_seconds=60.0
+  mean inference of 100 records=1.562520s std=0.080944s (encrypt and decrypt excluded)
+  mean encrypt=0.003592s std=0.000292s  mean decrypt=0.001387s std=0.000103s  mean end-to-end=1.567499s std=0.080946s
+  keygen_seconds=2.4009 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 1.5625s is above 0.70s
+
+core+host  trees=3 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7603 fpr=0.0859 precision=0.9095 recall=0.6531  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=97/22544
+  simulation minus clear: f1=-0.0021 fpr=+0.0013
+  simulation recalls DoS=0.728 Probe=0.981 R2L=0.198 U2R=0.075
+  compile_seconds=59.9
+  mean inference of 100 records=0.619076s std=0.068501s (encrypt and decrypt excluded)
+  mean encrypt=0.003546s std=0.000056s  mean decrypt=0.001438s std=0.000057s  mean end-to-end=0.624059s std=0.068522s
+  keygen_seconds=2.0927 (once, outside both means)
+  real-fhe label disagreements=3/100
+
+core+host  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count
+  * q8 clear validation f1=0.9572 fpr=0.0377  test f1=0.7823 fpr=0.0299 precision=0.9667 recall=0.6570
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7706 fpr=0.0341 precision=0.9614 recall=0.6430  clear-on-same-rows f1=0.7823 fpr=0.0299  disagree=263/22544
+  simulation minus clear: f1=-0.0117 fpr=+0.0042
+  simulation recalls DoS=0.749 Probe=0.797 R2L=0.253 U2R=0.030
+  compile_seconds=59.7
+  mean inference of 100 records=1.185803s std=0.079899s (encrypt and decrypt excluded)
+  mean encrypt=0.003796s std=0.000490s  mean decrypt=0.001749s std=0.000523s  mean end-to-end=1.191347s std=0.079940s
+  keygen_seconds=2.2388 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 1.1858s is above 0.70s
+
+core+host  trees=4 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7623 fpr=0.0855 precision=0.9102 recall=0.6557  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=29/22544
+  simulation minus clear: f1=-0.0001 fpr=+0.0009
+  simulation recalls DoS=0.732 Probe=0.983 R2L=0.198 U2R=0.075
+  compile_seconds=59.8
+  mean inference of 100 records=0.720883s std=0.064586s (encrypt and decrypt excluded)
+  mean encrypt=0.003855s std=0.000529s  mean decrypt=0.002009s std=0.000748s  mean end-to-end=0.726747s std=0.064578s
+  keygen_seconds=2.1144 (once, outside both means)
+  real-fhe label disagreements=0/100
+  mean inference 0.7209s is above 0.70s
+
+core+host  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count
+  * q8 clear validation f1=0.9572 fpr=0.0377  test f1=0.7823 fpr=0.0299 precision=0.9667 recall=0.6570
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7791 fpr=0.0311 precision=0.9652 recall=0.6532  clear-on-same-rows f1=0.7823 fpr=0.0299  disagree=89/22544
+  simulation minus clear: f1=-0.0032 fpr=+0.0012
+  simulation recalls DoS=0.761 Probe=0.808 R2L=0.260 U2R=0.030
+  compile_seconds=59.0
+  mean inference of 100 records=1.430975s std=0.073964s (encrypt and decrypt excluded)
+  mean encrypt=0.003872s std=0.000506s  mean decrypt=0.001873s std=0.000452s  mean end-to-end=1.436720s std=0.073976s
+  keygen_seconds=2.1701 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 1.4310s is above 0.70s
+
+core+host  trees=5 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7627 fpr=0.0847 precision=0.9109 recall=0.6560  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=15/22544
+  simulation minus clear: f1=+0.0003 fpr=+0.0002
+  simulation recalls DoS=0.733 Probe=0.983 R2L=0.197 U2R=0.075
+  compile_seconds=59.4
+  mean inference of 100 records=0.842131s std=0.070449s (encrypt and decrypt excluded)
+  mean encrypt=0.003638s std=0.000476s  mean decrypt=0.001591s std=0.000093s  mean end-to-end=0.847360s std=0.070493s
+  keygen_seconds=2.0995 (once, outside both means)
+  real-fhe label disagreements=1/100
+  mean inference 0.8421s is above 0.70s
+
+core+srcport  trees=2 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7844 fpr=0.1070 precision=0.8960 recall=0.6975  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=565/22544
+  simulation minus clear: f1=-0.0134 fpr=+0.0211
+  simulation recalls DoS=0.791 Probe=0.961 R2L=0.248 U2R=0.090
+  compile_seconds=60.1
+  mean inference of 100 records=0.460831s std=0.067019s (encrypt and decrypt excluded)
+  mean encrypt=0.003539s std=0.000220s  mean decrypt=0.001354s std=0.000114s  mean end-to-end=0.465723s std=0.067048s
+  keygen_seconds=2.0850 (once, outside both means)
+  real-fhe label disagreements=1/100
+
+core+srcport  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9567 fpr=0.0184  test f1=0.7559 fpr=0.0257 precision=0.9695 recall=0.6194
+  clear test recalls DoS=0.802 Probe=0.639 R2L=0.142 U2R=0.090
+  simulation rows=22544 f1=0.7541 fpr=0.0391 precision=0.9546 recall=0.6232  clear-on-same-rows f1=0.7559 fpr=0.0257  disagree=579/22544
+  simulation minus clear: f1=-0.0018 fpr=+0.0134
+  simulation recalls DoS=0.796 Probe=0.657 R2L=0.161 U2R=0.104
+  compile_seconds=60.4
+  mean inference of 100 records=0.815279s std=0.069099s (encrypt and decrypt excluded)
+  mean encrypt=0.003567s std=0.000183s  mean decrypt=0.001367s std=0.000051s  mean end-to-end=0.820212s std=0.069111s
+  keygen_seconds=2.0946 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 0.8153s is above 0.70s
+
+core+srcport  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9625 fpr=0.0108  test f1=0.7505 fpr=0.0243 precision=0.9708 recall=0.6116
+  clear test recalls DoS=0.765 Probe=0.801 R2L=0.069 U2R=0.060
+  simulation rows=22544 f1=0.7447 fpr=0.0802 precision=0.9120 recall=0.6292  clear-on-same-rows f1=0.7505 fpr=0.0243  disagree=1055/22544
+  simulation minus clear: f1=-0.0058 fpr=+0.0559
+  simulation recalls DoS=0.779 Probe=0.790 R2L=0.120 U2R=0.090
+  compile_seconds=60.5
+  mean inference of 100 records=1.554245s std=0.079728s (encrypt and decrypt excluded)
+  mean encrypt=0.003644s std=0.000474s  mean decrypt=0.001421s std=0.000056s  mean end-to-end=1.559311s std=0.079738s
+  keygen_seconds=2.3957 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 1.5542s is above 0.70s
+
+core+srcport  trees=3 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7859 fpr=0.0912 precision=0.9093 recall=0.6920  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=308/22544
+  simulation minus clear: f1=-0.0118 fpr=+0.0054
+  simulation recalls DoS=0.786 Probe=0.963 R2L=0.237 U2R=0.075
+  compile_seconds=60.3
+  mean inference of 100 records=0.623805s std=0.067748s (encrypt and decrypt excluded)
+  mean encrypt=0.003614s std=0.000572s  mean decrypt=0.001445s std=0.000064s  mean end-to-end=0.628864s std=0.067766s
+  keygen_seconds=2.0929 (once, outside both means)
+  real-fhe label disagreements=4/100
+
+core+srcport  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9567 fpr=0.0183  test f1=0.7559 fpr=0.0256 precision=0.9696 recall=0.6193
+  clear test recalls DoS=0.802 Probe=0.639 R2L=0.142 U2R=0.090
+  simulation rows=22544 f1=0.7581 fpr=0.0296 precision=0.9654 recall=0.6241  clear-on-same-rows f1=0.7559 fpr=0.0256  disagree=421/22544
+  simulation minus clear: f1=+0.0022 fpr=+0.0039
+  simulation recalls DoS=0.794 Probe=0.676 R2L=0.154 U2R=0.090
+  compile_seconds=60.0
+  mean inference of 100 records=1.197291s std=0.075736s (encrypt and decrypt excluded)
+  mean encrypt=0.003861s std=0.000694s  mean decrypt=0.001811s std=0.000631s  mean end-to-end=1.202964s std=0.076674s
+  keygen_seconds=2.2079 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 1.1973s is above 0.70s
+
+core+srcport  trees=4 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7947 fpr=0.0912 precision=0.9108 recall=0.7049  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=91/22544
+  simulation minus clear: f1=-0.0030 fpr=+0.0054
+  simulation recalls DoS=0.792 Probe=0.988 R2L=0.256 U2R=0.075
+  compile_seconds=60.1
+  mean inference of 100 records=0.676755s std=0.068981s (encrypt and decrypt excluded)
+  mean encrypt=0.003645s std=0.000319s  mean decrypt=0.001601s std=0.000192s  mean end-to-end=0.682001s std=0.069029s
+  keygen_seconds=2.0980 (once, outside both means)
+  real-fhe label disagreements=5/100
+
+core+srcport  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9567 fpr=0.0183  test f1=0.7547 fpr=0.0256 precision=0.9696 recall=0.6179
+  clear test recalls DoS=0.802 Probe=0.631 R2L=0.142 U2R=0.090
+  simulation rows=22544 f1=0.7544 fpr=0.0277 precision=0.9672 recall=0.6184  clear-on-same-rows f1=0.7547 fpr=0.0256  disagree=115/22544
+  simulation minus clear: f1=-0.0003 fpr=+0.0021
+  simulation recalls DoS=0.800 Probe=0.639 R2L=0.144 U2R=0.090
+  compile_seconds=60.3
+  mean inference of 100 records=1.354636s std=0.068848s (encrypt and decrypt excluded)
+  mean encrypt=0.003581s std=0.000194s  mean decrypt=0.001518s std=0.000108s  mean end-to-end=1.359735s std=0.068878s
+  keygen_seconds=2.0798 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 1.3546s is above 0.70s
+
+core+srcport  trees=5 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7961 fpr=0.0871 precision=0.9145 recall=0.7048  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=44/22544
+  simulation minus clear: f1=-0.0017 fpr=+0.0012
+  simulation recalls DoS=0.793 Probe=0.989 R2L=0.254 U2R=0.075
+  compile_seconds=59.8
+  mean inference of 100 records=0.846175s std=0.067194s (encrypt and decrypt excluded)
+  mean encrypt=0.003658s std=0.000438s  mean decrypt=0.001627s std=0.000250s  mean end-to-end=0.851460s std=0.067251s
+  keygen_seconds=2.0921 (once, outside both means)
+  real-fhe label disagreements=1/100
+  mean inference 0.8462s is above 0.70s
+
+core+login  trees=2 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, logged_in
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7828 fpr=0.1106 precision=0.8928 recall=0.6970  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=581/22544
+  simulation minus clear: f1=-0.0150 fpr=+0.0247
+  simulation recalls DoS=0.790 Probe=0.964 R2L=0.247 U2R=0.075
+  compile_seconds=60.0
+  mean inference of 100 records=0.462940s std=0.066843s (encrypt and decrypt excluded)
+  mean encrypt=0.003603s std=0.000527s  mean decrypt=0.001364s std=0.000064s  mean end-to-end=0.467907s std=0.066870s
+  keygen_seconds=2.0816 (once, outside both means)
+  real-fhe label disagreements=4/100
+
+core+login  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, logged_in
+  * q8 clear validation f1=0.9404 fpr=0.0321  test f1=0.7728 fpr=0.0328 precision=0.9629 recall=0.6454
+  clear test recalls DoS=0.805 Probe=0.584 R2L=0.298 U2R=0.030
+  simulation rows=22544 f1=0.7733 fpr=0.0446 precision=0.9508 recall=0.6517  clear-on-same-rows f1=0.7728 fpr=0.0328  disagree=641/22544
+  simulation minus clear: f1=+0.0005 fpr=+0.0117
+  simulation recalls DoS=0.806 Probe=0.626 R2L=0.287 U2R=0.060
+  compile_seconds=59.9
+  mean inference of 100 records=0.782510s std=0.069439s (encrypt and decrypt excluded)
+  mean encrypt=0.003565s std=0.000057s  mean decrypt=0.001380s std=0.000062s  mean end-to-end=0.787455s std=0.069455s
+  keygen_seconds=2.0799 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 0.7825s is above 0.70s
+
+core+login  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, logged_in
+  * q8 clear validation f1=0.9541 fpr=0.0132  test f1=0.7421 fpr=0.0240 precision=0.9707 recall=0.6006
+  clear test recalls DoS=0.765 Probe=0.726 R2L=0.084 U2R=0.000
+  simulation rows=22544 f1=0.7490 fpr=0.0462 precision=0.9466 recall=0.6197  clear-on-same-rows f1=0.7421 fpr=0.0240  disagree=735/22544
+  simulation minus clear: f1=+0.0070 fpr=+0.0222
+  simulation recalls DoS=0.773 Probe=0.762 R2L=0.118 U2R=0.015
+  compile_seconds=60.3
+  mean inference of 100 records=1.596155s std=0.076019s (encrypt and decrypt excluded)
+  mean encrypt=0.003895s std=0.000555s  mean decrypt=0.001787s std=0.000650s  mean end-to-end=1.601837s std=0.076220s
+  keygen_seconds=2.4022 (once, outside both means)
+  real-fhe label disagreements=7/100
+  mean inference 1.5962s is above 0.70s
+
+core+login  trees=3 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, logged_in
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7858 fpr=0.0909 precision=0.9095 recall=0.6917  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=316/22544
+  simulation minus clear: f1=-0.0120 fpr=+0.0050
+  simulation recalls DoS=0.788 Probe=0.954 R2L=0.236 U2R=0.075
+  compile_seconds=59.9
+  mean inference of 100 records=0.626102s std=0.067987s (encrypt and decrypt excluded)
+  mean encrypt=0.003594s std=0.000246s  mean decrypt=0.001453s std=0.000142s  mean end-to-end=0.631150s std=0.068001s
+  keygen_seconds=2.0945 (once, outside both means)
+  real-fhe label disagreements=4/100
+
+core+login  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, logged_in
+  * q8 clear validation f1=0.9404 fpr=0.0321  test f1=0.7727 fpr=0.0328 precision=0.9629 recall=0.6453
+  clear test recalls DoS=0.805 Probe=0.584 R2L=0.298 U2R=0.030
+  simulation rows=22544 f1=0.7835 fpr=0.0380 precision=0.9584 recall=0.6625  clear-on-same-rows f1=0.7727 fpr=0.0328  disagree=529/22544
+  simulation minus clear: f1=+0.0107 fpr=+0.0051
+  simulation recalls DoS=0.810 Probe=0.651 R2L=0.305 U2R=0.045
+  compile_seconds=60.6
+  mean inference of 100 records=1.143852s std=0.077577s (encrypt and decrypt excluded)
+  mean encrypt=0.003627s std=0.000423s  mean decrypt=0.001484s std=0.000049s  mean end-to-end=1.148963s std=0.077598s
+  keygen_seconds=2.0949 (once, outside both means)
+  real-fhe label disagreements=3/100
+  mean inference 1.1439s is above 0.70s
+
+core+login  trees=4 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, logged_in
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7946 fpr=0.0906 precision=0.9113 recall=0.7044  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=107/22544
+  simulation minus clear: f1=-0.0031 fpr=+0.0047
+  simulation recalls DoS=0.793 Probe=0.985 R2L=0.254 U2R=0.075
+  compile_seconds=60.4
+  mean inference of 100 records=0.686006s std=0.067086s (encrypt and decrypt excluded)
+  mean encrypt=0.003650s std=0.000442s  mean decrypt=0.001537s std=0.000296s  mean end-to-end=0.691194s std=0.067108s
+  keygen_seconds=2.0968 (once, outside both means)
+  real-fhe label disagreements=5/100
+
+core+login  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, logged_in
+  * q8 clear validation f1=0.9404 fpr=0.0320  test f1=0.7728 fpr=0.0327 precision=0.9630 recall=0.6453
+  clear test recalls DoS=0.805 Probe=0.584 R2L=0.298 U2R=0.030
+  simulation rows=22544 f1=0.7926 fpr=0.0369 precision=0.9603 recall=0.6747  clear-on-same-rows f1=0.7728 fpr=0.0327  disagree=508/22544
+  simulation minus clear: f1=+0.0198 fpr=+0.0041
+  simulation recalls DoS=0.824 Probe=0.673 R2L=0.305 U2R=0.030
+  compile_seconds=60.1
+  mean inference of 100 records=1.380653s std=0.067238s (encrypt and decrypt excluded)
+  mean encrypt=0.003640s std=0.000426s  mean decrypt=0.001506s std=0.000180s  mean end-to-end=1.385799s std=0.067250s
+  keygen_seconds=2.0955 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 1.3807s is above 0.70s
+
+core+login  trees=5 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, logged_in
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7954 fpr=0.0869 precision=0.9145 recall=0.7037  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=62/22544
+  simulation minus clear: f1=-0.0024 fpr=+0.0010
+  simulation recalls DoS=0.793 Probe=0.985 R2L=0.252 U2R=0.090
+  compile_seconds=59.8
+  mean inference of 100 records=0.897890s std=0.066397s (encrypt and decrypt excluded)
+  mean encrypt=0.003743s std=0.000193s  mean decrypt=0.001971s std=0.000480s  mean end-to-end=0.903604s std=0.066421s
+  keygen_seconds=2.0867 (once, outside both means)
+  real-fhe label disagreements=3/100
+  mean inference 0.8979s is above 0.70s
+
+core+host+srcport  trees=2 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7641 fpr=0.0903 precision=0.9062 recall=0.6605  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=247/22544
+  simulation minus clear: f1=+0.0017 fpr=+0.0058
+  simulation recalls DoS=0.731 Probe=0.981 R2L=0.222 U2R=0.119
+  compile_seconds=59.3
+  mean inference of 100 records=0.506676s std=0.075446s (encrypt and decrypt excluded)
+  mean encrypt=0.003973s std=0.000377s  mean decrypt=0.001639s std=0.000451s  mean end-to-end=0.512289s std=0.075485s
+  keygen_seconds=2.1579 (once, outside both means)
+  real-fhe label disagreements=7/100
+
+core+host+srcport  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9572 fpr=0.0376  test f1=0.7824 fpr=0.0299 precision=0.9668 recall=0.6571
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7677 fpr=0.0411 precision=0.9538 recall=0.6424  clear-on-same-rows f1=0.7824 fpr=0.0299  disagree=525/22544
+  simulation minus clear: f1=-0.0146 fpr=+0.0112
+  simulation recalls DoS=0.744 Probe=0.800 R2L=0.260 U2R=0.060
+  compile_seconds=59.8
+  mean inference of 100 records=0.830650s std=0.076807s (encrypt and decrypt excluded)
+  mean encrypt=0.003877s std=0.000187s  mean decrypt=0.001583s std=0.000323s  mean end-to-end=0.836109s std=0.076921s
+  keygen_seconds=2.1666 (once, outside both means)
+  real-fhe label disagreements=7/100
+  mean inference 0.8306s is above 0.70s
+
+core+host+srcport  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9618 fpr=0.0294  test f1=0.7421 fpr=0.0291 precision=0.9647 recall=0.6029
+  clear test recalls DoS=0.728 Probe=0.809 R2L=0.119 U2R=0.060
+  simulation rows=22544 f1=0.7363 fpr=0.0684 precision=0.9221 recall=0.6128  clear-on-same-rows f1=0.7421 fpr=0.0291  disagree=880/22544
+  simulation minus clear: f1=-0.0058 fpr=+0.0392
+  simulation recalls DoS=0.735 Probe=0.800 R2L=0.153 U2R=0.090
+  compile_seconds=60.1
+  mean inference of 100 records=1.556692s std=0.079115s (encrypt and decrypt excluded)
+  mean encrypt=0.003774s std=0.000600s  mean decrypt=0.001368s std=0.000085s  mean end-to-end=1.561835s std=0.079130s
+  keygen_seconds=2.4049 (once, outside both means)
+  real-fhe label disagreements=2/100
+  mean inference 1.5567s is above 0.70s
+
+core+host+srcport  trees=3 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7602 fpr=0.0864 precision=0.9090 recall=0.6533  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=81/22544
+  simulation minus clear: f1=-0.0021 fpr=+0.0019
+  simulation recalls DoS=0.729 Probe=0.977 R2L=0.199 U2R=0.075
+  compile_seconds=59.5
+  mean inference of 100 records=0.628110s std=0.068033s (encrypt and decrypt excluded)
+  mean encrypt=0.003787s std=0.000614s  mean decrypt=0.001422s std=0.000044s  mean end-to-end=0.633319s std=0.068058s
+  keygen_seconds=2.0891 (once, outside both means)
+  real-fhe label disagreements=1/100
+
+core+host+srcport  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9572 fpr=0.0377  test f1=0.7823 fpr=0.0299 precision=0.9667 recall=0.6570
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7713 fpr=0.0343 precision=0.9613 recall=0.6440  clear-on-same-rows f1=0.7823 fpr=0.0299  disagree=277/22544
+  simulation minus clear: f1=-0.0110 fpr=+0.0044
+  simulation recalls DoS=0.749 Probe=0.802 R2L=0.255 U2R=0.015
+  compile_seconds=59.8
+  mean inference of 100 records=1.147127s std=0.068580s (encrypt and decrypt excluded)
+  mean encrypt=0.003781s std=0.000506s  mean decrypt=0.001455s std=0.000119s  mean end-to-end=1.152364s std=0.068612s
+  keygen_seconds=2.0918 (once, outside both means)
+  real-fhe label disagreements=3/100
+  mean inference 1.1471s is above 0.70s
+
+core+host+srcport  trees=4 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7621 fpr=0.0853 precision=0.9104 recall=0.6554  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=39/22544
+  simulation minus clear: f1=-0.0002 fpr=+0.0007
+  simulation recalls DoS=0.731 Probe=0.983 R2L=0.199 U2R=0.075
+  compile_seconds=59.7
+  mean inference of 100 records=0.685991s std=0.067401s (encrypt and decrypt excluded)
+  mean encrypt=0.003724s std=0.000046s  mean decrypt=0.001488s std=0.000056s  mean end-to-end=0.691203s std=0.067442s
+  keygen_seconds=2.0869 (once, outside both means)
+  real-fhe label disagreements=5/100
+
+core+host+srcport  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9572 fpr=0.0377  test f1=0.7823 fpr=0.0299 precision=0.9667 recall=0.6570
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7794 fpr=0.0318 precision=0.9645 recall=0.6539  clear-on-same-rows f1=0.7823 fpr=0.0299  disagree=95/22544
+  simulation minus clear: f1=-0.0030 fpr=+0.0020
+  simulation recalls DoS=0.762 Probe=0.807 R2L=0.259 U2R=0.030
+  compile_seconds=59.5
+  mean inference of 100 records=1.359870s std=0.072064s (encrypt and decrypt excluded)
+  mean encrypt=0.003722s std=0.000055s  mean decrypt=0.001505s std=0.000052s  mean end-to-end=1.365096s std=0.072094s
+  keygen_seconds=2.0823 (once, outside both means)
+  real-fhe label disagreements=8/100
+  mean inference 1.3599s is above 0.70s
+
+core+host+srcport  trees=5 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7627 fpr=0.0843 precision=0.9113 recall=0.6558  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=21/22544
+  simulation minus clear: f1=+0.0003 fpr=-0.0002
+  simulation recalls DoS=0.732 Probe=0.983 R2L=0.198 U2R=0.075
+  compile_seconds=59.9
+  mean inference of 100 records=0.841464s std=0.066439s (encrypt and decrypt excluded)
+  mean encrypt=0.003773s std=0.000400s  mean decrypt=0.001553s std=0.000173s  mean end-to-end=0.846790s std=0.066490s
+  keygen_seconds=2.0907 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 0.8415s is above 0.70s
+
+core+host+login  trees=2 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, logged_in
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7635 fpr=0.0918 precision=0.9049 recall=0.6604  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=266/22544
+  simulation minus clear: f1=+0.0012 fpr=+0.0072
+  simulation recalls DoS=0.732 Probe=0.981 R2L=0.218 U2R=0.119
+  compile_seconds=59.5
+  mean inference of 100 records=0.443877s std=0.066866s (encrypt and decrypt excluded)
+  mean encrypt=0.003785s std=0.000484s  mean decrypt=0.001413s std=0.000282s  mean end-to-end=0.449076s std=0.066886s
+  keygen_seconds=2.0858 (once, outside both means)
+  real-fhe label disagreements=1/100
+
+core+host+login  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, logged_in
+  * q8 clear validation f1=0.9572 fpr=0.0376  test f1=0.7824 fpr=0.0299 precision=0.9668 recall=0.6571
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7683 fpr=0.0409 precision=0.9541 recall=0.6431  clear-on-same-rows f1=0.7824 fpr=0.0299  disagree=532/22544
+  simulation minus clear: f1=-0.0140 fpr=+0.0110
+  simulation recalls DoS=0.745 Probe=0.795 R2L=0.266 U2R=0.030
+  compile_seconds=60.2
+  mean inference of 100 records=0.800020s std=0.066697s (encrypt and decrypt excluded)
+  mean encrypt=0.003749s std=0.000271s  mean decrypt=0.001385s std=0.000145s  mean end-to-end=0.805154s std=0.066710s
+  keygen_seconds=2.0761 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 0.8000s is above 0.70s
+
+core+host+login  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, logged_in
+  * q8 clear validation f1=0.9636 fpr=0.0266  test f1=0.7895 fpr=0.0383 precision=0.9586 recall=0.6712
+  clear test recalls DoS=0.796 Probe=0.961 R2L=0.119 U2R=0.075
+  simulation rows=22544 f1=0.7813 fpr=0.0441 precision=0.9521 recall=0.6624  clear-on-same-rows f1=0.7895 fpr=0.0383  disagree=652/22544
+  simulation minus clear: f1=-0.0083 fpr=+0.0058
+  simulation recalls DoS=0.784 Probe=0.914 R2L=0.150 U2R=0.075
+  compile_seconds=60.6
+  mean inference of 100 records=1.571353s std=0.079029s (encrypt and decrypt excluded)
+  mean encrypt=0.003755s std=0.000282s  mean decrypt=0.001365s std=0.000121s  mean end-to-end=1.576474s std=0.079042s
+  keygen_seconds=2.3909 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 1.5714s is above 0.70s
+
+core+host+login  trees=3 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, logged_in
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7613 fpr=0.0854 precision=0.9101 recall=0.6543  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=80/22544
+  simulation minus clear: f1=-0.0011 fpr=+0.0008
+  simulation recalls DoS=0.730 Probe=0.981 R2L=0.199 U2R=0.075
+  compile_seconds=60.2
+  mean inference of 100 records=0.625138s std=0.067617s (encrypt and decrypt excluded)
+  mean encrypt=0.003762s std=0.000348s  mean decrypt=0.001474s std=0.000203s  mean end-to-end=0.630374s std=0.067635s
+  keygen_seconds=2.0925 (once, outside both means)
+  real-fhe label disagreements=2/100
+
+core+host+login  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, logged_in
+  * q8 clear validation f1=0.9572 fpr=0.0377  test f1=0.7823 fpr=0.0299 precision=0.9667 recall=0.6570
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7696 fpr=0.0337 precision=0.9618 recall=0.6415  clear-on-same-rows f1=0.7823 fpr=0.0299  disagree=296/22544
+  simulation minus clear: f1=-0.0127 fpr=+0.0038
+  simulation recalls DoS=0.745 Probe=0.800 R2L=0.255 U2R=0.030
+  compile_seconds=59.9
+  mean inference of 100 records=1.143506s std=0.068254s (encrypt and decrypt excluded)
+  mean encrypt=0.003728s std=0.000061s  mean decrypt=0.001497s std=0.000054s  mean end-to-end=1.148731s std=0.068283s
+  keygen_seconds=2.0781 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 1.1435s is above 0.70s
+
+core+host+login  trees=4 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, logged_in
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7624 fpr=0.0854 precision=0.9103 recall=0.6559  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=32/22544
+  simulation minus clear: f1=+0.0001 fpr=+0.0008
+  simulation recalls DoS=0.732 Probe=0.982 R2L=0.199 U2R=0.075
+  compile_seconds=59.8
+  mean inference of 100 records=0.728020s std=0.075701s (encrypt and decrypt excluded)
+  mean encrypt=0.004020s std=0.000419s  mean decrypt=0.001872s std=0.000480s  mean end-to-end=0.733912s std=0.075954s
+  keygen_seconds=2.1625 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 0.7280s is above 0.70s
+
+core+host+login  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, logged_in
+  * q8 clear validation f1=0.9572 fpr=0.0377  test f1=0.7823 fpr=0.0299 precision=0.9667 recall=0.6570
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7795 fpr=0.0315 precision=0.9648 recall=0.6539  clear-on-same-rows f1=0.7823 fpr=0.0299  disagree=103/22544
+  simulation minus clear: f1=-0.0028 fpr=+0.0016
+  simulation recalls DoS=0.762 Probe=0.807 R2L=0.262 U2R=0.030
+  compile_seconds=60.1
+  mean inference of 100 records=1.384573s std=0.105591s (encrypt and decrypt excluded)
+  mean encrypt=0.003916s std=0.000225s  mean decrypt=0.001787s std=0.000353s  mean end-to-end=1.390275s std=0.105708s
+  keygen_seconds=2.1918 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 1.3846s is above 0.70s
+
+core+host+login  trees=5 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, logged_in
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7626 fpr=0.0844 precision=0.9112 recall=0.6557  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=19/22544
+  simulation minus clear: f1=+0.0003 fpr=-0.0001
+  simulation recalls DoS=0.732 Probe=0.982 R2L=0.197 U2R=0.075
+  compile_seconds=59.5
+  mean inference of 100 records=0.832346s std=0.068549s (encrypt and decrypt excluded)
+  mean encrypt=0.003792s std=0.000439s  mean decrypt=0.001644s std=0.000340s  mean end-to-end=0.837782s std=0.068875s
+  keygen_seconds=2.0882 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 0.8323s is above 0.70s
+
+core+srcport+login  trees=2 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7817 fpr=0.1097 precision=0.8933 recall=0.6949  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=570/22544
+  simulation minus clear: f1=-0.0160 fpr=+0.0238
+  simulation recalls DoS=0.789 Probe=0.960 R2L=0.244 U2R=0.075
+  compile_seconds=59.8
+  mean inference of 100 records=0.445375s std=0.067273s (encrypt and decrypt excluded)
+  mean encrypt=0.003766s std=0.000435s  mean decrypt=0.001406s std=0.000231s  mean end-to-end=0.450546s std=0.067293s
+  keygen_seconds=2.0818 (once, outside both means)
+  real-fhe label disagreements=0/100
+
+core+srcport+login  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9567 fpr=0.0184  test f1=0.7559 fpr=0.0257 precision=0.9695 recall=0.6194
+  clear test recalls DoS=0.802 Probe=0.639 R2L=0.142 U2R=0.090
+  simulation rows=22544 f1=0.7562 fpr=0.0385 precision=0.9555 recall=0.6257  clear-on-same-rows f1=0.7559 fpr=0.0257  disagree=543/22544
+  simulation minus clear: f1=+0.0003 fpr=+0.0128
+  simulation recalls DoS=0.800 Probe=0.661 R2L=0.156 U2R=0.104
+  compile_seconds=60.1
+  mean inference of 100 records=0.787943s std=0.069047s (encrypt and decrypt excluded)
+  mean encrypt=0.003762s std=0.000437s  mean decrypt=0.001391s std=0.000059s  mean end-to-end=0.793096s std=0.069060s
+  keygen_seconds=2.0809 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 0.7879s is above 0.70s
+
+core+srcport+login  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9631 fpr=0.0096  test f1=0.7503 fpr=0.0242 precision=0.9709 recall=0.6114
+  clear test recalls DoS=0.765 Probe=0.800 R2L=0.068 U2R=0.060
+  simulation rows=22544 f1=0.7363 fpr=0.0829 precision=0.9080 recall=0.6192  clear-on-same-rows f1=0.7503 fpr=0.0242  disagree=1204/22544
+  simulation minus clear: f1=-0.0140 fpr=+0.0587
+  simulation recalls DoS=0.766 Probe=0.787 R2L=0.111 U2R=0.104
+  compile_seconds=60.2
+  mean inference of 100 records=1.557742s std=0.079468s (encrypt and decrypt excluded)
+  mean encrypt=0.003741s std=0.000349s  mean decrypt=0.001383s std=0.000177s  mean end-to-end=1.562866s std=0.079486s
+  keygen_seconds=2.3943 (once, outside both means)
+  real-fhe label disagreements=8/100
+  mean inference 1.5577s is above 0.70s
+
+core+srcport+login  trees=3 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7855 fpr=0.0907 precision=0.9097 recall=0.6912  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=328/22544
+  simulation minus clear: f1=-0.0123 fpr=+0.0048
+  simulation recalls DoS=0.787 Probe=0.954 R2L=0.237 U2R=0.075
+  compile_seconds=60.4
+  mean inference of 100 records=0.670954s std=0.073863s (encrypt and decrypt excluded)
+  mean encrypt=0.004012s std=0.000500s  mean decrypt=0.001751s std=0.000511s  mean end-to-end=0.676717s std=0.073906s
+  keygen_seconds=2.1191 (once, outside both means)
+  real-fhe label disagreements=2/100
+
+core+srcport+login  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9567 fpr=0.0183  test f1=0.7559 fpr=0.0256 precision=0.9696 recall=0.6193
+  clear test recalls DoS=0.802 Probe=0.639 R2L=0.142 U2R=0.090
+  simulation rows=22544 f1=0.7590 fpr=0.0305 precision=0.9644 recall=0.6257  clear-on-same-rows f1=0.7559 fpr=0.0256  disagree=428/22544
+  simulation minus clear: f1=+0.0031 fpr=+0.0048
+  simulation recalls DoS=0.796 Probe=0.675 R2L=0.156 U2R=0.075
+  compile_seconds=60.1
+  mean inference of 100 records=1.172349s std=0.079442s (encrypt and decrypt excluded)
+  mean encrypt=0.003860s std=0.000085s  mean decrypt=0.001602s std=0.000049s  mean end-to-end=1.177811s std=0.079497s
+  keygen_seconds=2.2016 (once, outside both means)
+  real-fhe label disagreements=2/100
+  mean inference 1.1723s is above 0.70s
+
+core+srcport+login  trees=4 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7951 fpr=0.0911 precision=0.9109 recall=0.7054  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=96/22544
+  simulation minus clear: f1=-0.0027 fpr=+0.0053
+  simulation recalls DoS=0.793 Probe=0.987 R2L=0.257 U2R=0.075
+  compile_seconds=59.5
+  mean inference of 100 records=0.692176s std=0.068622s (encrypt and decrypt excluded)
+  mean encrypt=0.003743s std=0.000057s  mean decrypt=0.001556s std=0.000053s  mean end-to-end=0.697474s std=0.068663s
+  keygen_seconds=2.0962 (once, outside both means)
+  real-fhe label disagreements=5/100
+
+core+srcport+login  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9567 fpr=0.0183  test f1=0.7547 fpr=0.0256 precision=0.9696 recall=0.6179
+  clear test recalls DoS=0.802 Probe=0.631 R2L=0.142 U2R=0.090
+  simulation rows=22544 f1=0.7550 fpr=0.0261 precision=0.9691 recall=0.6184  clear-on-same-rows f1=0.7547 fpr=0.0256  disagree=91/22544
+  simulation minus clear: f1=+0.0003 fpr=+0.0004
+  simulation recalls DoS=0.801 Probe=0.636 R2L=0.144 U2R=0.090
+  compile_seconds=60.8
+  mean inference of 100 records=1.378326s std=0.068234s (encrypt and decrypt excluded)
+  mean encrypt=0.003811s std=0.000215s  mean decrypt=0.001558s std=0.000124s  mean end-to-end=1.383695s std=0.068255s
+  keygen_seconds=2.0869 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 1.3783s is above 0.70s
+
+core+srcport+login  trees=5 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9289 fpr=0.0764  test f1=0.7978 fpr=0.0859 precision=0.9158 recall=0.7067
+  clear test recalls DoS=0.793 Probe=0.993 R2L=0.259 U2R=0.075
+  simulation rows=22544 f1=0.7962 fpr=0.0865 precision=0.9150 recall=0.7047  clear-on-same-rows f1=0.7978 fpr=0.0859  disagree=39/22544
+  simulation minus clear: f1=-0.0015 fpr=+0.0006
+  simulation recalls DoS=0.792 Probe=0.990 R2L=0.254 U2R=0.075
+  compile_seconds=59.8
+  mean inference of 100 records=0.837789s std=0.069103s (encrypt and decrypt excluded)
+  mean encrypt=0.003771s std=0.000280s  mean decrypt=0.001603s std=0.000158s  mean end-to-end=0.843164s std=0.069124s
+  keygen_seconds=2.0881 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 0.8378s is above 0.70s
+
+core+host+srcport+login  trees=2 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7642 fpr=0.0912 precision=0.9054 recall=0.6610  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=261/22544
+  simulation minus clear: f1=+0.0018 fpr=+0.0067
+  simulation recalls DoS=0.732 Probe=0.980 R2L=0.222 U2R=0.134
+  compile_seconds=60.4
+  mean inference of 100 records=0.504305s std=0.064942s (encrypt and decrypt excluded)
+  mean encrypt=0.004060s std=0.000182s  mean decrypt=0.001572s std=0.000206s  mean end-to-end=0.509938s std=0.064943s
+  keygen_seconds=2.0919 (once, outside both means)
+  real-fhe label disagreements=4/100
+
+core+host+srcport+login  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9572 fpr=0.0376  test f1=0.7824 fpr=0.0299 precision=0.9668 recall=0.6571
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7677 fpr=0.0397 precision=0.9552 recall=0.6418  clear-on-same-rows f1=0.7824 fpr=0.0299  disagree=538/22544
+  simulation minus clear: f1=-0.0146 fpr=+0.0099
+  simulation recalls DoS=0.745 Probe=0.800 R2L=0.255 U2R=0.060
+  compile_seconds=59.6
+  mean inference of 100 records=0.789906s std=0.069098s (encrypt and decrypt excluded)
+  mean encrypt=0.003934s std=0.000544s  mean decrypt=0.001381s std=0.000089s  mean end-to-end=0.795221s std=0.069112s
+  keygen_seconds=2.0910 (once, outside both means)
+  real-fhe label disagreements=2/100
+  mean inference 0.7899s is above 0.70s
+
+core+host+srcport+login  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9648 fpr=0.0236  test f1=0.7421 fpr=0.0291 precision=0.9647 recall=0.6029
+  clear test recalls DoS=0.728 Probe=0.810 R2L=0.118 U2R=0.060
+  simulation rows=22544 f1=0.7267 fpr=0.0643 precision=0.9249 recall=0.5985  clear-on-same-rows f1=0.7421 fpr=0.0291  disagree=1116/22544
+  simulation minus clear: f1=-0.0154 fpr=+0.0351
+  simulation recalls DoS=0.714 Probe=0.790 R2L=0.150 U2R=0.090
+  compile_seconds=60.0
+  mean inference of 100 records=1.541243s std=0.079018s (encrypt and decrypt excluded)
+  mean encrypt=0.003950s std=0.000285s  mean decrypt=0.001459s std=0.000129s  mean end-to-end=1.546652s std=0.079037s
+  keygen_seconds=2.4044 (once, outside both means)
+  real-fhe label disagreements=11/100
+  mean inference 1.5412s is above 0.70s
+
+core+host+srcport+login  trees=3 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7606 fpr=0.0867 precision=0.9088 recall=0.6539  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=84/22544
+  simulation minus clear: f1=-0.0018 fpr=+0.0022
+  simulation recalls DoS=0.729 Probe=0.979 R2L=0.201 U2R=0.075
+  compile_seconds=59.3
+  mean inference of 100 records=0.622544s std=0.066570s (encrypt and decrypt excluded)
+  mean encrypt=0.003915s std=0.000378s  mean decrypt=0.001478s std=0.000217s  mean end-to-end=0.627938s std=0.066583s
+  keygen_seconds=2.0738 (once, outside both means)
+  real-fhe label disagreements=3/100
+
+core+host+srcport+login  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9572 fpr=0.0377  test f1=0.7823 fpr=0.0299 precision=0.9667 recall=0.6570
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7715 fpr=0.0352 precision=0.9603 recall=0.6447  clear-on-same-rows f1=0.7823 fpr=0.0299  disagree=289/22544
+  simulation minus clear: f1=-0.0108 fpr=+0.0054
+  simulation recalls DoS=0.750 Probe=0.800 R2L=0.257 U2R=0.030
+  compile_seconds=59.5
+  mean inference of 100 records=1.187013s std=0.054629s (encrypt and decrypt excluded)
+  mean encrypt=0.004330s std=0.000854s  mean decrypt=0.001954s std=0.000904s  mean end-to-end=1.193296s std=0.054754s
+  keygen_seconds=2.0800 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 1.1870s is above 0.70s
+
+core+host+srcport+login  trees=4 depth=2 bits=8  device=cpu  gate=PASS
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7628 fpr=0.0850 precision=0.9108 recall=0.6561  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=23/22544
+  simulation minus clear: f1=+0.0004 fpr=+0.0004
+  simulation recalls DoS=0.732 Probe=0.983 R2L=0.198 U2R=0.075
+  compile_seconds=59.8
+  mean inference of 100 records=0.696153s std=0.068893s (encrypt and decrypt excluded)
+  mean encrypt=0.003964s std=0.000506s  mean decrypt=0.001564s std=0.000191s  mean end-to-end=0.701681s std=0.068902s
+  keygen_seconds=2.0960 (once, outside both means)
+  real-fhe label disagreements=1/100
+
+core+host+srcport+login  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9572 fpr=0.0377  test f1=0.7823 fpr=0.0299 precision=0.9667 recall=0.6570
+  clear test recalls DoS=0.767 Probe=0.809 R2L=0.260 U2R=0.030
+  simulation rows=22544 f1=0.7793 fpr=0.0313 precision=0.9650 recall=0.6535  clear-on-same-rows f1=0.7823 fpr=0.0299  disagree=120/22544
+  simulation minus clear: f1=-0.0030 fpr=+0.0014
+  simulation recalls DoS=0.761 Probe=0.808 R2L=0.260 U2R=0.030
+  compile_seconds=59.6
+  mean inference of 100 records=1.406631s std=0.068327s (encrypt and decrypt excluded)
+  mean encrypt=0.004023s std=0.000026s  mean decrypt=0.001664s std=0.000041s  mean end-to-end=1.412317s std=0.068329s
+  keygen_seconds=2.1033 (once, outside both means)
+  real-fhe label disagreements=5/100
+  mean inference 1.4066s is above 0.70s
+
+core+host+srcport+login  trees=5 depth=2 bits=8  device=cpu  gate=FAIL
+  columns: src_bytes, dst_bytes, count, same_srv_rate, dst_host_srv_count, dst_host_same_src_port_rate, logged_in
+  * q8 clear validation f1=0.9411 fpr=0.0445  test f1=0.7624 fpr=0.0845 precision=0.9111 recall=0.6554
+  clear test recalls DoS=0.732 Probe=0.983 R2L=0.196 U2R=0.075
+  simulation rows=22544 f1=0.7630 fpr=0.0849 precision=0.9109 recall=0.6564  clear-on-same-rows f1=0.7624 fpr=0.0845  disagree=29/22544
+  simulation minus clear: f1=+0.0006 fpr=+0.0003
+  simulation recalls DoS=0.733 Probe=0.983 R2L=0.198 U2R=0.075
+  compile_seconds=60.0
+  mean inference of 100 records=0.883964s std=0.066993s (encrypt and decrypt excluded)
+  mean encrypt=0.004299s std=0.000704s  mean decrypt=0.002082s std=0.000563s  mean end-to-end=0.890345s std=0.067059s
+  keygen_seconds=2.1042 (once, outside both means)
+  real-fhe label disagreements=0/100
+  mean inference 0.8840s is above 0.70s

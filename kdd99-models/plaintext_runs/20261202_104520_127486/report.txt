@@ -1,0 +1,1028 @@
+NSL-KDD (KDD99) plaintext (clear) inference timing
+seed=0 bits=[5, 8] records=100 warmup=1
+train/validation/test=94479/31494/22544. Same official NSL-KDD split and 100-record test sample as compile_screen_fhe.py.
+Models are Concrete ML RandomForestClassifier(..., n_bits=b) evaluated with fhe='disable'.
+
+core  trees=2 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.119s
+  mean clear inference of 100 records=0.000266s (0.266ms) std=0.000023s min=0.000245s median=0.000260s p95=0.000323s max=0.000373s
+
+core  trees=2 depth=3 bits=5
+  clear test f1=0.7290 fpr=0.0247 fit=0.109s
+  mean clear inference of 100 records=0.000264s (0.264ms) std=0.000020s min=0.000244s median=0.000257s p95=0.000294s max=0.000376s
+
+core  trees=2 depth=4 bits=5
+  clear test f1=0.7645 fpr=0.0232 fit=0.122s
+  mean clear inference of 100 records=0.000261s (0.261ms) std=0.000019s min=0.000245s median=0.000256s p95=0.000307s max=0.000351s
+
+core  trees=2 depth=5 bits=5
+  clear test f1=0.7259 fpr=0.0207 fit=0.167s
+  mean clear inference of 100 records=0.000263s (0.263ms) std=0.000019s min=0.000245s median=0.000259s p95=0.000295s max=0.000357s
+
+core  trees=3 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.103s
+  mean clear inference of 100 records=0.000262s (0.262ms) std=0.000019s min=0.000244s median=0.000255s p95=0.000303s max=0.000342s
+
+core  trees=3 depth=3 bits=5
+  clear test f1=0.7290 fpr=0.0247 fit=0.117s
+  mean clear inference of 100 records=0.000263s (0.263ms) std=0.000019s min=0.000247s median=0.000257s p95=0.000292s max=0.000369s
+
+core  trees=3 depth=4 bits=5
+  clear test f1=0.7648 fpr=0.0234 fit=0.155s
+  mean clear inference of 100 records=0.000261s (0.261ms) std=0.000017s min=0.000246s median=0.000256s p95=0.000287s max=0.000363s
+
+core  trees=3 depth=5 bits=5
+  clear test f1=0.7421 fpr=0.0216 fit=0.217s
+  mean clear inference of 100 records=0.000299s (0.299ms) std=0.000037s min=0.000247s median=0.000298s p95=0.000372s max=0.000441s
+
+core  trees=4 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.110s
+  mean clear inference of 100 records=0.000263s (0.263ms) std=0.000019s min=0.000245s median=0.000260s p95=0.000299s max=0.000345s
+
+core  trees=4 depth=3 bits=5
+  clear test f1=0.7290 fpr=0.0247 fit=0.134s
+  mean clear inference of 100 records=0.000263s (0.263ms) std=0.000020s min=0.000246s median=0.000257s p95=0.000305s max=0.000368s
+
+core  trees=4 depth=4 bits=5
+  clear test f1=0.7648 fpr=0.0234 fit=0.177s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000031s min=0.000246s median=0.000262s p95=0.000317s max=0.000487s
+
+core  trees=4 depth=5 bits=5
+  clear test f1=0.7421 fpr=0.0217 fit=0.248s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000024s min=0.000251s median=0.000263s p95=0.000314s max=0.000406s
+
+core  trees=5 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.136s
+  mean clear inference of 100 records=0.000323s (0.323ms) std=0.000439s min=0.000246s median=0.000266s p95=0.000360s max=0.004672s
+
+core  trees=5 depth=3 bits=5
+  clear test f1=0.7290 fpr=0.0247 fit=0.155s
+  mean clear inference of 100 records=0.000373s (0.373ms) std=0.000161s min=0.000248s median=0.000305s p95=0.000693s max=0.001078s
+
+core  trees=5 depth=4 bits=5
+  clear test f1=0.7647 fpr=0.0234 fit=0.200s
+  mean clear inference of 100 records=0.000265s (0.265ms) std=0.000021s min=0.000246s median=0.000260s p95=0.000314s max=0.000360s
+
+core  trees=5 depth=5 bits=5
+  clear test f1=0.7421 fpr=0.0217 fit=0.294s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000020s min=0.000253s median=0.000264s p95=0.000305s max=0.000376s
+
+core  trees=2 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.100s
+  mean clear inference of 100 records=0.000261s (0.261ms) std=0.000018s min=0.000244s median=0.000254s p95=0.000300s max=0.000342s
+
+core  trees=2 depth=3 bits=8
+  clear test f1=0.7728 fpr=0.0328 fit=0.106s
+  mean clear inference of 100 records=0.000265s (0.265ms) std=0.000021s min=0.000246s median=0.000259s p95=0.000309s max=0.000363s
+
+core  trees=2 depth=4 bits=8
+  clear test f1=0.7421 fpr=0.0240 fit=0.132s
+  mean clear inference of 100 records=0.000259s (0.259ms) std=0.000018s min=0.000243s median=0.000254s p95=0.000289s max=0.000351s
+
+core  trees=2 depth=5 bits=8
+  clear test f1=0.7237 fpr=0.0229 fit=0.160s
+  mean clear inference of 100 records=0.000260s (0.260ms) std=0.000018s min=0.000245s median=0.000255s p95=0.000295s max=0.000355s
+
+core  trees=3 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.112s
+  mean clear inference of 100 records=0.000262s (0.262ms) std=0.000024s min=0.000245s median=0.000255s p95=0.000307s max=0.000414s
+
+core  trees=3 depth=3 bits=8
+  clear test f1=0.7727 fpr=0.0328 fit=0.126s
+  mean clear inference of 100 records=0.000261s (0.261ms) std=0.000018s min=0.000245s median=0.000256s p95=0.000296s max=0.000342s
+
+core  trees=3 depth=4 bits=8
+  clear test f1=0.7436 fpr=0.0239 fit=0.167s
+  mean clear inference of 100 records=0.000261s (0.261ms) std=0.000019s min=0.000245s median=0.000255s p95=0.000301s max=0.000358s
+
+core  trees=3 depth=5 bits=8
+  clear test f1=0.7239 fpr=0.0229 fit=0.209s
+  mean clear inference of 100 records=0.000313s (0.313ms) std=0.000088s min=0.000247s median=0.000269s p95=0.000478s max=0.000665s
+
+core  trees=4 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.109s
+  mean clear inference of 100 records=0.000262s (0.262ms) std=0.000019s min=0.000246s median=0.000256s p95=0.000304s max=0.000355s
+
+core  trees=4 depth=3 bits=8
+  clear test f1=0.7728 fpr=0.0327 fit=0.136s
+  mean clear inference of 100 records=0.000261s (0.261ms) std=0.000018s min=0.000245s median=0.000255s p95=0.000294s max=0.000347s
+
+core  trees=4 depth=4 bits=8
+  clear test f1=0.7437 fpr=0.0239 fit=0.173s
+  mean clear inference of 100 records=0.000260s (0.260ms) std=0.000018s min=0.000244s median=0.000256s p95=0.000283s max=0.000369s
+
+core  trees=4 depth=5 bits=8
+  clear test f1=0.7239 fpr=0.0229 fit=0.254s
+  mean clear inference of 100 records=0.000265s (0.265ms) std=0.000022s min=0.000247s median=0.000259s p95=0.000299s max=0.000413s
+
+core  trees=5 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.132s
+  mean clear inference of 100 records=0.000261s (0.261ms) std=0.000018s min=0.000245s median=0.000255s p95=0.000298s max=0.000354s
+
+core  trees=5 depth=3 bits=8
+  clear test f1=0.7728 fpr=0.0327 fit=0.164s
+  mean clear inference of 100 records=0.000262s (0.262ms) std=0.000017s min=0.000246s median=0.000256s p95=0.000293s max=0.000357s
+
+core  trees=5 depth=4 bits=8
+  clear test f1=0.7435 fpr=0.0240 fit=0.234s
+  mean clear inference of 100 records=0.000261s (0.261ms) std=0.000019s min=0.000248s median=0.000256s p95=0.000288s max=0.000377s
+
+core  trees=5 depth=5 bits=8
+  clear test f1=0.7485 fpr=0.0230 fit=0.321s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000018s min=0.000251s median=0.000261s p95=0.000302s max=0.000367s
+
+core+host  trees=2 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.098s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000019s min=0.000250s median=0.000261s p95=0.000306s max=0.000356s
+
+core+host  trees=2 depth=3 bits=5
+  clear test f1=0.7893 fpr=0.0346 fit=0.111s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000019s min=0.000251s median=0.000263s p95=0.000305s max=0.000345s
+
+core+host  trees=2 depth=4 bits=5
+  clear test f1=0.7795 fpr=0.0287 fit=0.119s
+  mean clear inference of 100 records=0.000268s (0.268ms) std=0.000018s min=0.000252s median=0.000262s p95=0.000303s max=0.000351s
+
+core+host  trees=2 depth=5 bits=5
+  clear test f1=0.7701 fpr=0.0266 fit=0.161s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000032s min=0.000252s median=0.000265s p95=0.000348s max=0.000415s
+
+core+host  trees=3 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.105s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000018s min=0.000250s median=0.000262s p95=0.000306s max=0.000357s
+
+core+host  trees=3 depth=3 bits=5
+  clear test f1=0.7894 fpr=0.0347 fit=0.126s
+  mean clear inference of 100 records=0.000265s (0.265ms) std=0.000016s min=0.000251s median=0.000261s p95=0.000285s max=0.000356s
+
+core+host  trees=3 depth=4 bits=5
+  clear test f1=0.7737 fpr=0.0281 fit=0.146s
+  mean clear inference of 100 records=0.000266s (0.266ms) std=0.000018s min=0.000251s median=0.000260s p95=0.000299s max=0.000349s
+
+core+host  trees=3 depth=5 bits=5
+  clear test f1=0.7824 fpr=0.0276 fit=0.198s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000019s min=0.000251s median=0.000264s p95=0.000309s max=0.000370s
+
+core+host  trees=4 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.118s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000022s min=0.000251s median=0.000264s p95=0.000302s max=0.000388s
+
+core+host  trees=4 depth=3 bits=5
+  clear test f1=0.7934 fpr=0.0341 fit=0.133s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000019s min=0.000254s median=0.000263s p95=0.000310s max=0.000364s
+
+core+host  trees=4 depth=4 bits=5
+  clear test f1=0.7798 fpr=0.0291 fit=0.169s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000020s min=0.000250s median=0.000261s p95=0.000293s max=0.000369s
+
+core+host  trees=4 depth=5 bits=5
+  clear test f1=0.8078 fpr=0.0319 fit=0.242s
+  mean clear inference of 100 records=0.000382s (0.382ms) std=0.000169s min=0.000257s median=0.000315s p95=0.000725s max=0.001153s
+
+core+host  trees=5 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.124s
+  mean clear inference of 100 records=0.000268s (0.268ms) std=0.000019s min=0.000247s median=0.000262s p95=0.000303s max=0.000372s
+
+core+host  trees=5 depth=3 bits=5
+  clear test f1=0.7896 fpr=0.0317 fit=0.154s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000018s min=0.000254s median=0.000264s p95=0.000304s max=0.000354s
+
+core+host  trees=5 depth=4 bits=5
+  clear test f1=0.7798 fpr=0.0290 fit=0.209s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000018s min=0.000254s median=0.000262s p95=0.000299s max=0.000355s
+
+core+host  trees=5 depth=5 bits=5
+  clear test f1=0.7707 fpr=0.0269 fit=0.299s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000019s min=0.000258s median=0.000271s p95=0.000321s max=0.000380s
+
+core+host  trees=2 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.101s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000031s min=0.000254s median=0.000271s p95=0.000325s max=0.000456s
+
+core+host  trees=2 depth=3 bits=8
+  clear test f1=0.7824 fpr=0.0299 fit=0.117s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000021s min=0.000253s median=0.000269s p95=0.000320s max=0.000352s
+
+core+host  trees=2 depth=4 bits=8
+  clear test f1=0.7898 fpr=0.0383 fit=0.139s
+  mean clear inference of 100 records=0.000367s (0.367ms) std=0.000163s min=0.000252s median=0.000277s p95=0.000714s max=0.000993s
+
+core+host  trees=2 depth=5 bits=8
+  clear test f1=0.7722 fpr=0.0290 fit=0.175s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000021s min=0.000254s median=0.000265s p95=0.000318s max=0.000382s
+
+core+host  trees=3 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.116s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000027s min=0.000253s median=0.000269s p95=0.000323s max=0.000440s
+
+core+host  trees=3 depth=3 bits=8
+  clear test f1=0.7823 fpr=0.0299 fit=0.136s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000019s min=0.000252s median=0.000267s p95=0.000308s max=0.000352s
+
+core+host  trees=3 depth=4 bits=8
+  clear test f1=0.7514 fpr=0.0288 fit=0.175s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000026s min=0.000250s median=0.000264s p95=0.000329s max=0.000379s
+
+core+host  trees=3 depth=5 bits=8
+  clear test f1=0.7724 fpr=0.0289 fit=0.216s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000019s min=0.000254s median=0.000265s p95=0.000299s max=0.000391s
+
+core+host  trees=4 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.120s
+  mean clear inference of 100 records=0.000268s (0.268ms) std=0.000018s min=0.000250s median=0.000262s p95=0.000302s max=0.000358s
+
+core+host  trees=4 depth=3 bits=8
+  clear test f1=0.7823 fpr=0.0299 fit=0.157s
+  mean clear inference of 100 records=0.000333s (0.333ms) std=0.000160s min=0.000252s median=0.000269s p95=0.000667s max=0.000985s
+
+core+host  trees=4 depth=4 bits=8
+  clear test f1=0.7420 fpr=0.0287 fit=0.184s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000017s min=0.000253s median=0.000262s p95=0.000292s max=0.000357s
+
+core+host  trees=4 depth=5 bits=8
+  clear test f1=0.7625 fpr=0.0289 fit=0.253s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000023s min=0.000256s median=0.000267s p95=0.000302s max=0.000390s
+
+core+host  trees=5 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.136s
+  mean clear inference of 100 records=0.000381s (0.381ms) std=0.000151s min=0.000252s median=0.000326s p95=0.000688s max=0.001088s
+
+core+host  trees=5 depth=3 bits=8
+  clear test f1=0.7824 fpr=0.0299 fit=0.176s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000019s min=0.000252s median=0.000265s p95=0.000313s max=0.000371s
+
+core+host  trees=5 depth=4 bits=8
+  clear test f1=0.7416 fpr=0.0288 fit=0.237s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000018s min=0.000252s median=0.000261s p95=0.000303s max=0.000376s
+
+core+host  trees=5 depth=5 bits=8
+  clear test f1=0.7807 fpr=0.0288 fit=0.329s
+  mean clear inference of 100 records=0.000278s (0.278ms) std=0.000031s min=0.000258s median=0.000270s p95=0.000328s max=0.000454s
+
+core+srcport  trees=2 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.086s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000022s min=0.000251s median=0.000265s p95=0.000322s max=0.000357s
+
+core+srcport  trees=2 depth=3 bits=5
+  clear test f1=0.7368 fpr=0.0239 fit=0.107s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000021s min=0.000251s median=0.000265s p95=0.000303s max=0.000370s
+
+core+srcport  trees=2 depth=4 bits=5
+  clear test f1=0.7835 fpr=0.0320 fit=0.131s
+  mean clear inference of 100 records=0.000268s (0.268ms) std=0.000019s min=0.000251s median=0.000261s p95=0.000311s max=0.000347s
+
+core+srcport  trees=2 depth=5 bits=5
+  clear test f1=0.7662 fpr=0.0307 fit=0.173s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000027s min=0.000253s median=0.000264s p95=0.000315s max=0.000436s
+
+core+srcport  trees=3 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.107s
+  mean clear inference of 100 records=0.000264s (0.264ms) std=0.000015s min=0.000250s median=0.000260s p95=0.000297s max=0.000330s
+
+core+srcport  trees=3 depth=3 bits=5
+  clear test f1=0.7368 fpr=0.0239 fit=0.126s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000020s min=0.000252s median=0.000267s p95=0.000316s max=0.000353s
+
+core+srcport  trees=3 depth=4 bits=5
+  clear test f1=0.7837 fpr=0.0322 fit=0.154s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000020s min=0.000252s median=0.000266s p95=0.000306s max=0.000365s
+
+core+srcport  trees=3 depth=5 bits=5
+  clear test f1=0.7813 fpr=0.0317 fit=0.210s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000018s min=0.000254s median=0.000266s p95=0.000306s max=0.000372s
+
+core+srcport  trees=4 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.111s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000019s min=0.000251s median=0.000260s p95=0.000301s max=0.000363s
+
+core+srcport  trees=4 depth=3 bits=5
+  clear test f1=0.7368 fpr=0.0239 fit=0.126s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000021s min=0.000252s median=0.000267s p95=0.000310s max=0.000360s
+
+core+srcport  trees=4 depth=4 bits=5
+  clear test f1=0.7837 fpr=0.0322 fit=0.193s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000020s min=0.000251s median=0.000265s p95=0.000302s max=0.000395s
+
+core+srcport  trees=4 depth=5 bits=5
+  clear test f1=0.7813 fpr=0.0317 fit=0.251s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000021s min=0.000255s median=0.000268s p95=0.000332s max=0.000364s
+
+core+srcport  trees=5 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.125s
+  mean clear inference of 100 records=0.000278s (0.278ms) std=0.000022s min=0.000254s median=0.000272s p95=0.000313s max=0.000370s
+
+core+srcport  trees=5 depth=3 bits=5
+  clear test f1=0.7368 fpr=0.0239 fit=0.150s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000019s min=0.000254s median=0.000265s p95=0.000317s max=0.000358s
+
+core+srcport  trees=5 depth=4 bits=5
+  clear test f1=0.7837 fpr=0.0322 fit=0.206s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000017s min=0.000252s median=0.000262s p95=0.000302s max=0.000353s
+
+core+srcport  trees=5 depth=5 bits=5
+  clear test f1=0.7813 fpr=0.0317 fit=0.308s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000018s min=0.000258s median=0.000269s p95=0.000304s max=0.000380s
+
+core+srcport  trees=2 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.101s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000018s min=0.000252s median=0.000263s p95=0.000304s max=0.000350s
+
+core+srcport  trees=2 depth=3 bits=8
+  clear test f1=0.7559 fpr=0.0257 fit=0.120s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000019s min=0.000253s median=0.000263s p95=0.000289s max=0.000392s
+
+core+srcport  trees=2 depth=4 bits=8
+  clear test f1=0.7505 fpr=0.0243 fit=0.132s
+  mean clear inference of 100 records=0.000266s (0.266ms) std=0.000019s min=0.000250s median=0.000259s p95=0.000312s max=0.000344s
+
+core+srcport  trees=2 depth=5 bits=8
+  clear test f1=0.7679 fpr=0.0273 fit=0.172s
+  mean clear inference of 100 records=0.000268s (0.268ms) std=0.000017s min=0.000253s median=0.000264s p95=0.000299s max=0.000356s
+
+core+srcport  trees=3 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.106s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000020s min=0.000252s median=0.000263s p95=0.000312s max=0.000363s
+
+core+srcport  trees=3 depth=3 bits=8
+  clear test f1=0.7559 fpr=0.0256 fit=0.130s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000021s min=0.000251s median=0.000264s p95=0.000303s max=0.000376s
+
+core+srcport  trees=3 depth=4 bits=8
+  clear test f1=0.7521 fpr=0.0245 fit=0.167s
+  mean clear inference of 100 records=0.000266s (0.266ms) std=0.000018s min=0.000251s median=0.000261s p95=0.000303s max=0.000351s
+
+core+srcport  trees=3 depth=5 bits=8
+  clear test f1=0.7683 fpr=0.0272 fit=0.216s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000019s min=0.000253s median=0.000262s p95=0.000309s max=0.000369s
+
+core+srcport  trees=4 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.113s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000021s min=0.000251s median=0.000264s p95=0.000307s max=0.000388s
+
+core+srcport  trees=4 depth=3 bits=8
+  clear test f1=0.7547 fpr=0.0256 fit=0.140s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000019s min=0.000252s median=0.000265s p95=0.000310s max=0.000354s
+
+core+srcport  trees=4 depth=4 bits=8
+  clear test f1=0.7504 fpr=0.0242 fit=0.210s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000019s min=0.000254s median=0.000264s p95=0.000303s max=0.000370s
+
+core+srcport  trees=4 depth=5 bits=8
+  clear test f1=0.7595 fpr=0.0272 fit=0.245s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000020s min=0.000254s median=0.000263s p95=0.000307s max=0.000368s
+
+core+srcport  trees=5 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.144s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000034s min=0.000250s median=0.000261s p95=0.000324s max=0.000539s
+
+core+srcport  trees=5 depth=3 bits=8
+  clear test f1=0.7547 fpr=0.0256 fit=0.173s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000018s min=0.000253s median=0.000265s p95=0.000297s max=0.000374s
+
+core+srcport  trees=5 depth=4 bits=8
+  clear test f1=0.7505 fpr=0.0243 fit=0.237s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000020s min=0.000250s median=0.000261s p95=0.000316s max=0.000364s
+
+core+srcport  trees=5 depth=5 bits=8
+  clear test f1=0.7769 fpr=0.0273 fit=0.318s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000018s min=0.000257s median=0.000269s p95=0.000316s max=0.000359s
+
+core+login  trees=2 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.087s
+  mean clear inference of 100 records=0.000268s (0.268ms) std=0.000019s min=0.000251s median=0.000261s p95=0.000308s max=0.000347s
+
+core+login  trees=2 depth=3 bits=5
+  clear test f1=0.7290 fpr=0.0247 fit=0.111s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000021s min=0.000250s median=0.000263s p95=0.000309s max=0.000359s
+
+core+login  trees=2 depth=4 bits=5
+  clear test f1=0.7647 fpr=0.0232 fit=0.122s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000019s min=0.000251s median=0.000260s p95=0.000304s max=0.000377s
+
+core+login  trees=2 depth=5 bits=5
+  clear test f1=0.7305 fpr=0.0213 fit=0.177s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000019s min=0.000254s median=0.000266s p95=0.000303s max=0.000366s
+
+core+login  trees=3 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.098s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000020s min=0.000250s median=0.000259s p95=0.000298s max=0.000368s
+
+core+login  trees=3 depth=3 bits=5
+  clear test f1=0.7290 fpr=0.0247 fit=0.119s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000019s min=0.000251s median=0.000266s p95=0.000303s max=0.000365s
+
+core+login  trees=3 depth=4 bits=5
+  clear test f1=0.7649 fpr=0.0234 fit=0.157s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000017s min=0.000253s median=0.000261s p95=0.000303s max=0.000348s
+
+core+login  trees=3 depth=5 bits=5
+  clear test f1=0.7467 fpr=0.0222 fit=0.214s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000022s min=0.000255s median=0.000264s p95=0.000304s max=0.000414s
+
+core+login  trees=4 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.110s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000020s min=0.000250s median=0.000266s p95=0.000311s max=0.000365s
+
+core+login  trees=4 depth=3 bits=5
+  clear test f1=0.7290 fpr=0.0247 fit=0.129s
+  mean clear inference of 100 records=0.000266s (0.266ms) std=0.000018s min=0.000251s median=0.000262s p95=0.000303s max=0.000359s
+
+core+login  trees=4 depth=4 bits=5
+  clear test f1=0.7649 fpr=0.0234 fit=0.187s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000017s min=0.000251s median=0.000263s p95=0.000298s max=0.000354s
+
+core+login  trees=4 depth=5 bits=5
+  clear test f1=0.7467 fpr=0.0223 fit=0.254s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000020s min=0.000254s median=0.000265s p95=0.000316s max=0.000369s
+
+core+login  trees=5 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.122s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000020s min=0.000254s median=0.000265s p95=0.000308s max=0.000357s
+
+core+login  trees=5 depth=3 bits=5
+  clear test f1=0.7290 fpr=0.0247 fit=0.147s
+  mean clear inference of 100 records=0.000349s (0.349ms) std=0.000122s min=0.000252s median=0.000297s p95=0.000570s max=0.000864s
+
+core+login  trees=5 depth=4 bits=5
+  clear test f1=0.7648 fpr=0.0234 fit=0.204s
+  mean clear inference of 100 records=0.000268s (0.268ms) std=0.000019s min=0.000252s median=0.000262s p95=0.000306s max=0.000360s
+
+core+login  trees=5 depth=5 bits=5
+  clear test f1=0.7496 fpr=0.0231 fit=0.305s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000020s min=0.000257s median=0.000270s p95=0.000310s max=0.000369s
+
+core+login  trees=2 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.104s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000021s min=0.000253s median=0.000265s p95=0.000317s max=0.000364s
+
+core+login  trees=2 depth=3 bits=8
+  clear test f1=0.7728 fpr=0.0328 fit=0.109s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000017s min=0.000254s median=0.000265s p95=0.000293s max=0.000358s
+
+core+login  trees=2 depth=4 bits=8
+  clear test f1=0.7421 fpr=0.0240 fit=0.132s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000017s min=0.000252s median=0.000261s p95=0.000296s max=0.000354s
+
+core+login  trees=2 depth=5 bits=8
+  clear test f1=0.7235 fpr=0.0229 fit=0.174s
+  mean clear inference of 100 records=0.000269s (0.269ms) std=0.000019s min=0.000253s median=0.000263s p95=0.000308s max=0.000356s
+
+core+login  trees=3 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.105s
+  mean clear inference of 100 records=0.000266s (0.266ms) std=0.000018s min=0.000250s median=0.000260s p95=0.000302s max=0.000346s
+
+core+login  trees=3 depth=3 bits=8
+  clear test f1=0.7727 fpr=0.0328 fit=0.119s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000021s min=0.000252s median=0.000268s p95=0.000324s max=0.000351s
+
+core+login  trees=3 depth=4 bits=8
+  clear test f1=0.7436 fpr=0.0239 fit=0.166s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000017s min=0.000252s median=0.000262s p95=0.000295s max=0.000359s
+
+core+login  trees=3 depth=5 bits=8
+  clear test f1=0.7237 fpr=0.0230 fit=0.217s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000019s min=0.000252s median=0.000266s p95=0.000306s max=0.000373s
+
+core+login  trees=4 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.133s
+  mean clear inference of 100 records=0.000356s (0.356ms) std=0.000091s min=0.000253s median=0.000322s p95=0.000547s max=0.000608s
+
+core+login  trees=4 depth=3 bits=8
+  clear test f1=0.7728 fpr=0.0327 fit=0.140s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000021s min=0.000253s median=0.000266s p95=0.000311s max=0.000388s
+
+core+login  trees=4 depth=4 bits=8
+  clear test f1=0.7437 fpr=0.0239 fit=0.189s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000024s min=0.000252s median=0.000265s p95=0.000326s max=0.000393s
+
+core+login  trees=4 depth=5 bits=8
+  clear test f1=0.7237 fpr=0.0229 fit=0.252s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000021s min=0.000254s median=0.000267s p95=0.000314s max=0.000370s
+
+core+login  trees=5 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.126s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000020s min=0.000250s median=0.000260s p95=0.000304s max=0.000348s
+
+core+login  trees=5 depth=3 bits=8
+  clear test f1=0.7728 fpr=0.0327 fit=0.167s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000020s min=0.000253s median=0.000264s p95=0.000309s max=0.000357s
+
+core+login  trees=5 depth=4 bits=8
+  clear test f1=0.7435 fpr=0.0240 fit=0.234s
+  mean clear inference of 100 records=0.000267s (0.267ms) std=0.000018s min=0.000251s median=0.000262s p95=0.000306s max=0.000364s
+
+core+login  trees=5 depth=5 bits=8
+  clear test f1=0.7483 fpr=0.0230 fit=0.306s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000019s min=0.000258s median=0.000270s p95=0.000321s max=0.000360s
+
+core+host+srcport  trees=2 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.108s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000023s min=0.000258s median=0.000269s p95=0.000331s max=0.000368s
+
+core+host+srcport  trees=2 depth=3 bits=5
+  clear test f1=0.7893 fpr=0.0346 fit=0.113s
+  mean clear inference of 100 records=0.000283s (0.283ms) std=0.000024s min=0.000257s median=0.000273s p95=0.000330s max=0.000365s
+
+core+host+srcport  trees=2 depth=4 bits=5
+  clear test f1=0.7907 fpr=0.0358 fit=0.132s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000019s min=0.000258s median=0.000267s p95=0.000305s max=0.000371s
+
+core+host+srcport  trees=2 depth=5 bits=5
+  clear test f1=0.7661 fpr=0.0326 fit=0.176s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000021s min=0.000259s median=0.000270s p95=0.000326s max=0.000360s
+
+core+host+srcport  trees=3 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.108s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000019s min=0.000257s median=0.000265s p95=0.000323s max=0.000365s
+
+core+host+srcport  trees=3 depth=3 bits=5
+  clear test f1=0.7894 fpr=0.0347 fit=0.130s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000017s min=0.000259s median=0.000268s p95=0.000303s max=0.000357s
+
+core+host+srcport  trees=3 depth=4 bits=5
+  clear test f1=0.7762 fpr=0.0354 fit=0.149s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000020s min=0.000256s median=0.000268s p95=0.000318s max=0.000377s
+
+core+host+srcport  trees=3 depth=5 bits=5
+  clear test f1=0.7734 fpr=0.0341 fit=0.211s
+  mean clear inference of 100 records=0.000282s (0.282ms) std=0.000022s min=0.000259s median=0.000278s p95=0.000320s max=0.000370s
+
+core+host+srcport  trees=4 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.113s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000020s min=0.000257s median=0.000267s p95=0.000313s max=0.000371s
+
+core+host+srcport  trees=4 depth=3 bits=5
+  clear test f1=0.7934 fpr=0.0341 fit=0.142s
+  mean clear inference of 100 records=0.000283s (0.283ms) std=0.000022s min=0.000259s median=0.000276s p95=0.000327s max=0.000363s
+
+core+host+srcport  trees=4 depth=4 bits=5
+  clear test f1=0.7909 fpr=0.0365 fit=0.173s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000019s min=0.000258s median=0.000268s p95=0.000311s max=0.000377s
+
+core+host+srcport  trees=4 depth=5 bits=5
+  clear test f1=0.7882 fpr=0.0351 fit=0.246s
+  mean clear inference of 100 records=0.000285s (0.285ms) std=0.000025s min=0.000262s median=0.000278s p95=0.000328s max=0.000433s
+
+core+host+srcport  trees=5 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.140s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000020s min=0.000257s median=0.000270s p95=0.000308s max=0.000360s
+
+core+host+srcport  trees=5 depth=3 bits=5
+  clear test f1=0.7896 fpr=0.0317 fit=0.164s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000019s min=0.000257s median=0.000268s p95=0.000312s max=0.000365s
+
+core+host+srcport  trees=5 depth=4 bits=5
+  clear test f1=0.7910 fpr=0.0361 fit=0.227s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000017s min=0.000259s median=0.000269s p95=0.000305s max=0.000359s
+
+core+host+srcport  trees=5 depth=5 bits=5
+  clear test f1=0.7762 fpr=0.0346 fit=0.302s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000020s min=0.000264s median=0.000273s p95=0.000317s max=0.000387s
+
+core+host+srcport  trees=2 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.117s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000021s min=0.000259s median=0.000274s p95=0.000317s max=0.000376s
+
+core+host+srcport  trees=2 depth=3 bits=8
+  clear test f1=0.7824 fpr=0.0299 fit=0.123s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000024s min=0.000259s median=0.000274s p95=0.000331s max=0.000387s
+
+core+host+srcport  trees=2 depth=4 bits=8
+  clear test f1=0.7421 fpr=0.0291 fit=0.151s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000019s min=0.000259s median=0.000271s p95=0.000311s max=0.000378s
+
+core+host+srcport  trees=2 depth=5 bits=8
+  clear test f1=0.7811 fpr=0.0326 fit=0.185s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000020s min=0.000258s median=0.000267s p95=0.000302s max=0.000397s
+
+core+host+srcport  trees=3 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.127s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000019s min=0.000257s median=0.000267s p95=0.000311s max=0.000353s
+
+core+host+srcport  trees=3 depth=3 bits=8
+  clear test f1=0.7823 fpr=0.0299 fit=0.128s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000020s min=0.000257s median=0.000269s p95=0.000321s max=0.000357s
+
+core+host+srcport  trees=3 depth=4 bits=8
+  clear test f1=0.7424 fpr=0.0291 fit=0.177s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000019s min=0.000259s median=0.000269s p95=0.000305s max=0.000380s
+
+core+host+srcport  trees=3 depth=5 bits=8
+  clear test f1=0.7813 fpr=0.0326 fit=0.215s
+  mean clear inference of 100 records=0.000302s (0.302ms) std=0.000062s min=0.000260s median=0.000275s p95=0.000438s max=0.000575s
+
+core+host+srcport  trees=4 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.126s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000019s min=0.000259s median=0.000267s p95=0.000310s max=0.000371s
+
+core+host+srcport  trees=4 depth=3 bits=8
+  clear test f1=0.7823 fpr=0.0299 fit=0.152s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000019s min=0.000259s median=0.000270s p95=0.000316s max=0.000363s
+
+core+host+srcport  trees=4 depth=4 bits=8
+  clear test f1=0.7420 fpr=0.0292 fit=0.203s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000018s min=0.000259s median=0.000270s p95=0.000315s max=0.000366s
+
+core+host+srcport  trees=4 depth=5 bits=8
+  clear test f1=0.7628 fpr=0.0325 fit=0.265s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000018s min=0.000261s median=0.000272s p95=0.000307s max=0.000364s
+
+core+host+srcport  trees=5 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.148s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000020s min=0.000257s median=0.000271s p95=0.000312s max=0.000354s
+
+core+host+srcport  trees=5 depth=3 bits=8
+  clear test f1=0.7824 fpr=0.0299 fit=0.178s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000019s min=0.000257s median=0.000265s p95=0.000309s max=0.000371s
+
+core+host+srcport  trees=5 depth=4 bits=8
+  clear test f1=0.7416 fpr=0.0288 fit=0.260s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000019s min=0.000258s median=0.000266s p95=0.000317s max=0.000368s
+
+core+host+srcport  trees=5 depth=5 bits=8
+  clear test f1=0.7810 fpr=0.0324 fit=0.330s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000017s min=0.000262s median=0.000272s p95=0.000303s max=0.000368s
+
+core+host+login  trees=2 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.099s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000020s min=0.000256s median=0.000268s p95=0.000313s max=0.000372s
+
+core+host+login  trees=2 depth=3 bits=5
+  clear test f1=0.7893 fpr=0.0346 fit=0.119s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000020s min=0.000255s median=0.000266s p95=0.000309s max=0.000354s
+
+core+host+login  trees=2 depth=4 bits=5
+  clear test f1=0.7795 fpr=0.0287 fit=0.131s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000018s min=0.000257s median=0.000268s p95=0.000300s max=0.000364s
+
+core+host+login  trees=2 depth=5 bits=5
+  clear test f1=0.7863 fpr=0.0279 fit=0.165s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000027s min=0.000260s median=0.000273s p95=0.000327s max=0.000480s
+
+core+host+login  trees=3 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.108s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000019s min=0.000259s median=0.000269s p95=0.000315s max=0.000359s
+
+core+host+login  trees=3 depth=3 bits=5
+  clear test f1=0.7894 fpr=0.0347 fit=0.131s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000019s min=0.000258s median=0.000269s p95=0.000312s max=0.000359s
+
+core+host+login  trees=3 depth=4 bits=5
+  clear test f1=0.7737 fpr=0.0281 fit=0.148s
+  mean clear inference of 100 records=0.000271s (0.271ms) std=0.000018s min=0.000256s median=0.000265s p95=0.000299s max=0.000360s
+
+core+host+login  trees=3 depth=5 bits=5
+  clear test f1=0.7858 fpr=0.0316 fit=0.207s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000017s min=0.000258s median=0.000268s p95=0.000297s max=0.000361s
+
+core+host+login  trees=4 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.112s
+  mean clear inference of 100 records=0.000281s (0.281ms) std=0.000033s min=0.000258s median=0.000275s p95=0.000325s max=0.000546s
+
+core+host+login  trees=4 depth=3 bits=5
+  clear test f1=0.7934 fpr=0.0341 fit=0.137s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000019s min=0.000260s median=0.000269s p95=0.000309s max=0.000395s
+
+core+host+login  trees=4 depth=4 bits=5
+  clear test f1=0.7798 fpr=0.0291 fit=0.169s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000018s min=0.000258s median=0.000266s p95=0.000304s max=0.000362s
+
+core+host+login  trees=4 depth=5 bits=5
+  clear test f1=0.7849 fpr=0.0341 fit=0.247s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000020s min=0.000260s median=0.000270s p95=0.000314s max=0.000380s
+
+core+host+login  trees=5 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.126s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000019s min=0.000257s median=0.000269s p95=0.000315s max=0.000355s
+
+core+host+login  trees=5 depth=3 bits=5
+  clear test f1=0.7896 fpr=0.0317 fit=0.156s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000020s min=0.000258s median=0.000267s p95=0.000314s max=0.000359s
+
+core+host+login  trees=5 depth=4 bits=5
+  clear test f1=0.7798 fpr=0.0290 fit=0.218s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000018s min=0.000259s median=0.000267s p95=0.000303s max=0.000356s
+
+core+host+login  trees=5 depth=5 bits=5
+  clear test f1=0.7885 fpr=0.0323 fit=0.297s
+  mean clear inference of 100 records=0.000278s (0.278ms) std=0.000020s min=0.000263s median=0.000271s p95=0.000321s max=0.000385s
+
+core+host+login  trees=2 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.104s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000022s min=0.000254s median=0.000265s p95=0.000323s max=0.000364s
+
+core+host+login  trees=2 depth=3 bits=8
+  clear test f1=0.7824 fpr=0.0299 fit=0.125s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000025s min=0.000258s median=0.000269s p95=0.000318s max=0.000382s
+
+core+host+login  trees=2 depth=4 bits=8
+  clear test f1=0.7895 fpr=0.0383 fit=0.144s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000018s min=0.000256s median=0.000266s p95=0.000304s max=0.000359s
+
+core+host+login  trees=2 depth=5 bits=8
+  clear test f1=0.7721 fpr=0.0290 fit=0.185s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000019s min=0.000258s median=0.000267s p95=0.000305s max=0.000367s
+
+core+host+login  trees=3 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.108s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000022s min=0.000258s median=0.000268s p95=0.000312s max=0.000386s
+
+core+host+login  trees=3 depth=3 bits=8
+  clear test f1=0.7823 fpr=0.0299 fit=0.137s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000021s min=0.000258s median=0.000273s p95=0.000316s max=0.000376s
+
+core+host+login  trees=3 depth=4 bits=8
+  clear test f1=0.7511 fpr=0.0288 fit=0.168s
+  mean clear inference of 100 records=0.000270s (0.270ms) std=0.000017s min=0.000256s median=0.000264s p95=0.000295s max=0.000360s
+
+core+host+login  trees=3 depth=5 bits=8
+  clear test f1=0.7723 fpr=0.0289 fit=0.227s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000021s min=0.000260s median=0.000273s p95=0.000315s max=0.000374s
+
+core+host+login  trees=4 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.124s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000020s min=0.000257s median=0.000269s p95=0.000306s max=0.000395s
+
+core+host+login  trees=4 depth=3 bits=8
+  clear test f1=0.7823 fpr=0.0299 fit=0.146s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000018s min=0.000256s median=0.000267s p95=0.000306s max=0.000358s
+
+core+host+login  trees=4 depth=4 bits=8
+  clear test f1=0.7417 fpr=0.0287 fit=0.199s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000023s min=0.000259s median=0.000271s p95=0.000320s max=0.000404s
+
+core+host+login  trees=4 depth=5 bits=8
+  clear test f1=0.7723 fpr=0.0289 fit=0.268s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000023s min=0.000261s median=0.000270s p95=0.000321s max=0.000439s
+
+core+host+login  trees=5 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.144s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000019s min=0.000259s median=0.000269s p95=0.000307s max=0.000375s
+
+core+host+login  trees=5 depth=3 bits=8
+  clear test f1=0.7824 fpr=0.0299 fit=0.170s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000019s min=0.000256s median=0.000264s p95=0.000311s max=0.000371s
+
+core+host+login  trees=5 depth=4 bits=8
+  clear test f1=0.7416 fpr=0.0288 fit=0.235s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000020s min=0.000256s median=0.000266s p95=0.000299s max=0.000407s
+
+core+host+login  trees=5 depth=5 bits=8
+  clear test f1=0.7806 fpr=0.0288 fit=0.326s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000018s min=0.000263s median=0.000273s p95=0.000312s max=0.000368s
+
+core+srcport+login  trees=2 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.099s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000030s min=0.000256s median=0.000266s p95=0.000320s max=0.000517s
+
+core+srcport+login  trees=2 depth=3 bits=5
+  clear test f1=0.7368 fpr=0.0239 fit=0.120s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000022s min=0.000256s median=0.000266s p95=0.000316s max=0.000391s
+
+core+srcport+login  trees=2 depth=4 bits=5
+  clear test f1=0.7837 fpr=0.0320 fit=0.133s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000018s min=0.000259s median=0.000269s p95=0.000307s max=0.000367s
+
+core+srcport+login  trees=2 depth=5 bits=5
+  clear test f1=0.7662 fpr=0.0307 fit=0.171s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000020s min=0.000259s median=0.000267s p95=0.000305s max=0.000400s
+
+core+srcport+login  trees=3 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.107s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000022s min=0.000258s median=0.000270s p95=0.000314s max=0.000372s
+
+core+srcport+login  trees=3 depth=3 bits=5
+  clear test f1=0.7368 fpr=0.0239 fit=0.128s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000018s min=0.000257s median=0.000265s p95=0.000303s max=0.000356s
+
+core+srcport+login  trees=3 depth=4 bits=5
+  clear test f1=0.7838 fpr=0.0322 fit=0.166s
+  mean clear inference of 100 records=0.000273s (0.273ms) std=0.000018s min=0.000256s median=0.000268s p95=0.000301s max=0.000367s
+
+core+srcport+login  trees=3 depth=5 bits=5
+  clear test f1=0.7816 fpr=0.0319 fit=0.218s
+  mean clear inference of 100 records=0.000278s (0.278ms) std=0.000020s min=0.000262s median=0.000271s p95=0.000326s max=0.000385s
+
+core+srcport+login  trees=4 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.124s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000019s min=0.000256s median=0.000267s p95=0.000325s max=0.000359s
+
+core+srcport+login  trees=4 depth=3 bits=5
+  clear test f1=0.7368 fpr=0.0239 fit=0.137s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000019s min=0.000258s median=0.000267s p95=0.000312s max=0.000359s
+
+core+srcport+login  trees=4 depth=4 bits=5
+  clear test f1=0.7838 fpr=0.0322 fit=0.190s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000019s min=0.000261s median=0.000270s p95=0.000312s max=0.000372s
+
+core+srcport+login  trees=4 depth=5 bits=5
+  clear test f1=0.7814 fpr=0.0317 fit=0.246s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000019s min=0.000265s median=0.000274s p95=0.000318s max=0.000386s
+
+core+srcport+login  trees=5 depth=2 bits=5
+  clear test f1=0.7475 fpr=0.0343 fit=0.127s
+  mean clear inference of 100 records=0.000278s (0.278ms) std=0.000020s min=0.000259s median=0.000268s p95=0.000313s max=0.000360s
+
+core+srcport+login  trees=5 depth=3 bits=5
+  clear test f1=0.7368 fpr=0.0239 fit=0.156s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000019s min=0.000258s median=0.000269s p95=0.000312s max=0.000373s
+
+core+srcport+login  trees=5 depth=4 bits=5
+  clear test f1=0.7838 fpr=0.0322 fit=0.216s
+  mean clear inference of 100 records=0.000275s (0.275ms) std=0.000021s min=0.000258s median=0.000268s p95=0.000315s max=0.000396s
+
+core+srcport+login  trees=5 depth=5 bits=5
+  clear test f1=0.7814 fpr=0.0317 fit=0.316s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000019s min=0.000264s median=0.000273s p95=0.000324s max=0.000375s
+
+core+srcport+login  trees=2 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.105s
+  mean clear inference of 100 records=0.000278s (0.278ms) std=0.000022s min=0.000259s median=0.000270s p95=0.000324s max=0.000373s
+
+core+srcport+login  trees=2 depth=3 bits=8
+  clear test f1=0.7559 fpr=0.0257 fit=0.124s
+  mean clear inference of 100 records=0.000349s (0.349ms) std=0.000165s min=0.000258s median=0.000277s p95=0.000732s max=0.001094s
+
+core+srcport+login  trees=2 depth=4 bits=8
+  clear test f1=0.7503 fpr=0.0242 fit=0.145s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000025s min=0.000258s median=0.000266s p95=0.000318s max=0.000448s
+
+core+srcport+login  trees=2 depth=5 bits=8
+  clear test f1=0.7677 fpr=0.0277 fit=0.176s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000020s min=0.000260s median=0.000270s p95=0.000309s max=0.000380s
+
+core+srcport+login  trees=3 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.107s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000020s min=0.000258s median=0.000267s p95=0.000312s max=0.000362s
+
+core+srcport+login  trees=3 depth=3 bits=8
+  clear test f1=0.7559 fpr=0.0256 fit=0.143s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000020s min=0.000259s median=0.000273s p95=0.000316s max=0.000364s
+
+core+srcport+login  trees=3 depth=4 bits=8
+  clear test f1=0.7519 fpr=0.0244 fit=0.166s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000021s min=0.000259s median=0.000269s p95=0.000318s max=0.000378s
+
+core+srcport+login  trees=3 depth=5 bits=8
+  clear test f1=0.7681 fpr=0.0276 fit=0.220s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000024s min=0.000260s median=0.000269s p95=0.000329s max=0.000384s
+
+core+srcport+login  trees=4 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.123s
+  mean clear inference of 100 records=0.000388s (0.388ms) std=0.000162s min=0.000258s median=0.000322s p95=0.000752s max=0.001069s
+
+core+srcport+login  trees=4 depth=3 bits=8
+  clear test f1=0.7547 fpr=0.0256 fit=0.145s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000020s min=0.000258s median=0.000267s p95=0.000309s max=0.000375s
+
+core+srcport+login  trees=4 depth=4 bits=8
+  clear test f1=0.7503 fpr=0.0241 fit=0.190s
+  mean clear inference of 100 records=0.000274s (0.274ms) std=0.000018s min=0.000258s median=0.000268s p95=0.000308s max=0.000368s
+
+core+srcport+login  trees=4 depth=5 bits=8
+  clear test f1=0.7593 fpr=0.0276 fit=0.244s
+  mean clear inference of 100 records=0.000278s (0.278ms) std=0.000020s min=0.000262s median=0.000271s p95=0.000316s max=0.000390s
+
+core+srcport+login  trees=5 depth=2 bits=8
+  clear test f1=0.7978 fpr=0.0859 fit=0.148s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000025s min=0.000258s median=0.000268s p95=0.000309s max=0.000433s
+
+core+srcport+login  trees=5 depth=3 bits=8
+  clear test f1=0.7547 fpr=0.0256 fit=0.168s
+  mean clear inference of 100 records=0.000272s (0.272ms) std=0.000019s min=0.000256s median=0.000265s p95=0.000303s max=0.000360s
+
+core+srcport+login  trees=5 depth=4 bits=8
+  clear test f1=0.7503 fpr=0.0242 fit=0.228s
+  mean clear inference of 100 records=0.000276s (0.276ms) std=0.000018s min=0.000259s median=0.000270s p95=0.000308s max=0.000357s
+
+core+srcport+login  trees=5 depth=5 bits=8
+  clear test f1=0.7767 fpr=0.0277 fit=0.324s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000020s min=0.000264s median=0.000273s p95=0.000314s max=0.000374s
+
+core+host+srcport+login  trees=2 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.103s
+  mean clear inference of 100 records=0.000284s (0.284ms) std=0.000022s min=0.000265s median=0.000277s p95=0.000327s max=0.000389s
+
+core+host+srcport+login  trees=2 depth=3 bits=5
+  clear test f1=0.7893 fpr=0.0346 fit=0.124s
+  mean clear inference of 100 records=0.000397s (0.397ms) std=0.000162s min=0.000265s median=0.000329s p95=0.000722s max=0.001095s
+
+core+host+srcport+login  trees=2 depth=4 bits=5
+  clear test f1=0.7907 fpr=0.0358 fit=0.142s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000019s min=0.000263s median=0.000272s p95=0.000317s max=0.000382s
+
+core+host+srcport+login  trees=2 depth=5 bits=5
+  clear test f1=0.7661 fpr=0.0326 fit=0.181s
+  mean clear inference of 100 records=0.000282s (0.282ms) std=0.000018s min=0.000267s median=0.000276s p95=0.000310s max=0.000376s
+
+core+host+srcport+login  trees=3 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.109s
+  mean clear inference of 100 records=0.000283s (0.283ms) std=0.000019s min=0.000263s median=0.000277s p95=0.000323s max=0.000360s
+
+core+host+srcport+login  trees=3 depth=3 bits=5
+  clear test f1=0.7894 fpr=0.0347 fit=0.140s
+  mean clear inference of 100 records=0.000288s (0.288ms) std=0.000021s min=0.000267s median=0.000279s p95=0.000330s max=0.000381s
+
+core+host+srcport+login  trees=3 depth=4 bits=5
+  clear test f1=0.7762 fpr=0.0354 fit=0.172s
+  mean clear inference of 100 records=0.000278s (0.278ms) std=0.000018s min=0.000262s median=0.000272s p95=0.000307s max=0.000364s
+
+core+host+srcport+login  trees=3 depth=5 bits=5
+  clear test f1=0.7829 fpr=0.0341 fit=0.219s
+  mean clear inference of 100 records=0.000281s (0.281ms) std=0.000018s min=0.000265s median=0.000275s p95=0.000309s max=0.000369s
+
+core+host+srcport+login  trees=4 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.150s
+  mean clear inference of 100 records=0.000373s (0.373ms) std=0.000580s min=0.000266s median=0.000282s p95=0.000380s max=0.005212s
+
+core+host+srcport+login  trees=4 depth=3 bits=5
+  clear test f1=0.7934 fpr=0.0341 fit=0.141s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000018s min=0.000264s median=0.000274s p95=0.000312s max=0.000364s
+
+core+host+srcport+login  trees=4 depth=4 bits=5
+  clear test f1=0.7909 fpr=0.0365 fit=0.189s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000018s min=0.000265s median=0.000274s p95=0.000314s max=0.000371s
+
+core+host+srcport+login  trees=4 depth=5 bits=5
+  clear test f1=0.7882 fpr=0.0351 fit=0.253s
+  mean clear inference of 100 records=0.000284s (0.284ms) std=0.000019s min=0.000268s median=0.000277s p95=0.000322s max=0.000378s
+
+core+host+srcport+login  trees=5 depth=2 bits=5
+  clear test f1=0.7193 fpr=0.0322 fit=0.142s
+  mean clear inference of 100 records=0.000277s (0.277ms) std=0.000020s min=0.000261s median=0.000271s p95=0.000314s max=0.000376s
+
+core+host+srcport+login  trees=5 depth=3 bits=5
+  clear test f1=0.7896 fpr=0.0317 fit=0.167s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000019s min=0.000264s median=0.000273s p95=0.000312s max=0.000376s
+
+core+host+srcport+login  trees=5 depth=4 bits=5
+  clear test f1=0.7910 fpr=0.0361 fit=0.240s
+  mean clear inference of 100 records=0.000283s (0.283ms) std=0.000020s min=0.000266s median=0.000277s p95=0.000326s max=0.000366s
+
+core+host+srcport+login  trees=5 depth=5 bits=5
+  clear test f1=0.7858 fpr=0.0346 fit=0.316s
+  mean clear inference of 100 records=0.000286s (0.286ms) std=0.000020s min=0.000268s median=0.000279s p95=0.000318s max=0.000423s
+
+core+host+srcport+login  trees=2 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.117s
+  mean clear inference of 100 records=0.000283s (0.283ms) std=0.000020s min=0.000265s median=0.000275s p95=0.000322s max=0.000377s
+
+core+host+srcport+login  trees=2 depth=3 bits=8
+  clear test f1=0.7824 fpr=0.0299 fit=0.126s
+  mean clear inference of 100 records=0.000282s (0.282ms) std=0.000021s min=0.000263s median=0.000273s p95=0.000325s max=0.000373s
+
+core+host+srcport+login  trees=2 depth=4 bits=8
+  clear test f1=0.7421 fpr=0.0291 fit=0.158s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000018s min=0.000264s median=0.000274s p95=0.000310s max=0.000364s
+
+core+host+srcport+login  trees=2 depth=5 bits=8
+  clear test f1=0.7810 fpr=0.0326 fit=0.187s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000019s min=0.000263s median=0.000272s p95=0.000315s max=0.000364s
+
+core+host+srcport+login  trees=3 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.130s
+  mean clear inference of 100 records=0.000282s (0.282ms) std=0.000020s min=0.000265s median=0.000275s p95=0.000314s max=0.000395s
+
+core+host+srcport+login  trees=3 depth=3 bits=8
+  clear test f1=0.7823 fpr=0.0299 fit=0.145s
+  mean clear inference of 100 records=0.000281s (0.281ms) std=0.000019s min=0.000266s median=0.000274s p95=0.000307s max=0.000397s
+
+core+host+srcport+login  trees=3 depth=4 bits=8
+  clear test f1=0.7421 fpr=0.0291 fit=0.185s
+  mean clear inference of 100 records=0.000281s (0.281ms) std=0.000019s min=0.000266s median=0.000273s p95=0.000320s max=0.000363s
+
+core+host+srcport+login  trees=3 depth=5 bits=8
+  clear test f1=0.7814 fpr=0.0326 fit=0.232s
+  mean clear inference of 100 records=0.000282s (0.282ms) std=0.000019s min=0.000267s median=0.000276s p95=0.000314s max=0.000377s
+
+core+host+srcport+login  trees=4 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.138s
+  mean clear inference of 100 records=0.000286s (0.286ms) std=0.000022s min=0.000265s median=0.000278s p95=0.000330s max=0.000391s
+
+core+host+srcport+login  trees=4 depth=3 bits=8
+  clear test f1=0.7823 fpr=0.0299 fit=0.153s
+  mean clear inference of 100 records=0.000282s (0.282ms) std=0.000020s min=0.000266s median=0.000276s p95=0.000324s max=0.000374s
+
+core+host+srcport+login  trees=4 depth=4 bits=8
+  clear test f1=0.7420 fpr=0.0292 fit=0.207s
+  mean clear inference of 100 records=0.000279s (0.279ms) std=0.000021s min=0.000264s median=0.000272s p95=0.000303s max=0.000403s
+
+core+host+srcport+login  trees=4 depth=5 bits=8
+  clear test f1=0.7728 fpr=0.0325 fit=0.281s
+  mean clear inference of 100 records=0.000284s (0.284ms) std=0.000018s min=0.000268s median=0.000279s p95=0.000311s max=0.000392s
+
+core+host+srcport+login  trees=5 depth=2 bits=8
+  clear test f1=0.7624 fpr=0.0845 fit=0.153s
+  mean clear inference of 100 records=0.000282s (0.282ms) std=0.000020s min=0.000264s median=0.000275s p95=0.000316s max=0.000379s
+
+core+host+srcport+login  trees=5 depth=3 bits=8
+  clear test f1=0.7824 fpr=0.0299 fit=0.199s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000019s min=0.000264s median=0.000273s p95=0.000314s max=0.000370s
+
+core+host+srcport+login  trees=5 depth=4 bits=8
+  clear test f1=0.7413 fpr=0.0288 fit=0.251s
+  mean clear inference of 100 records=0.000280s (0.280ms) std=0.000018s min=0.000265s median=0.000275s p95=0.000315s max=0.000370s
+
+core+host+srcport+login  trees=5 depth=5 bits=8
+  clear test f1=0.7808 fpr=0.0326 fit=0.343s
+  mean clear inference of 100 records=0.000397s (0.397ms) std=0.000181s min=0.000272s median=0.000312s p95=0.000795s max=0.001125s
