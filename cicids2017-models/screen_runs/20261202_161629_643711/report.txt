@@ -1,0 +1,96 @@
+CIC-IDS-2017 feature-set screen
+seed=0 sample_rows=2000000 depths=[2, 3, 4, 5] trees=[2, 3, 4, 5]
+All 14 CIC-IDS-2017 attack families included (15 canonical codes including Benign).
+Split is stratified on the fifteen label codes, 60/20/20. It is a row split.
+Flows from the same capture day/session can sit on both sides, so these scores are an optimistic screen.
+Plaintext validation chooses the depth and tree count. Test rows are scored after that choice.
+Quantized rows are a new fit at the same seed and shape, predict(..., fhe='disable').
+Bit width for a later compile is chosen from the validation rows, not from the test rows.
+
+Winners, validation:
+plaintext  validation core                             trees=3 depth=5 bits=- f1=0.7836 fpr=0.1221 Bot=0.401 DoS_Slowloris=0.876 FTP_Patator=0.490 WebAttack_BruteForce=0.897 WebAttack_XSS=0.989 Infiltration=0.000
+plaintext  validation core+segment                     trees=5 depth=5 bits=- f1=0.8846 fpr=0.0531 Bot=0.000 DoS_Slowloris=0.588 FTP_Patator=0.766 WebAttack_BruteForce=0.897 WebAttack_XSS=0.989 Infiltration=0.000
+plaintext  validation core+window                      trees=4 depth=4 bits=- f1=0.6798 fpr=0.2132 Bot=0.404 DoS_Slowloris=0.973 FTP_Patator=0.497 WebAttack_BruteForce=0.906 WebAttack_XSS=0.989 Infiltration=0.200
+plaintext  validation core+port                        trees=3 depth=5 bits=- f1=0.8606 fpr=0.0730 Bot=0.397 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+plaintext  validation core+segment+window              trees=4 depth=4 bits=- f1=0.6798 fpr=0.2132 Bot=0.404 DoS_Slowloris=0.973 FTP_Patator=0.497 WebAttack_BruteForce=0.906 WebAttack_XSS=0.989 Infiltration=0.200
+plaintext  validation core+segment+port                trees=2 depth=5 bits=- f1=0.8871 fpr=0.0595 Bot=0.000 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+plaintext  validation core+window+port                 trees=5 depth=5 bits=- f1=0.8757 fpr=0.0676 Bot=0.285 DoS_Slowloris=0.999 FTP_Patator=0.999 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+plaintext  validation core+segment+window+port         trees=5 depth=5 bits=- f1=0.8788 fpr=0.0655 Bot=0.000 DoS_Slowloris=0.999 FTP_Patator=0.999 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+
+Winners, test:
+plaintext  test       core                             trees=3 depth=5 bits=- f1=0.7841 fpr=0.1222 Bot=0.368 DoS_Slowloris=0.884 FTP_Patator=0.498 WebAttack_BruteForce=0.822 WebAttack_XSS=0.989 Infiltration=0.400
+plaintext  test       core+segment                     trees=5 depth=5 bits=- f1=0.8841 fpr=0.0538 Bot=0.000 DoS_Slowloris=0.612 FTP_Patator=0.790 WebAttack_BruteForce=0.822 WebAttack_XSS=0.989 Infiltration=0.000
+plaintext  test       core+window                      trees=4 depth=4 bits=- f1=0.6806 fpr=0.2130 Bot=0.375 DoS_Slowloris=0.976 FTP_Patator=0.492 WebAttack_BruteForce=0.887 WebAttack_XSS=0.957 Infiltration=0.400
+plaintext  test       core+port                        trees=3 depth=5 bits=- f1=0.8619 fpr=0.0725 Bot=0.354 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.991 WebAttack_XSS=1.000 Infiltration=0.000
+plaintext  test       core+segment+window              trees=4 depth=4 bits=- f1=0.6806 fpr=0.2130 Bot=0.375 DoS_Slowloris=0.976 FTP_Patator=0.492 WebAttack_BruteForce=0.887 WebAttack_XSS=0.957 Infiltration=0.400
+plaintext  test       core+segment+port                trees=2 depth=5 bits=- f1=0.8878 fpr=0.0591 Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.991 WebAttack_XSS=1.000 Infiltration=0.000
+plaintext  test       core+window+port                 trees=5 depth=5 bits=- f1=0.8765 fpr=0.0671 Bot=0.253 DoS_Slowloris=1.000 FTP_Patator=0.998 WebAttack_BruteForce=0.991 WebAttack_XSS=1.000 Infiltration=0.000
+plaintext  test       core+segment+window+port         trees=5 depth=5 bits=- f1=0.8794 fpr=0.0651 Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=0.998 WebAttack_BruteForce=0.991 WebAttack_XSS=1.000 Infiltration=0.000
+
+Quantized validation and test:
+quantized  validation core                             trees=3 depth=5 bits=8 f1=0.7822 fpr=0.1230 Bot=0.401 DoS_Slowloris=0.876 FTP_Patator=0.501 WebAttack_BruteForce=0.897 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core                             trees=3 depth=5 bits=8 f1=0.7827 fpr=0.1232 Bot=0.368 DoS_Slowloris=0.884 FTP_Patator=0.506 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.400
+quantized  validation core                             trees=3 depth=5 bits=7 f1=0.7809 fpr=0.1247 Bot=0.401 DoS_Slowloris=0.876 FTP_Patator=0.501 WebAttack_BruteForce=0.897 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core                             trees=3 depth=5 bits=7 f1=0.7813 fpr=0.1248 Bot=0.368 DoS_Slowloris=0.884 FTP_Patator=0.506 WebAttack_BruteForce=0.822 WebAttack_XSS=0.989 Infiltration=0.400
+quantized  validation core                             trees=3 depth=5 bits=6 f1=0.7825 fpr=0.1224 Bot=0.639 DoS_Slowloris=0.876 FTP_Patator=0.502 WebAttack_BruteForce=0.897 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core                             trees=3 depth=5 bits=6 f1=0.7822 fpr=0.1229 Bot=0.606 DoS_Slowloris=0.884 FTP_Patator=0.509 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.800
+quantized  validation core                             trees=3 depth=5 bits=5 f1=0.7730 fpr=0.1295 Bot=0.643 DoS_Slowloris=0.877 FTP_Patator=0.451 WebAttack_BruteForce=0.897 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core                             trees=3 depth=5 bits=5 f1=0.7724 fpr=0.1303 Bot=0.606 DoS_Slowloris=0.884 FTP_Patator=0.444 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.800
+quantized  validation core+segment                     trees=5 depth=5 bits=8 f1=0.8829 fpr=0.0543 Bot=0.000 DoS_Slowloris=0.588 FTP_Patator=0.783 WebAttack_BruteForce=0.897 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+segment                     trees=5 depth=5 bits=8 f1=0.8821 fpr=0.0550 Bot=0.000 DoS_Slowloris=0.612 FTP_Patator=0.806 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  validation core+segment                     trees=5 depth=5 bits=7 f1=0.8279 fpr=0.0863 Bot=0.000 DoS_Slowloris=0.590 FTP_Patator=0.996 WebAttack_BruteForce=0.897 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+segment                     trees=5 depth=5 bits=7 f1=0.8267 fpr=0.0876 Bot=0.000 DoS_Slowloris=0.612 FTP_Patator=0.996 WebAttack_BruteForce=0.822 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  validation core+segment                     trees=5 depth=5 bits=6 f1=0.8178 fpr=0.0936 Bot=0.238 DoS_Slowloris=0.590 FTP_Patator=0.996 WebAttack_BruteForce=0.901 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+segment                     trees=5 depth=5 bits=6 f1=0.8173 fpr=0.0944 Bot=0.238 DoS_Slowloris=0.612 FTP_Patator=0.999 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.400
+quantized  validation core+segment                     trees=5 depth=5 bits=5 f1=0.8108 fpr=0.0976 Bot=0.238 DoS_Slowloris=0.591 FTP_Patator=0.946 WebAttack_BruteForce=0.897 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+segment                     trees=5 depth=5 bits=5 f1=0.8102 fpr=0.0985 Bot=0.238 DoS_Slowloris=0.612 FTP_Patator=0.934 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.400
+quantized  validation core+window                      trees=4 depth=4 bits=8 f1=0.6663 fpr=0.2389 Bot=0.404 DoS_Slowloris=0.973 FTP_Patator=1.000 WebAttack_BruteForce=0.962 WebAttack_XSS=0.989 Infiltration=0.200
+quantized  test       core+window                      trees=4 depth=4 bits=8 f1=0.6668 fpr=0.2383 Bot=0.375 DoS_Slowloris=0.976 FTP_Patator=1.000 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.400
+quantized  validation core+window                      trees=4 depth=4 bits=7 f1=0.7147 fpr=0.1835 Bot=0.058 DoS_Slowloris=0.876 FTP_Patator=0.504 WebAttack_BruteForce=0.962 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+window                      trees=4 depth=4 bits=7 f1=0.7151 fpr=0.1832 Bot=0.032 DoS_Slowloris=0.884 FTP_Patator=0.509 WebAttack_BruteForce=0.944 WebAttack_XSS=0.989 Infiltration=0.200
+quantized  validation core+window                      trees=4 depth=4 bits=6 f1=0.7113 fpr=0.1868 Bot=0.058 DoS_Slowloris=0.876 FTP_Patator=0.504 WebAttack_BruteForce=0.962 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+window                      trees=4 depth=4 bits=6 f1=0.7119 fpr=0.1862 Bot=0.032 DoS_Slowloris=0.884 FTP_Patator=0.509 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.600
+quantized  validation core+window                      trees=4 depth=4 bits=5 f1=0.6848 fpr=0.2116 Bot=0.404 DoS_Slowloris=0.587 FTP_Patator=0.504 WebAttack_BruteForce=0.962 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+window                      trees=4 depth=4 bits=5 f1=0.6850 fpr=0.2115 Bot=0.375 DoS_Slowloris=0.612 FTP_Patator=0.509 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.600
+quantized  validation core+port                        trees=3 depth=5 bits=8 f1=0.8596 fpr=0.0736 Bot=0.404 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+port                        trees=3 depth=5 bits=8 f1=0.8609 fpr=0.0731 Bot=0.365 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+quantized  validation core+port                        trees=3 depth=5 bits=7 f1=0.8576 fpr=0.0734 Bot=0.404 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+port                        trees=3 depth=5 bits=7 f1=0.8591 fpr=0.0730 Bot=0.365 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.991 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+port                        trees=3 depth=5 bits=6 f1=0.8525 fpr=0.0792 Bot=0.404 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+port                        trees=3 depth=5 bits=6 f1=0.8532 fpr=0.0789 Bot=0.365 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+port                        trees=3 depth=5 bits=5 f1=0.8562 fpr=0.0736 Bot=0.404 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.978 Infiltration=0.000
+quantized  test       core+port                        trees=3 depth=5 bits=5 f1=0.8573 fpr=0.0733 Bot=0.365 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+segment+window              trees=4 depth=4 bits=8 f1=0.6663 fpr=0.2389 Bot=0.404 DoS_Slowloris=0.973 FTP_Patator=1.000 WebAttack_BruteForce=0.962 WebAttack_XSS=0.989 Infiltration=0.200
+quantized  test       core+segment+window              trees=4 depth=4 bits=8 f1=0.6668 fpr=0.2383 Bot=0.375 DoS_Slowloris=0.976 FTP_Patator=1.000 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.400
+quantized  validation core+segment+window              trees=4 depth=4 bits=7 f1=0.7241 fpr=0.1700 Bot=0.000 DoS_Slowloris=0.973 FTP_Patator=1.000 WebAttack_BruteForce=0.962 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+segment+window              trees=4 depth=4 bits=7 f1=0.7235 fpr=0.1709 Bot=0.004 DoS_Slowloris=0.976 FTP_Patator=1.000 WebAttack_BruteForce=0.944 WebAttack_XSS=0.989 Infiltration=0.200
+quantized  validation core+segment+window              trees=4 depth=4 bits=6 f1=0.7214 fpr=0.1724 Bot=0.000 DoS_Slowloris=0.973 FTP_Patator=1.000 WebAttack_BruteForce=0.962 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+segment+window              trees=4 depth=4 bits=6 f1=0.7211 fpr=0.1730 Bot=0.004 DoS_Slowloris=0.976 FTP_Patator=1.000 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.600
+quantized  validation core+segment+window              trees=4 depth=4 bits=5 f1=0.7108 fpr=0.1823 Bot=0.000 DoS_Slowloris=0.974 FTP_Patator=1.000 WebAttack_BruteForce=0.962 WebAttack_XSS=0.989 Infiltration=0.000
+quantized  test       core+segment+window              trees=4 depth=4 bits=5 f1=0.7103 fpr=0.1832 Bot=0.007 DoS_Slowloris=0.977 FTP_Patator=1.000 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.600
+quantized  validation core+segment+port                trees=2 depth=5 bits=8 f1=0.8867 fpr=0.0597 Bot=0.000 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+segment+port                trees=2 depth=5 bits=8 f1=0.8875 fpr=0.0594 Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+quantized  validation core+segment+port                trees=2 depth=5 bits=7 f1=0.8863 fpr=0.0600 Bot=0.000 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+segment+port                trees=2 depth=5 bits=7 f1=0.8870 fpr=0.0597 Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.991 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+segment+port                trees=2 depth=5 bits=6 f1=0.8818 fpr=0.0628 Bot=0.000 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+segment+port                trees=2 depth=5 bits=6 f1=0.8824 fpr=0.0626 Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+segment+port                trees=2 depth=5 bits=5 f1=0.8843 fpr=0.0614 Bot=0.000 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.978 Infiltration=0.000
+quantized  test       core+segment+port                trees=2 depth=5 bits=5 f1=0.8848 fpr=0.0611 Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+window+port                 trees=5 depth=5 bits=8 f1=0.8699 fpr=0.0710 Bot=0.296 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+window+port                 trees=5 depth=5 bits=8 f1=0.8706 fpr=0.0705 Bot=0.267 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+quantized  validation core+window+port                 trees=5 depth=5 bits=7 f1=0.8656 fpr=0.0733 Bot=0.296 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+window+port                 trees=5 depth=5 bits=7 f1=0.8665 fpr=0.0729 Bot=0.267 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.991 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+window+port                 trees=5 depth=5 bits=6 f1=0.8607 fpr=0.0765 Bot=0.296 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+window+port                 trees=5 depth=5 bits=6 f1=0.8615 fpr=0.0761 Bot=0.267 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+window+port                 trees=5 depth=5 bits=5 f1=0.8573 fpr=0.0728 Bot=0.404 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.978 Infiltration=0.000
+quantized  test       core+window+port                 trees=5 depth=5 bits=5 f1=0.8585 fpr=0.0725 Bot=0.365 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+segment+window+port         trees=5 depth=5 bits=8 f1=0.8737 fpr=0.0685 Bot=0.000 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+segment+window+port         trees=5 depth=5 bits=8 f1=0.8739 fpr=0.0683 Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+quantized  validation core+segment+window+port         trees=5 depth=5 bits=7 f1=0.8721 fpr=0.0689 Bot=0.000 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+segment+window+port         trees=5 depth=5 bits=7 f1=0.8724 fpr=0.0689 Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.991 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+segment+window+port         trees=5 depth=5 bits=6 f1=0.8670 fpr=0.0723 Bot=0.058 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.967 Infiltration=0.000
+quantized  test       core+segment+window+port         trees=5 depth=5 bits=6 f1=0.8674 fpr=0.0721 Bot=0.029 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=1.000 Infiltration=0.000
+quantized  validation core+segment+window+port         trees=5 depth=5 bits=5 f1=0.8847 fpr=0.0611 Bot=0.000 DoS_Slowloris=0.999 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=0.978 Infiltration=0.000
+quantized  test       core+segment+window+port         trees=5 depth=5 bits=5 f1=0.8853 fpr=0.0609 Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=1.000 WebAttack_XSS=1.000 Infiltration=0.000
+
+Family counts: split_counts.csv
