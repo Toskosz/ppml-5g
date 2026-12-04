@@ -1,6 +1,6 @@
 # PPML-5G: Comprehensive Evaluation Report on FHE Random Forest Intrusion Detection
 
-**Date:** 2026-12-03  
+**Date:** 2026-12-04  
 **Scope:** Latest standardized three-script FHE Random Forest benchmark results across **CIC-IDS-2017**, **CSE-CIC-IDS-2018**, **CIC-UNSW-NB15**, and **NSL-KDD (KDD99)** (`netslab-5g-oran-idd` excluded).  
 **Runtime:** Zama Concrete ML `1.9.0`, CPU TFHE (`p_error = 0.01`), `seed = 0`.
 
@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary
 
-Across four public network intrusion detection benchmarks, **406 unique compiled FHE Random Forest circuits** (backed by **456 plaintext screen fits**, **256 quantized bit-width sweep evaluations**, and **400 single-record clear-inference timing benchmarks**) were evaluated against a unified deployment gate:
+Across four public network intrusion detection benchmarks, **406 unique compiled FHE Random Forest circuits** (backed by **456 plaintext screen fits**, **256 quantized bit-width sweep evaluations**, and **912 single-record clear-inference timing benchmarks** — 100% complete across all four datasets) were evaluated against a unified deployment gate:
 
 - **Clear Test Attack F1 ≥ 0.70**
 - **Full-Test FHE Simulation Attack F1 ≥ 0.70**
@@ -18,8 +18,8 @@ Across four public network intrusion detection benchmarks, **406 unique compiled
 
 | Dataset | Split Protocol (Train / Val / Test) | Unique FHE Circuits Compiled | Passing FHE Models (5-bit / 8-bit) | Best Passing Model (by FHE Sim F1) | Fastest Passing Model | Peak Unconstrained FHE Model (Depth 5) | Plaintext Timing Run |
 |---|---|---:|---:|---|---|---|---|
-| **CIC-IDS-2017** | Optimistic 60/20/20 row split (`1.2M / 400k / 400k`; all 14 attack families) | 25 *(5-bit set 5)* | **8** (`8 / —`) | `core+seg+win+port` t=4, d=3, 5b: **F1 0.7173**, FPR 17.89%, **0.6565 s** | `core+seg+port` t=3, d=3, 5b: F1 0.7121, FPR 17.57%, **0.5498 s** | `core+seg+win+port` t=5, d=5, 5b: **F1 0.8821**, FPR 6.01%, 3.0024 s | Pending |
-| **CSE-CIC-IDS-2018** | Optimistic 60/20/20 row split (`1.2M / 400k / 400k`; 13 families, `Infilteration` excluded) | 90 *(65 @ 5b, 25 @ 8b)* | **4** (`4 / 0`) | `core+port` t=3, d=3, 5b: **F1 0.7354**, FPR 11.31%, **0.6809 s** | `core+port` t=2, d=3, 5b: F1 0.7152, FPR 10.57%, **0.4842 s** | `core` t=4, d=5, 8b: **F1 0.8839**, FPR 3.24%, 4.9017 s *(5b peak: `+win+port` 0.8753 @ 3.14 s)* | Pending |
+| **CIC-IDS-2017** | Optimistic 60/20/20 row split (`1.2M / 400k / 400k`; all 14 attack families) | 25 *(5-bit set 5)* | **8** (`8 / —`) | `core+seg+win+port` t=4, d=3, 5b: **F1 0.7173**, FPR 17.89%, **0.6565 s** | `core+seg+port` t=3, d=3, 5b: F1 0.7121, FPR 17.57%, **0.5498 s** | `core+seg+win+port` t=5, d=5, 5b: **F1 0.8821**, FPR 6.01%, 3.0024 s | Complete (`256/256`) |
+| **CSE-CIC-IDS-2018** | Optimistic 60/20/20 row split (`1.2M / 400k / 400k`; 13 families, `Infilteration` excluded) | 90 *(65 @ 5b, 25 @ 8b)* | **4** (`4 / 0`) | `core+port` t=3, d=3, 5b: **F1 0.7354**, FPR 11.31%, **0.6809 s** | `core+port` t=2, d=3, 5b: F1 0.7152, FPR 10.57%, **0.4842 s** | `core` t=4, d=5, 8b: **F1 0.8839**, FPR 3.24%, 4.9017 s *(5b peak: `+win+port` 0.8753 @ 3.14 s)* | Complete (`256/256`) |
 | **CIC-UNSW-NB15** | Optimistic 60/20/20 row split (`268.7k / 89.6k / 89.6k`; all 9 attack families) | 147 *(72 @ 5b, 3 @ 7b, 72 @ 8b)* | **15** (`15 / 0`) | `core+len+seg+win` t=4, d=3, 5b: **F1 0.9248**, FPR 3.90%, **0.6054 s** | `core+seg+win` t=3, d=3, 5b: F1 0.9221, FPR 3.97%, **0.5088 s** | `core+seg+win` t=5, d=5, 7b: **F1 0.9477**, FPR 2.68%, 3.1438 s *(5b peak: `+seg` 0.9474 @ 2.03 s)* | Complete (`144/144`) |
 | **NSL-KDD (KDD99)** | **Strict unseen-attack holdout** (`94.5k / 31.5k / 22.5k`; 17 novel test subtypes) | 144 *(72 @ 5b, 72 @ 8b)* | **67** (`46 / 21`) | `core+srcp+login` t=4, d=2, 8b: **F1 0.7951**, FPR 9.11%, **0.6922 s** *(5b best: `+host+login` t=3, d=3, F1 **0.7839**, FPR **3.72%**, 0.6799 s)* | `core+host+login` t=2, d=2, 5b: F1 0.7174, FPR 3.35%, **0.2769 s** | `core+host` t=4, d=5, 5b: **F1 0.7978**, FPR 3.23%, 3.0657 s | Complete (`256/256`) |
 
@@ -27,7 +27,7 @@ Across four public network intrusion detection benchmarks, **406 unique compiled
 
 1. **5-bit shallow forests (`depth = 2–3`, `trees = 3–4`) are the clear CPU FHE deployment sweet spot.** Across all datasets, 8-bit circuits run **1.58×–1.94× slower** than identical 5-bit shapes and suffer noticeably larger TFHE simulation noise drops. Only `NSL-KDD` passes the 0.70 s gate at 8 bits (exclusively at `depth = 2`), while `CIC-UNSW-NB15` and `CSE-CIC-IDS-2018` pass `0` models at 8 bits.
 2. **2-tree ensembles are structurally fragile to TFHE noise (`p_error = 0.01`).** Without majority-vote redundancy, a single Programmable Bootstrapping (PBS) error in one tree flips the binary prediction. Mean Simulation−Clear ΔF1 drops to **−0.0162** (worst **−0.0512**) at 5-bit and **−0.0362** (worst **−0.1200**) at 8-bit for `t = 2`, whereas `t = 3` and `t = 4` suppress mean ΔF1 by **4×–15×** (`−0.0041` and `−0.0011` at 5-bit).
-3. **Encrypted inference (`server.run`) accounts for 98%–99.8% of per-record latency and incurs a 1,010×–21,969× slowdown over plaintext.** Client-side encryption (`3.2–4.4 ms`) and decryption (`1.3–2.3 ms`) are negligible; clear quantized inference is nearly constant at `0.26–0.40 ms` across all shapes. Meanwhile, circuit compile time scales strictly linearly with training-set calibration size at **~0.63 ms per training row** (`~60 s` for NSL-KDD, `~169 s` for CIC-UNSW-NB15, `~753–762 s` for 1.2M-row CIC-IDS-2017/2018), nearly independent of forest depth or tree count.
+3. **Encrypted inference (`server.run`) accounts for 98%–99.8% of per-record latency and incurs a 766×–21,969× slowdown over plaintext (`1,010×–2,580×` across all 94 passing circuits).** Client-side encryption (`3.2–4.4 ms`) and decryption (`1.3–2.3 ms`) are negligible; clear quantized inference is remarkably flat at `0.255–0.412 ms` (median `0.273 ms`) across all `912` timed models. Meanwhile, circuit compile time scales strictly linearly with training-set calibration size at **~0.63 ms per training row** (`~60 s` for NSL-KDD, `~169 s` for CIC-UNSW-NB15, `~753–762 s` for 1.2M-row CIC-IDS-2017/2018), nearly independent of forest depth or tree count.
 4. **Feature-set fingerprints vs. behavioral cores differ sharply by benchmark.** On `CIC-IDS-2017` and `CSE-CIC-IDS-2018`, **100% of passing FHE models require `Destination Port` (`port`)** to clear `F1 ≥ 0.70` at depth 3. By contrast, pure behavioral `core` passes comfortably on both `CIC-UNSW-NB15` (**F1 0.8887**, `0.6052 s`, FPR 5.83%) and `NSL-KDD` (**F1 0.7488** @ 5-bit `0.3028 s`, or **0.7862** @ 8-bit `0.6209 s`).
 5. **Aggregate binary F1 hides critical operational FPR and minority-family blind spots.** Passing `CIC-IDS-2017` models carry a **17.6%–18.1% benign false-positive rate** (and `0.000` `Infiltration` recall), while passing `CSE-CIC-IDS-2018` models carry **10.6%–11.4% FPR** with weak `DoS_Slowloris` (`0.17–0.19`) and `0.000` `DDoS_LOIC_UDP` recall. On `NSL-KDD`'s realistic unseen-attack test set, validation F1 (`0.96–0.98`) drops by **−0.15 to −0.24** on `Test.txt` primarily due to unseen `R2L` (`0.05–0.26` recall) and `U2R` (`0.06–0.15` recall) subtypes.
 
@@ -42,7 +42,7 @@ Every dataset follows the identical three-stage experimental protocol (`seed = 0
 1. **Feature-Set & Shape Screen (`screen_feature_sets.py`)**: Sweeps `8` feature matrices (a 4-column behavioral `core` plus all `7` non-empty subsets of `3` dataset-specific add-ons) across all `(trees, depth)` shapes (`2..5 × 2..5 = 128` shapes for CIC-IDS-2017, CSE-CIC-IDS-2018, and NSL-KDD; `3..5 × 3..5 = 72` shapes for CIC-UNSW-NB15). Validation attack F1 selects the winning shape per feature set (ties broken by lower benign FPR, fewer trees, shallower depth); each winner is then refit in Concrete ML at `8, 7, 6, 5` bits in clear mode (`fhe="disable"`).
 2. **FHE Compilation, Simulation & Real Timing (`compile_screen_fhe.py`)**: Compiles candidate forests on CPU (`p_error = 0.01`), verifies clear test score reproduction against the screen report (within `0.001` for winners), evaluates **every test row** under `fhe="simulate"`, and times **100 shared stratified test records** under real encrypted execution (`encrypt`, `server.run`, `decrypt`), reporting one-time `keygen_seconds` separately.
    - **Set definitions:** `set 1` = 8 validation winners; `set 2` = best shallow forest per feature set; `set 3` = remaining shapes; `set 4` = entire grid; `set 5` (in CIC-IDS-2017/2018 and NSL-KDD) = 8 validation winners plus all latency-feasible candidates (`val F1 ≥ 0.70` and `trees × 2^depth ≤ 32` leaves, deduplicated). *(In CIC-UNSW-NB15, `set 5` was used to resume and finish the remaining 58 8-bit shapes after `set 4` stopped at 14.)*
-3. **Plaintext Single-Record Timing (`time_plaintext_models.py`)**: Fits every `(feature_set, trees, depth)` shape at `5` and `8` bits (`144` models on CIC-UNSW-NB15, `256` on NSL-KDD) and times 100 single-record clear inferences (`fhe="disable"`, 1 warmup) on the exact same 100 test rows to quantify exact FHE slowdown ratios.
+3. **Plaintext Single-Record Timing (`time_plaintext_models.py`)**: Fits every `(feature_set, trees, depth)` shape at `5` and `8` bits (`144` models on CIC-UNSW-NB15; `256` each on CIC-IDS-2017, CSE-CIC-IDS-2018, and NSL-KDD — `912` models total) and times 100 single-record clear inferences (`fhe="disable"`, 1 warmup) on the exact same 100 test rows to quantify exact FHE slowdown ratios.
 
 ### 2.2 Inventory of Latest Completed Runs
 
@@ -50,10 +50,12 @@ Every dataset follows the identical three-stage experimental protocol (`seed = 0
 |---|---|---|---|---|---:|---:|
 | **CIC-IDS-2017** | Screen | `cicids2017-models/screen_runs/20261202_161629_643711/` | 2026-12-02 16:16–16:25 | 128 shapes + 32 quant | 128 / 32 | — |
 | **CIC-IDS-2017** | FHE | `cicids2017-models/fhe_runs/20261202_162747_641889/` | 2026-12-02 16:27 → 12-03 08:40 | Set 5, 5-bit CPU | 25 | **8 / 25** |
+| **CIC-IDS-2017** | Plaintext | `cicids2017-models/plaintext_runs/20261204_000218_268889/` | 2026-12-04 00:02–00:19 | All 128 shapes × {5, 8}-bit | 256 | — |
 | **CSE-CIC-IDS-2018** | Screen | `cicids2018-kdd-models/screen_runs/20261128_135323_012712/` | 2026-11-28 13:53–14:02 | 128 shapes + 32 quant | 128 / 32 | — |
 | **CSE-CIC-IDS-2018** | FHE | `cicids2018-kdd-models/fhe_runs/20261128_140534_212050/` | 2026-11-28 14:05 → 11-29 22:18 | Set 4 (partial), 5-bit CPU | 49 | 0 / 49 |
 | **CSE-CIC-IDS-2018** | FHE | `cicids2018-kdd-models/fhe_runs/20261129_223029_092601/` | 2026-11-29 22:30 → 11-30 14:50 | Set 5, 5-bit CPU | 25 | **4 / 25** |
 | **CSE-CIC-IDS-2018** | FHE | `cicids2018-kdd-models/fhe_runs/20261130_155434_081999/` | 2026-11-30 15:54 → 12-01 08:51 | Set 5, 8-bit CPU | 25 | 0 / 25 |
+| **CSE-CIC-IDS-2018** | Plaintext | `cicids2018-kdd-models/plaintext_runs/20261204_002319_178750/` | 2026-12-04 00:23–00:42 | All 128 shapes × {5, 8}-bit | 256 | — |
 | **CIC-UNSW-NB15** | Screen | `cicunswnb15-models/screen_runs/20261120_125444_465319/` | 2026-11-20 12:54–12:55 | 72 shapes + 32 quant | 72 / 32 | — |
 | **CIC-UNSW-NB15** | FHE | `cicunswnb15-models/fhe_runs/20261120_150220_660821/` | 2026-11-20 15:02–16:50 | Set 1, val-rule bits (5/7/8b) | 8 | 0 / 8 |
 | **CIC-UNSW-NB15** | FHE | `cicunswnb15-models/fhe_runs/20261120_225308_898919/` | 2026-11-20 22:53 → 11-21 00:24 | Set 1, 5-bit CPU | 8 | 0 / 8 |
@@ -99,8 +101,14 @@ Real encrypted execution across all 406 compiled circuits exposes four crisp sys
    - **Encrypt:** `3.23–4.41 ms` (median `3.58 ms`)
    - **Decrypt:** `1.34–2.26 ms` (median `1.53 ms`)
    - **One-time keygen:** `1.50–1.98 s` (5-bit) and `2.06–2.55 s` (8-bit)
-   - **Plaintext clear inference (`fhe="disable"`):** `0.259–0.398 ms` (median `0.273–0.274 ms` across all 400 timed models on `CIC-UNSW-NB15` and `NSL-KDD`), invariant to forest shape and bit width because scikit-learn/Concrete ML clear overhead is Python-dispatch bound.
-   - **Resulting FHE-over-plaintext slowdown:** **1,859×–9,740×** (5-bit, median `4,138×`) and **3,211×–20,016×** (8-bit, median `7,591×`) on `CIC-UNSW-NB15`; **1,010×–13,475×** (5-bit, median `1,874×`) and **1,602×–21,969×** (8-bit, median `3,080×`) on `NSL-KDD`.
+   - **Plaintext clear inference (`fhe="disable"`):** `0.255–0.412 ms` (median **`0.273 ms`** across all **`912` timed models** spanning all four datasets: `0.275 ms` CIC-IDS-2017, `0.271 ms` CSE-CIC-IDS-2018, `0.273 ms` CIC-UNSW-NB15, `0.274 ms` NSL-KDD) — invariant to dataset size, feature count, forest shape, and bit width because Concrete ML clear single-record execution is Python-dispatch bound.
+   - **Resulting FHE-over-plaintext slowdown across all `403` matched 5-bit & 8-bit FHE models:** **`766×–16,259×`** at 5-bit (`n = 234`, median **`3,048×`**) and **`1,602×–21,969×`** at 8-bit (`n = 169`, median **`5,229×`**), with all `94` passing FHE circuits sitting tightly inside **`1,010×–2,580×`**:
+     - `CIC-IDS-2017`: 5-bit `1,355×–11,676×` (median `2,591×`; passing `1,952×–2,418×`)
+     - `CSE-CIC-IDS-2018`: 5-bit `766×–16,259×` (median `3,471×`; passing `1,788×–2,569×`), 8-bit `2,956×–18,780×` (median `5,858×`)
+     - `CIC-UNSW-NB15`: 5-bit `1,859×–9,740×` (median `4,138×`; passing `1,859×–2,570×`), 8-bit `3,211×–20,016×` (median `7,591×`)
+     - `NSL-KDD`: 5-bit `1,010×–13,475×` (median `1,874×`; passing `1,010×–2,463×`), 8-bit `1,602×–21,969×` (median `3,080×`; passing `1,602×–2,580×`)
+
+![Encrypted-Over-Plaintext Inference Slowdown Across All Four Datasets](assets/09_plaintext_vs_fhe_slowdown.png)
 4. **Circuit compile time is governed strictly by calibration row count (`~0.63 ms / training row`), not forest size:**
 
 | Dataset | Calibration (`train`) Rows | Mean Compile Time | Min – Max Compile Time | Compile Cost per Train Row |
@@ -186,27 +194,27 @@ Two deployment-critical insights emerge from Charts 6 and 7:
 | `core+window+port` | t=5, d=5 | 0.8757 | 0.8765 | 6.71% | 0.8706 | 0.8665 | 0.8615 | 0.8585 | 8 | 0.253 / 0.365 |
 | `core+segment+window+port` | t=5, d=5 | 0.8788 | 0.8794 | 6.51% | 0.8739 | 0.8724 | 0.8674 | **0.8853** | 5 | 0.000 / 0.000 |
 
-#### FHE Results (`fhe_runs/20261202_162747_641889`, Set 5, 5-Bit CPU — 8/25 PASS)
+#### FHE Results (`fhe_runs/20261202_162747_641889`, Set 5, 5-Bit CPU — 8/25 PASS; Plaintext `20261204_000218`: 256/256)
 
 All **8 passing models** (all `depth = 3`, `trees ∈ {3, 4}`, `5-bit`, all requiring `port`) plus top unconstrained & near-miss models:
 
-| Feature Set | Shape | Bits | Gate | Clear F1 | Sim F1 | ΔF1 | Sim FPR | Infer (s) | E2E (s) | Real Dis. | `Bot` | `Slowloris` | `FTP_Pat` | `WebBF` | `XSS` |
-|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `core+seg+win+port` | t=4, d=3 | 5 | **PASS** | 0.7196 | **0.7173** | −0.0023 | 17.89% | 0.6565 | 0.6617 | 9/100 | 0.372 | 0.499 | 0.998 | 0.986 | 1.000 |
-| `core+seg+port` | t=4, d=3 | 5 | **PASS** | 0.7196 | 0.7169 | −0.0027 | 17.89% | 0.6697 | 0.6748 | 5/100 | 0.375 | 0.490 | 0.999 | 0.991 | 1.000 |
-| `core+win+port` | t=4, d=3 | 5 | **PASS** | 0.7177 | 0.7149 | −0.0028 | 18.08% | 0.6624 | 0.6676 | 7/100 | 0.375 | 0.494 | 0.998 | 1.000 | 1.000 |
-| `core+port` | t=4, d=3 | 5 | **PASS** | 0.7177 | 0.7145 | −0.0032 | 18.09% | 0.6626 | 0.6677 | 3/100 | 0.372 | 0.484 | 0.997 | 0.995 | 0.989 |
-| `core+seg+port` | t=3, d=3 | 5 | **PASS** | 0.7196 | 0.7121 | −0.0075 | **17.57%** | **0.5498** | **0.5548** | 3/100 | 0.365 | 0.529 | 0.996 | 0.995 | 0.978 |
-| `core+seg+win+port` | t=3, d=3 | 5 | **PASS** | 0.7196 | 0.7117 | −0.0079 | 17.59% | 0.5523 | 0.5574 | 3/100 | 0.350 | 0.515 | 0.994 | 1.000 | 1.000 |
-| `core+port` | t=3, d=3 | 5 | **PASS** | 0.7177 | 0.7093 | −0.0085 | 17.83% | 0.5631 | 0.5681 | 4/100 | 0.354 | 0.521 | 0.993 | 0.991 | 0.989 |
-| `core+win+port` | t=3, d=3 | 5 | **PASS** | 0.7177 | 0.7087 | −0.0090 | 17.88% | 0.5533 | 0.5583 | 7/100 | 0.347 | 0.498 | 0.998 | 0.986 | 1.000 |
-| *`core+seg+port` (near-miss)* | t=2, d=4 | 5 | FAIL *(lat)* | 0.8315 | 0.7951 | −0.0365 | 9.10% | 0.7229 | 0.7281 | 2/100 | 0.350 | 0.945 | 0.910 | 0.873 | 0.870 |
-| *`core+seg+win+port` (peak)* | t=5, d=5 | 5 | FAIL *(lat)* | **0.8853** | **0.8821** | −0.0031 | **6.01%** | 3.0024 | 3.0079 | 1/100 | 0.000 | 0.991 | 0.996 | 0.986 | 1.000 |
+| Feature Set | Shape | Bits | Gate | Clear F1 | Sim F1 | ΔF1 | Sim FPR | Infer (s) | E2E (s) | Clear (ms) | Slowdown | Real Dis. | `Bot` | `Slowloris` | `FTP_Pat` | `WebBF` | `XSS` |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `core+seg+win+port` | t=4, d=3 | 5 | **PASS** | 0.7196 | **0.7173** | −0.0023 | 17.89% | 0.6565 | 0.6617 | 0.283 | 2,320× | 9/100 | 0.372 | 0.499 | 0.998 | 0.986 | 1.000 |
+| `core+seg+port` | t=4, d=3 | 5 | **PASS** | 0.7196 | 0.7169 | −0.0027 | 17.89% | 0.6697 | 0.6748 | 0.279 | 2,400× | 5/100 | 0.375 | 0.490 | 0.999 | 0.991 | 1.000 |
+| `core+win+port` | t=4, d=3 | 5 | **PASS** | 0.7177 | 0.7149 | −0.0028 | 18.08% | 0.6624 | 0.6676 | 0.277 | 2,391× | 7/100 | 0.375 | 0.494 | 0.998 | 1.000 | 1.000 |
+| `core+port` | t=4, d=3 | 5 | **PASS** | 0.7177 | 0.7145 | −0.0032 | 18.09% | 0.6626 | 0.6677 | 0.274 | 2,418× | 3/100 | 0.372 | 0.484 | 0.997 | 0.995 | 0.989 |
+| `core+seg+port` | t=3, d=3 | 5 | **PASS** | 0.7196 | 0.7121 | −0.0075 | **17.57%** | **0.5498** | **0.5548** | 0.277 | 1,985× | 3/100 | 0.365 | 0.529 | 0.996 | 0.995 | 0.978 |
+| `core+seg+win+port` | t=3, d=3 | 5 | **PASS** | 0.7196 | 0.7117 | −0.0079 | 17.59% | 0.5523 | 0.5574 | 0.283 | **1,952×** | 3/100 | 0.350 | 0.515 | 0.994 | 1.000 | 1.000 |
+| `core+port` | t=3, d=3 | 5 | **PASS** | 0.7177 | 0.7093 | −0.0085 | 17.83% | 0.5631 | 0.5681 | 0.272 | 2,070× | 4/100 | 0.354 | 0.521 | 0.993 | 0.991 | 0.989 |
+| `core+win+port` | t=3, d=3 | 5 | **PASS** | 0.7177 | 0.7087 | −0.0090 | 17.88% | 0.5533 | 0.5583 | 0.279 | 1,983× | 7/100 | 0.347 | 0.498 | 0.998 | 0.986 | 1.000 |
+| *`core+seg+port` (near-miss)* | t=2, d=4 | 5 | FAIL *(lat)* | 0.8315 | 0.7951 | −0.0365 | 9.10% | 0.7229 | 0.7281 | 0.275 | 2,629× | 2/100 | 0.350 | 0.945 | 0.910 | 0.873 | 0.870 |
+| *`core+seg+win+port` (peak)* | t=5, d=5 | 5 | FAIL *(lat)* | **0.8853** | **0.8821** | −0.0031 | **6.01%** | 3.0024 | 3.0079 | 0.289 | 10,389× | 1/100 | 0.000 | 0.991 | 0.996 | 0.986 | 1.000 |
 
 **Key Observations:**
 - Adding `window` alone (`core+window`, `core+segment+window`) actually degrades plaintext/8-bit performance (`0.6806` float, `0.6668` q8) because `Init_Win_bytes_forward` greedily traps shallow splits without `port`.
 - At `t=2, d=3` (`0.402 s` mean), clear F1 is `0.718–0.720`, **but 2-tree TFHE noise (`mean ΔF1 = −0.0249`) drags simulation F1 down to `0.692–0.695`**, failing the `0.70` gate. Adding a 3rd or 4th tree (`0.55–0.67 s`) cuts `ΔF1` to `−0.0082` (`t=3`) and `−0.0028` (`t=4`), pushing all 8 `port`-equipped models over the gate!
-- **Pending runs:** `compile_screen_fhe.py --set 5 --bits 8` and `time_plaintext_models.py` have not yet been executed on `CIC-IDS-2017`.
+- **8-bit feasibility confirmed via complete 256-model plaintext sweep:** `plaintext_runs/20261204_000218_268889` confirms that **0** depth-2 8-bit models reach `F1 ≥ 0.70` (best: `core+window+port` at `0.6625`), and depth-3 8-bit models peak at `0.7206` clear F1 while incurring the `~1.6×` 8-bit latency penalty—making an 8-bit CPU FHE pass unlikely.
 
 ---
 
@@ -228,25 +236,24 @@ All **8 passing models** (all `depth = 3`, `trees ∈ {3, 4}`, `5-bit`, all requ
 | `core+window+port` | t=4, d=5 | 0.8008 | 0.8031 | 9.38% | 0.8906 | 0.8821 | 0.8751 | 0.8824 | 8 | 0.978 / 0.983 |
 | `core+segment+window+port` | t=4, d=5 | 0.8008 | 0.8031 | 9.38% | 0.8909 | 0.8826 | 0.8754 | 0.8827 | 8 | 0.978 / 0.983 |
 
-#### FHE Results (`20261128_140534`, `20261129_223029`, `20261130_155434` — 90 Unique Models: 4/65 PASS @ 5b, 0/25 PASS @ 8b)
+#### FHE Results (`20261128_140534`, `20261129_223029`, `20261130_155434` — 90 Unique Models: 4/65 PASS @ 5b, 0/25 PASS @ 8b; Plaintext `20261204_002319`: 256/256)
 
 All **4 passing models** plus top unconstrained 5-bit and 8-bit models:
 
-| Feature Set | Shape | Bits | Gate | Clear F1 | Sim F1 | ΔF1 | Sim FPR | Infer (s) | E2E (s) | Real Dis. | `Bot` | `Slowloris` | `LOIC_UDP` | `WebBF` | `XSS` | `SQLi` |
-|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `core+port` | t=3, d=3 | 5 | **PASS** | 0.7403 | **0.7354** | −0.0049 | 11.31% | 0.6809 | 0.6858 | 4/100 | 0.512 | 0.193 | 0.000 | 0.467 | 1.000 | 1.000 |
-| `core+seg+port` | t=3, d=3 | 5 | **PASS** | 0.7403 | 0.7348 | −0.0055 | 11.35% | 0.6823 | 0.6874 | 2/100 | 0.514 | 0.193 | 0.000 | 0.467 | 1.000 | 1.000 |
-| `core+port` | t=2, d=3 | 5 | **PASS** | 0.7403 | 0.7152 | −0.0251 | 10.57% | **0.4842** | **0.4891** | 2/100 | 0.484 | 0.182 | 0.000 | 0.467 | 1.000 | 0.500 |
-| `core+seg+port` | t=2, d=3 | 5 | **PASS** | 0.7403 | 0.7143 | −0.0260 | **10.55%** | 0.4846 | 0.4897 | 6/100 | 0.478 | 0.167 | 0.000 | 0.400 | 1.000 | 1.000 |
-| *`core+win+port` (5b peak)* | t=4, d=5 | 5 | FAIL *(lat)* | 0.8824 | **0.8753** | −0.0070 | 4.90% | 3.1380 | 3.1430 | 1/100 | 0.959 | 0.887 | 0.000 | 0.467 | 1.000 | 1.000 |
-| *`core` (8b peak)* | t=4, d=5 | 8 | FAIL *(lat)* | **0.9161** | **0.8839** | −0.0321 | **3.24%** | 4.9017 | 4.9066 | 5/100 | 0.918 | 0.393 | 0.000 | 0.133 | 0.000 | 0.000 |
-| *`core+seg+win` (q8 peak)* | t=2, d=5 | 8 | FAIL *(lat)* | **0.9326** | 0.8487 | **−0.0839** | 3.62% | 2.5038 | 2.5091 | 3/100 | 0.781 | 0.756 | 0.000 | 0.200 | 0.000 | 0.000 |
+| Feature Set | Shape | Bits | Gate | Clear F1 | Sim F1 | ΔF1 | Sim FPR | Infer (s) | E2E (s) | Clear (ms) | Slowdown | Real Dis. | `Bot` | `Slowloris` | `LOIC_UDP` | `WebBF` | `XSS` | `SQLi` |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `core+port` | t=3, d=3 | 5 | **PASS** | 0.7403 | **0.7354** | −0.0049 | 11.31% | 0.6809 | 0.6858 | 0.265 | 2,569× | 4/100 | 0.512 | 0.193 | 0.000 | 0.467 | 1.000 | 1.000 |
+| `core+seg+port` | t=3, d=3 | 5 | **PASS** | 0.7403 | 0.7348 | −0.0055 | 11.35% | 0.6823 | 0.6874 | 0.272 | 2,508× | 2/100 | 0.514 | 0.193 | 0.000 | 0.467 | 1.000 | 1.000 |
+| `core+port` | t=2, d=3 | 5 | **PASS** | 0.7403 | 0.7152 | −0.0251 | 10.57% | **0.4842** | **0.4891** | 0.266 | 1,820× | 2/100 | 0.484 | 0.182 | 0.000 | 0.467 | 1.000 | 0.500 |
+| `core+seg+port` | t=2, d=3 | 5 | **PASS** | 0.7403 | 0.7143 | −0.0260 | **10.55%** | 0.4846 | 0.4897 | 0.271 | **1,788×** | 6/100 | 0.478 | 0.167 | 0.000 | 0.400 | 1.000 | 1.000 |
+| *`core+win+port` (5b peak)* | t=4, d=5 | 5 | FAIL *(lat)* | 0.8824 | **0.8753** | −0.0070 | 4.90% | 3.1380 | 3.1430 | 0.283 | 11,088× | 1/100 | 0.959 | 0.887 | 0.000 | 0.467 | 1.000 | 1.000 |
+| *`core` (8b peak)* | t=4, d=5 | 8 | FAIL *(lat)* | **0.9161** | **0.8839** | −0.0321 | **3.24%** | 4.9017 | 4.9066 | 0.261 | 18,780× | 5/100 | 0.918 | 0.393 | 0.000 | 0.133 | 0.000 | 0.000 |
+| *`core+seg+win` (q8 peak)* | t=2, d=5 | 8 | FAIL *(lat)* | **0.9326** | 0.8487 | **−0.0839** | 3.62% | 2.5038 | 2.5091 | 0.281 | 8,910× | 3/100 | 0.781 | 0.756 | 0.000 | 0.200 | 0.000 | 0.000 |
 
 **Key Observations:**
 - **Severe 5-bit cliff without `port`:** At depth 5, dropping from 6 bits to 5 bits loses **−0.15 to −0.19 F1** on `core` (`0.8951 → 0.7456`), `core+segment` (`0.8957 → 0.7530`), `core+window` (`0.9030 → 0.7147`), and `core+segment+window` (`0.9155 → 0.7249`), whereas adding `port` holds 5-bit test F1 flat at `0.882–0.889`.
 - **Catastrophic 2-tree 8-bit TFHE noise:** Across the 25 paired shapes, 8-bit circuits suffer a median `−0.0538` Simulation−Clear F1 drop (worst: `core+port` t=2, d=5 drops **−0.1200**, from `0.8921` to `0.7722` with `5.48%` label disagreements!). Consequently, 5-bit `core+window+port` (`t=4, d=5`) achieves higher FHE simulation F1 (`0.8753` @ `3.14 s`) than its 8-bit counterpart (`0.8671` @ `5.08 s`).
 - **Context vs. prior disjoint-block models (`STATUS.md`):** On the earlier strict disjoint 30-minute time-block split (`qualified_fhe_runs/20261031_170906_440932/`, CUDA), 5-bit linear Logistic Regression (`known_lr_c1`) achieved `0.9746` FHE sim F1, `0.80%` FPR, and `0.0156 s` end-to-end latency on known families (dominated by `78.7%` LOIC-HTTP), whereas custom encrypted unknown-anomaly circuits (`standard_benign_distance`, `pca_reconstruction_32`) failed the FHE gate. The new Random Forest pipeline evaluates all 13 scoped families uniformly on CPU, clearing the 0.70 s gate at `0.48–0.68 s` without GPU acceleration, though still on an optimistic row split.
-- **Pending runs:** `time_plaintext_models.py` has not yet been executed on `CSE-CIC-IDS-2018`.
 
 ---
 
@@ -351,16 +358,13 @@ All **4 passing models** plus top unconstrained 5-bit and 8-bit models:
 
 ### Remaining Experiment Runs on the Dataset Machine
 
-1. **Complete plaintext timing baselines** for the two 2M-row CIC datasets so every dataset has measured FHE-vs-plaintext slowdown ratios:
-   ```bash
-   cd cicids2017-models && python time_plaintext_models.py
-   cd cicids2018-kdd-models && python time_plaintext_models.py
-   ```
-2. **Complete `CIC-IDS-2017` 8-bit set 5** (optional, for parity with CSE-CIC-IDS-2018 and NSL-KDD):
+All four datasets now have **complete screen, 5-bit FHE, and 100% plaintext timing coverage** (`912/912` clear models). Only two optional/follow-up items remain:
+
+1. **Optional `CIC-IDS-2017` 8-bit set 5** (for parity with CSE-CIC-IDS-2018 and NSL-KDD, though the completed 256-model plaintext sweep already shows `0` depth-2 8-bit models reaching `F1 ≥ 0.70` and depth-3 peaking at `0.7206` clear F1):
    ```bash
    cd cicids2017-models && python compile_screen_fhe.py --set 5 --bits 8 --device cpu
    ```
-3. **Evaluate session-disjoint / capture-day generalization** for the passing `CIC-IDS-2017` and `CSE-CIC-IDS-2018` shallow Random Forests (mirroring the `NSL-KDD` holdout and legacy 30-minute block discipline in `STATUS.md`) before making deployment claims beyond optimistic row-split screening.
+2. **Evaluate session-disjoint / capture-day generalization** for the passing `CIC-IDS-2017` and `CSE-CIC-IDS-2018` shallow Random Forests (mirroring the `NSL-KDD` holdout and legacy 30-minute block discipline in `STATUS.md`) before making deployment claims beyond optimistic row-split screening.
 
 ---
 
@@ -368,11 +372,12 @@ All **4 passing models** plus top unconstrained 5-bit and 8-bit models:
 
 | File | Description |
 |---|---|
-| [`assets/01_cross_dataset_pareto.png`](assets/01_cross_dataset_pareto.png) | 2×2 FHE simulation attack F1 vs. real CPU inference latency Pareto frontiers & deployment gate across all 4 datasets |
-| [`assets/02_latency_scaling_and_overhead.png`](assets/02_latency_scaling_and_overhead.png) | FHE inference latency scaling vs. forest leaf capacity (`trees × 2^depth`) and log-scale execution phase breakdown vs. plaintext clear inference |
+| [`assets/01_cross_dataset_pareto.png`](assets/01_cross_dataset_pareto.png) | 2×2 FHE simulation attack F1 vs. real CPU inference latency Pareto frontiers & deployment gate across all 4 datasets (5-bit vs. 8-bit) |
+| [`assets/02_latency_scaling_and_overhead.png`](assets/02_latency_scaling_and_overhead.png) | FHE inference latency scaling vs. forest leaf capacity (`trees × 2^depth`) and log-scale execution phase breakdown vs. plaintext clear inference (all 912 models) |
 | [`assets/03_fhe_noise_and_bitwidth.png`](assets/03_fhe_noise_and_bitwidth.png) | TFHE approximation noise (`p_error = 0.01`) vs. ensemble tree count (2-tree fragility) and paired 8-bit vs. 5-bit F1 gain vs. latency multiplier |
 | [`assets/04_feature_set_and_quantization.png`](assets/04_feature_set_and_quantization.png) | 2×2 feature-set ablation and Float vs. 8-bit vs. 5-bit quantization comparison for validation-winning shapes |
 | [`assets/05_grid_heatmaps_plaintext.png`](assets/05_grid_heatmaps_plaintext.png) | 4×2 full plaintext screen validation F1 heatmaps (`trees × depth`) comparing behavioral `core` vs. top feature set, with FHE passing shapes outlined |
 | [`assets/06_family_recall_profiles.png`](assets/06_family_recall_profiles.png) | 2×2 per-attack-family FHE simulation recall profiles contrasting passing, core, and peak unconstrained models |
 | [`assets/07_nslkdd_generalization_and_fpr.png`](assets/07_nslkdd_generalization_and_fpr.png) | Optimistic row splits vs. NSL-KDD unseen-attack holdout (`Val F1` vs. `Test F1`) and operational benign FPR vs. FHE F1 across all 94 passing models |
 | [`assets/08_cicunswnb15_complete_grid.png`](assets/08_cicunswnb15_complete_grid.png) | Complete 72-shape 5-bit vs. 8-bit FHE sweep heatmap on `CIC-UNSW-NB15` (simulation F1, real latency, and gate pass boundary) |
+| [`assets/09_plaintext_vs_fhe_slowdown.png`](assets/09_plaintext_vs_fhe_slowdown.png) | Encrypted-over-plaintext inference slowdown vs. forest leaf capacity and per-dataset slowdown distributions across all 4 datasets (`912` timed clear models, `403` matched FHE circuits) |
