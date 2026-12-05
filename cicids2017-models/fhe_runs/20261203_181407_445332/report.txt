@@ -1,0 +1,388 @@
+CIC-IDS-2017 FHE compile
+source=screen_runs/20261202_161629_643711/report.txt
+seed=0 sample_rows=2000000 device=cpu p_error=0.01
+train/validation/test=1200000/400000/400000. The split is the screen's 60/20/20 stratified row split (all 14 attack families included).
+Flows from the same capture day/session can sit on both sides, so these scores are an optimistic screen.
+Models: set 5, validation winners and latency-feasible candidates. Bit width: 8 bits on every matrix.
+Clear scores are a new fit at the same seed and shape, predict(..., fhe='disable').
+Simulation scores every test row with fhe='simulate'.
+Inference latency is the mean of the inference phase on 100 shared test records. Encrypt, decrypt, and their sum are recorded beside it. Key generation is outside both means.
+Set 5 shapes that are not quantized winners in the source report are not checked against it. A model passes when clear and simulation F1 are >= 0.70 and mean inference latency is <= 0.70s.
+Simulation minus clear, on the same rows, is printed for attack F1 and benign FPR. That difference does not change the gate.
+Real-FHE label mismatches on the timed records are printed. They do not change the gate.
+
+A star marks the compiled bit width.
+
+core  trees=3 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min
+  validation rule chose 6 bits; this run compiled 8
+  * q8 clear validation f1=0.7822 fpr=0.1230  test f1=0.7827 fpr=0.1232 precision=0.6578 recall=0.9661
+  clear test recalls Bot=0.368 DoS_Slowloris=0.884 FTP_Patator=0.506 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.400
+  screen test recalls Bot=0.368 DoS_Slowloris=0.884 FTP_Patator=0.506 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.400
+  simulation rows=400000 f1=0.7585 fpr=0.1187 precision=0.6518 recall=0.9070  clear-on-same-rows f1=0.7827 fpr=0.1232  disagree=12734/400000
+  simulation minus clear: f1=-0.0242 fpr=-0.0044
+  simulation recalls Bot=0.307 DoS_Slowloris=0.823 FTP_Patator=0.496 WebAttack_BruteForce=0.746 WebAttack_XSS=0.859 Infiltration=0.400
+  compile_seconds=766.0
+  mean inference of 100 records=4.201807s std=0.300581s (encrypt and decrypt excluded)
+  mean encrypt=0.003407s std=0.000239s  mean decrypt=0.001437s std=0.000148s  mean end-to-end=4.206651s std=0.300613s
+  keygen_seconds=2.4109 (once, outside both means)
+  real-fhe label disagreements=8/100
+  mean inference 4.2018s is above 0.70s
+
+core+segment  trees=5 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward
+  * q8 clear validation f1=0.8829 fpr=0.0543  test f1=0.8821 fpr=0.0550 precision=0.8114 recall=0.9664
+  clear test recalls Bot=0.000 DoS_Slowloris=0.612 FTP_Patator=0.806 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.000
+  screen test recalls Bot=0.000 DoS_Slowloris=0.612 FTP_Patator=0.806 WebAttack_BruteForce=0.826 WebAttack_XSS=0.989 Infiltration=0.000
+  simulation rows=400000 f1=0.8583 fpr=0.0613 precision=0.7897 recall=0.9400  clear-on-same-rows f1=0.8821 fpr=0.0550  disagree=8094/400000
+  simulation minus clear: f1=-0.0238 fpr=+0.0063
+  simulation recalls Bot=0.004 DoS_Slowloris=0.633 FTP_Patator=0.669 WebAttack_BruteForce=0.770 WebAttack_XSS=0.913 Infiltration=0.000
+  compile_seconds=775.7
+  mean inference of 100 records=7.093937s std=0.140351s (encrypt and decrypt excluded)
+  mean encrypt=0.003554s std=0.000048s  mean decrypt=0.001638s std=0.000089s  mean end-to-end=7.099128s std=0.140412s
+  keygen_seconds=2.4270 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 7.0939s is above 0.70s
+
+core+window  trees=4 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Init_Win_bytes_forward
+  validation rule chose 7 bits; this run compiled 8
+  * q8 clear validation f1=0.6663 fpr=0.2389  test f1=0.6668 fpr=0.2383 precision=0.5036 recall=0.9865
+  clear test recalls Bot=0.375 DoS_Slowloris=0.976 FTP_Patator=1.000 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.400
+  screen test recalls Bot=0.375 DoS_Slowloris=0.976 FTP_Patator=1.000 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.400
+  simulation rows=400000 f1=0.6706 fpr=0.2039 precision=0.5262 recall=0.9241  clear-on-same-rows f1=0.6668 fpr=0.2383  disagree=17387/400000
+  simulation minus clear: f1=+0.0038 fpr=-0.0344
+  simulation recalls Bot=0.368 DoS_Slowloris=0.930 FTP_Patator=0.722 WebAttack_BruteForce=0.906 WebAttack_XSS=0.978 Infiltration=0.400
+  compile_seconds=760.3
+  mean inference of 100 records=2.917887s std=0.099957s (encrypt and decrypt excluded)
+  mean encrypt=0.003612s std=0.000476s  mean decrypt=0.001582s std=0.000112s  mean end-to-end=2.923082s std=0.100028s
+  keygen_seconds=2.4190 (once, outside both means)
+  real-fhe label disagreements=8/100
+  clear test F1 0.6668 is below 0.70
+  simulation F1 0.6706 is below 0.70
+  mean inference 2.9179s is above 0.70s
+
+core+port  trees=3 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Destination Port
+  * q8 clear validation f1=0.8596 fpr=0.0736  test f1=0.8609 fpr=0.0731 precision=0.7668 recall=0.9814
+  clear test recalls Bot=0.365 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  screen test recalls Bot=0.365 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.8231 fpr=0.0854 precision=0.7302 recall=0.9432  clear-on-same-rows f1=0.8609 fpr=0.0731  disagree=10025/400000
+  simulation minus clear: f1=-0.0378 fpr=+0.0123
+  simulation recalls Bot=0.314 DoS_Slowloris=0.904 FTP_Patator=0.978 WebAttack_BruteForce=0.948 WebAttack_XSS=0.957 Infiltration=0.000
+  compile_seconds=759.6
+  mean inference of 100 records=3.608995s std=0.098304s (encrypt and decrypt excluded)
+  mean encrypt=0.003565s std=0.000311s  mean decrypt=0.001458s std=0.000169s  mean end-to-end=3.614018s std=0.098352s
+  keygen_seconds=2.4090 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 3.6090s is above 0.70s
+
+core+segment+window  trees=4 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Init_Win_bytes_forward
+  validation rule chose 7 bits; this run compiled 8
+  * q8 clear validation f1=0.6663 fpr=0.2389  test f1=0.6668 fpr=0.2383 precision=0.5036 recall=0.9865
+  clear test recalls Bot=0.375 DoS_Slowloris=0.976 FTP_Patator=1.000 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.400
+  screen test recalls Bot=0.375 DoS_Slowloris=0.976 FTP_Patator=1.000 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.400
+  simulation rows=400000 f1=0.6696 fpr=0.2046 precision=0.5252 recall=0.9235  clear-on-same-rows f1=0.6668 fpr=0.2383  disagree=17130/400000
+  simulation minus clear: f1=+0.0028 fpr=-0.0337
+  simulation recalls Bot=0.357 DoS_Slowloris=0.937 FTP_Patator=0.736 WebAttack_BruteForce=0.915 WebAttack_XSS=0.946 Infiltration=0.200
+  compile_seconds=757.1
+  mean inference of 100 records=2.952565s std=0.094428s (encrypt and decrypt excluded)
+  mean encrypt=0.003756s std=0.000254s  mean decrypt=0.001578s std=0.000145s  mean end-to-end=2.957899s std=0.094478s
+  keygen_seconds=2.3985 (once, outside both means)
+  real-fhe label disagreements=11/100
+  clear test F1 0.6668 is below 0.70
+  simulation F1 0.6696 is below 0.70
+  mean inference 2.9526s is above 0.70s
+
+core+segment+port  trees=2 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Destination Port
+  * q8 clear validation f1=0.8867 fpr=0.0597  test f1=0.8875 fpr=0.0594 precision=0.8036 recall=0.9910
+  clear test recalls Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  screen test recalls Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.8206 fpr=0.0625 precision=0.7739 recall=0.8733  clear-on-same-rows f1=0.8875 fpr=0.0594  disagree=17662/400000
+  simulation minus clear: f1=-0.0669 fpr=+0.0032
+  simulation recalls Bot=0.025 DoS_Slowloris=0.841 FTP_Patator=0.869 WebAttack_BruteForce=0.836 WebAttack_XSS=0.728 Infiltration=0.000
+  compile_seconds=758.2
+  mean inference of 100 records=2.551793s std=0.096097s (encrypt and decrypt excluded)
+  mean encrypt=0.003688s std=0.000163s  mean decrypt=0.001372s std=0.000096s  mean end-to-end=2.556853s std=0.096117s
+  keygen_seconds=2.4053 (once, outside both means)
+  real-fhe label disagreements=7/100
+  mean inference 2.5518s is above 0.70s
+
+core+window+port  trees=5 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Init_Win_bytes_forward, Destination Port
+  * q8 clear validation f1=0.8699 fpr=0.0710  test f1=0.8706 fpr=0.0705 precision=0.7752 recall=0.9928
+  clear test recalls Bot=0.267 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  screen test recalls Bot=0.267 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.8618 fpr=0.0690 precision=0.7751 recall=0.9704  clear-on-same-rows f1=0.8706 fpr=0.0705  disagree=2736/400000
+  simulation minus clear: f1=-0.0089 fpr=-0.0015
+  simulation recalls Bot=0.231 DoS_Slowloris=0.971 FTP_Patator=0.980 WebAttack_BruteForce=0.977 WebAttack_XSS=0.957 Infiltration=0.000
+  compile_seconds=767.1
+  mean inference of 100 records=5.907622s std=0.107861s (encrypt and decrypt excluded)
+  mean encrypt=0.003698s std=0.000027s  mean decrypt=0.001619s std=0.000101s  mean end-to-end=5.912939s std=0.107917s
+  keygen_seconds=2.3998 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 5.9076s is above 0.70s
+
+core+segment+window+port  trees=5 depth=5 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Init_Win_bytes_forward, Destination Port
+  validation rule chose 5 bits; this run compiled 8
+  * q8 clear validation f1=0.8737 fpr=0.0685  test f1=0.8739 fpr=0.0683 precision=0.7806 recall=0.9924
+  clear test recalls Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  screen test recalls Bot=0.000 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.8635 fpr=0.0665 precision=0.7808 recall=0.9657  clear-on-same-rows f1=0.8739 fpr=0.0683  disagree=3756/400000
+  simulation minus clear: f1=-0.0104 fpr=-0.0019
+  simulation recalls Bot=0.000 DoS_Slowloris=0.974 FTP_Patator=0.975 WebAttack_BruteForce=0.953 WebAttack_XSS=0.967 Infiltration=0.000
+  compile_seconds=770.4
+  mean inference of 100 records=9.939185s std=1.726418s (encrypt and decrypt excluded)
+  mean encrypt=0.004589s std=0.002096s  mean decrypt=0.001904s std=0.000880s  mean end-to-end=9.945677s std=1.726866s
+  keygen_seconds=2.4264 (once, outside both means)
+  real-fhe label disagreements=7/100
+  mean inference 9.9392s is above 0.70s
+
+core+segment  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward
+  * q8 clear validation f1=0.7490 fpr=0.1537  test f1=0.7491 fpr=0.1539 precision=0.6082 recall=0.9751
+  clear test recalls Bot=0.242 DoS_Slowloris=0.884 FTP_Patator=0.509 WebAttack_BruteForce=0.948 WebAttack_XSS=0.989 Infiltration=0.000
+  simulation rows=400000 f1=0.6982 fpr=0.1629 precision=0.5732 recall=0.8929  clear-on-same-rows f1=0.7491 fpr=0.1539  disagree=21584/400000
+  simulation minus clear: f1=-0.0510 fpr=+0.0090
+  simulation recalls Bot=0.231 DoS_Slowloris=0.833 FTP_Patator=0.483 WebAttack_BruteForce=0.822 WebAttack_XSS=0.891 Infiltration=0.000
+  compile_seconds=760.3
+  mean inference of 100 records=1.596129s std=0.082325s (encrypt and decrypt excluded)
+  mean encrypt=0.003593s std=0.000370s  mean decrypt=0.001411s std=0.000200s  mean end-to-end=1.601132s std=0.082335s
+  keygen_seconds=2.4044 (once, outside both means)
+  real-fhe label disagreements=5/100
+  simulation F1 0.6982 is below 0.70
+  mean inference 1.5961s is above 0.70s
+
+core+port  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Destination Port
+  * q8 clear validation f1=0.7179 fpr=0.1806  test f1=0.7187 fpr=0.1797 precision=0.5700 recall=0.9724
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.6698 fpr=0.1774 precision=0.5453 recall=0.8680  clear-on-same-rows f1=0.7187 fpr=0.1797  disagree=19117/400000
+  simulation minus clear: f1=-0.0489 fpr=-0.0024
+  simulation recalls Bot=0.321 DoS_Slowloris=0.489 FTP_Patator=0.933 WebAttack_BruteForce=0.920 WebAttack_XSS=0.859 Infiltration=0.000
+  compile_seconds=756.8
+  mean inference of 100 records=0.848484s std=0.067555s (encrypt and decrypt excluded)
+  mean encrypt=0.003605s std=0.000107s  mean decrypt=0.001450s std=0.000095s  mean end-to-end=0.853539s std=0.067596s
+  keygen_seconds=2.0990 (once, outside both means)
+  real-fhe label disagreements=8/100
+  simulation F1 0.6698 is below 0.70
+  mean inference 0.8485s is above 0.70s
+
+core+port  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Destination Port
+  * q8 clear validation f1=0.8286 fpr=0.0973  test f1=0.8297 fpr=0.0966 precision=0.7149 recall=0.9884
+  clear test recalls Bot=0.372 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.934 WebAttack_XSS=0.946 Infiltration=0.000
+  simulation rows=400000 f1=0.7444 fpr=0.0941 precision=0.6812 recall=0.8205  clear-on-same-rows f1=0.8297 fpr=0.0966  disagree=21589/400000
+  simulation minus clear: f1=-0.0853 fpr=-0.0025
+  simulation recalls Bot=0.339 DoS_Slowloris=0.863 FTP_Patator=0.889 WebAttack_BruteForce=0.756 WebAttack_XSS=0.772 Infiltration=0.000
+  compile_seconds=756.4
+  mean inference of 100 records=1.482479s std=0.087387s (encrypt and decrypt excluded)
+  mean encrypt=0.003594s std=0.000075s  mean decrypt=0.001418s std=0.000070s  mean end-to-end=1.487492s std=0.087459s
+  keygen_seconds=2.4047 (once, outside both means)
+  real-fhe label disagreements=3/100
+  mean inference 1.4825s is above 0.70s
+
+core+port  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Destination Port
+  * q8 clear validation f1=0.7179 fpr=0.1806  test f1=0.7187 fpr=0.1797 precision=0.5700 recall=0.9724
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.6928 fpr=0.1841 precision=0.5526 recall=0.9281  clear-on-same-rows f1=0.7187 fpr=0.1797  disagree=14476/400000
+  simulation minus clear: f1=-0.0259 fpr=+0.0044
+  simulation recalls Bot=0.339 DoS_Slowloris=0.552 FTP_Patator=0.991 WebAttack_BruteForce=0.986 WebAttack_XSS=0.989 Infiltration=0.000
+  compile_seconds=752.3
+  mean inference of 100 records=1.179196s std=0.066839s (encrypt and decrypt excluded)
+  mean encrypt=0.003615s std=0.000479s  mean decrypt=0.001470s std=0.000315s  mean end-to-end=1.184281s std=0.066861s
+  keygen_seconds=2.0960 (once, outside both means)
+  real-fhe label disagreements=9/100
+  simulation F1 0.6928 is below 0.70
+  mean inference 1.1792s is above 0.70s
+
+core+port  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Destination Port
+  * q8 clear validation f1=0.7179 fpr=0.1806  test f1=0.7187 fpr=0.1797 precision=0.5700 recall=0.9724
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.7065 fpr=0.1830 precision=0.5609 recall=0.9543  clear-on-same-rows f1=0.7187 fpr=0.1797  disagree=5219/400000
+  simulation minus clear: f1=-0.0122 fpr=+0.0033
+  simulation recalls Bot=0.372 DoS_Slowloris=0.539 FTP_Patator=0.992 WebAttack_BruteForce=0.981 WebAttack_XSS=0.946 Infiltration=0.000
+  compile_seconds=752.4
+  mean inference of 100 records=1.399780s std=0.066640s (encrypt and decrypt excluded)
+  mean encrypt=0.003571s std=0.000216s  mean decrypt=0.001538s std=0.000223s  mean end-to-end=1.404889s std=0.066694s
+  keygen_seconds=2.0837 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 1.3998s is above 0.70s
+
+core+segment+port  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Destination Port
+  * q8 clear validation f1=0.7202 fpr=0.1783  test f1=0.7206 fpr=0.1778 precision=0.5725 recall=0.9719
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.6744 fpr=0.1739 precision=0.5506 recall=0.8698  clear-on-same-rows f1=0.7206 fpr=0.1778  disagree=18667/400000
+  simulation minus clear: f1=-0.0462 fpr=-0.0039
+  simulation recalls Bot=0.339 DoS_Slowloris=0.502 FTP_Patator=0.944 WebAttack_BruteForce=0.939 WebAttack_XSS=0.902 Infiltration=0.000
+  compile_seconds=750.2
+  mean inference of 100 records=0.832400s std=0.068354s (encrypt and decrypt excluded)
+  mean encrypt=0.003693s std=0.000057s  mean decrypt=0.001377s std=0.000045s  mean end-to-end=0.837469s std=0.068390s
+  keygen_seconds=2.0967 (once, outside both means)
+  real-fhe label disagreements=5/100
+  simulation F1 0.6744 is below 0.70
+  mean inference 0.8324s is above 0.70s
+
+core+segment+port  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Destination Port
+  * q8 clear validation f1=0.8322 fpr=0.0948  test f1=0.8330 fpr=0.0943 precision=0.7198 recall=0.9884
+  clear test recalls Bot=0.372 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.934 WebAttack_XSS=0.946 Infiltration=0.000
+  simulation rows=400000 f1=0.7528 fpr=0.0911 precision=0.6900 recall=0.8280  clear-on-same-rows f1=0.8330 fpr=0.0943  disagree=20540/400000
+  simulation minus clear: f1=-0.0802 fpr=-0.0031
+  simulation recalls Bot=0.321 DoS_Slowloris=0.871 FTP_Patator=0.863 WebAttack_BruteForce=0.798 WebAttack_XSS=0.772 Infiltration=0.000
+  compile_seconds=757.1
+  mean inference of 100 records=1.492255s std=0.084469s (encrypt and decrypt excluded)
+  mean encrypt=0.003724s std=0.000367s  mean decrypt=0.001372s std=0.000059s  mean end-to-end=1.497350s std=0.084497s
+  keygen_seconds=2.4103 (once, outside both means)
+  real-fhe label disagreements=8/100
+  mean inference 1.4923s is above 0.70s
+
+core+segment+port  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Destination Port
+  * q8 clear validation f1=0.7202 fpr=0.1783  test f1=0.7206 fpr=0.1778 precision=0.5725 recall=0.9719
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.6985 fpr=0.1786 precision=0.5601 recall=0.9280  clear-on-same-rows f1=0.7206 fpr=0.1778  disagree=13468/400000
+  simulation minus clear: f1=-0.0220 fpr=+0.0008
+  simulation recalls Bot=0.361 DoS_Slowloris=0.557 FTP_Patator=0.992 WebAttack_BruteForce=0.972 WebAttack_XSS=0.957 Infiltration=0.000
+  compile_seconds=755.0
+  mean inference of 100 records=1.157382s std=0.068629s (encrypt and decrypt excluded)
+  mean encrypt=0.003705s std=0.000086s  mean decrypt=0.001452s std=0.000104s  mean end-to-end=1.162539s std=0.068670s
+  keygen_seconds=2.0811 (once, outside both means)
+  real-fhe label disagreements=9/100
+  simulation F1 0.6985 is below 0.70
+  mean inference 1.1574s is above 0.70s
+
+core+segment+port  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Destination Port
+  * q8 clear validation f1=0.7202 fpr=0.1783  test f1=0.7206 fpr=0.1778 precision=0.5725 recall=0.9719
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.7097 fpr=0.1801 precision=0.5649 recall=0.9543  clear-on-same-rows f1=0.7206 fpr=0.1778  disagree=4875/400000
+  simulation minus clear: f1=-0.0109 fpr=+0.0023
+  simulation recalls Bot=0.365 DoS_Slowloris=0.533 FTP_Patator=0.994 WebAttack_BruteForce=0.981 WebAttack_XSS=0.957 Infiltration=0.000
+  compile_seconds=753.1
+  mean inference of 100 records=1.408315s std=0.076950s (encrypt and decrypt excluded)
+  mean encrypt=0.003864s std=0.000800s  mean decrypt=0.001582s std=0.000330s  mean end-to-end=1.413761s std=0.077017s
+  keygen_seconds=2.1058 (once, outside both means)
+  real-fhe label disagreements=10/100
+  mean inference 1.4083s is above 0.70s
+
+core+window+port  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Init_Win_bytes_forward, Destination Port
+  * q8 clear validation f1=0.7187 fpr=0.1798  test f1=0.7195 fpr=0.1790 precision=0.5710 recall=0.9724
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.6705 fpr=0.1763 precision=0.5465 recall=0.8671  clear-on-same-rows f1=0.7195 fpr=0.1790  disagree=18576/400000
+  simulation minus clear: f1=-0.0490 fpr=-0.0028
+  simulation recalls Bot=0.350 DoS_Slowloris=0.521 FTP_Patator=0.898 WebAttack_BruteForce=0.934 WebAttack_XSS=0.891 Infiltration=0.000
+  compile_seconds=750.5
+  mean inference of 100 records=0.839734s std=0.088141s (encrypt and decrypt excluded)
+  mean encrypt=0.003804s std=0.000605s  mean decrypt=0.001390s std=0.000089s  mean end-to-end=0.844928s std=0.088200s
+  keygen_seconds=2.2309 (once, outside both means)
+  real-fhe label disagreements=4/100
+  simulation F1 0.6705 is below 0.70
+  mean inference 0.8397s is above 0.70s
+
+core+window+port  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Init_Win_bytes_forward, Destination Port
+  * q8 clear validation f1=0.8433 fpr=0.0867  test f1=0.8439 fpr=0.0864 precision=0.7368 recall=0.9873
+  clear test recalls Bot=0.029 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.934 WebAttack_XSS=0.946 Infiltration=0.000
+  simulation rows=400000 f1=0.7522 fpr=0.0925 precision=0.6875 recall=0.8302  clear-on-same-rows f1=0.8439 fpr=0.0864  disagree=21090/400000
+  simulation minus clear: f1=-0.0917 fpr=+0.0061
+  simulation recalls Bot=0.051 DoS_Slowloris=0.913 FTP_Patator=0.899 WebAttack_BruteForce=0.845 WebAttack_XSS=0.815 Infiltration=0.000
+  compile_seconds=754.8
+  mean inference of 100 records=1.512696s std=0.083294s (encrypt and decrypt excluded)
+  mean encrypt=0.003800s std=0.000147s  mean decrypt=0.001423s std=0.000079s  mean end-to-end=1.517919s std=0.083332s
+  keygen_seconds=2.4093 (once, outside both means)
+  real-fhe label disagreements=10/100
+  mean inference 1.5127s is above 0.70s
+
+core+window+port  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Init_Win_bytes_forward, Destination Port
+  * q8 clear validation f1=0.7187 fpr=0.1798  test f1=0.7195 fpr=0.1790 precision=0.5710 recall=0.9724
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.6968 fpr=0.1803 precision=0.5578 recall=0.9282  clear-on-same-rows f1=0.7195 fpr=0.1790  disagree=13493/400000
+  simulation minus clear: f1=-0.0226 fpr=+0.0013
+  simulation recalls Bot=0.347 DoS_Slowloris=0.534 FTP_Patator=0.984 WebAttack_BruteForce=0.981 WebAttack_XSS=0.967 Infiltration=0.000
+  compile_seconds=747.9
+  mean inference of 100 records=0.984023s std=0.112221s (encrypt and decrypt excluded)
+  mean encrypt=0.003902s std=0.000825s  mean decrypt=0.001521s std=0.000073s  mean end-to-end=0.989445s std=0.112187s
+  keygen_seconds=2.1007 (once, outside both means)
+  real-fhe label disagreements=5/100
+  simulation F1 0.6968 is below 0.70
+  mean inference 0.9840s is above 0.70s
+
+core+window+port  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, Init_Win_bytes_forward, Destination Port
+  * q8 clear validation f1=0.7187 fpr=0.1798  test f1=0.7195 fpr=0.1790 precision=0.5710 recall=0.9724
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.7093 fpr=0.1792 precision=0.5654 recall=0.9514  clear-on-same-rows f1=0.7195 fpr=0.1790  disagree=3955/400000
+  simulation minus clear: f1=-0.0102 fpr=+0.0002
+  simulation recalls Bot=0.368 DoS_Slowloris=0.488 FTP_Patator=0.987 WebAttack_BruteForce=0.958 WebAttack_XSS=0.967 Infiltration=0.000
+  compile_seconds=757.6
+  mean inference of 100 records=1.411321s std=0.081130s (encrypt and decrypt excluded)
+  mean encrypt=0.003899s std=0.000242s  mean decrypt=0.001939s std=0.000616s  mean end-to-end=1.417159s std=0.081201s
+  keygen_seconds=2.2439 (once, outside both means)
+  real-fhe label disagreements=10/100
+  mean inference 1.4113s is above 0.70s
+
+core+segment+window+port  trees=2 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Init_Win_bytes_forward, Destination Port
+  * q8 clear validation f1=0.7202 fpr=0.1783  test f1=0.7206 fpr=0.1778 precision=0.5725 recall=0.9719
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.6840 fpr=0.1724 precision=0.5572 recall=0.8853  clear-on-same-rows f1=0.7206 fpr=0.1778  disagree=16320/400000
+  simulation minus clear: f1=-0.0366 fpr=-0.0055
+  simulation recalls Bot=0.343 DoS_Slowloris=0.512 FTP_Patator=0.899 WebAttack_BruteForce=0.915 WebAttack_XSS=0.859 Infiltration=0.000
+  compile_seconds=752.8
+  mean inference of 100 records=0.787528s std=0.080034s (encrypt and decrypt excluded)
+  mean encrypt=0.003893s std=0.000354s  mean decrypt=0.001384s std=0.000090s  mean end-to-end=0.792806s std=0.080093s
+  keygen_seconds=2.2267 (once, outside both means)
+  real-fhe label disagreements=8/100
+  simulation F1 0.6840 is below 0.70
+  mean inference 0.7875s is above 0.70s
+
+core+segment+window+port  trees=2 depth=4 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Init_Win_bytes_forward, Destination Port
+  * q8 clear validation f1=0.8472 fpr=0.0841  test f1=0.8473 fpr=0.0841 precision=0.7421 recall=0.9873
+  clear test recalls Bot=0.029 DoS_Slowloris=1.000 FTP_Patator=1.000 WebAttack_BruteForce=0.934 WebAttack_XSS=0.946 Infiltration=0.000
+  simulation rows=400000 f1=0.7662 fpr=0.0839 precision=0.7089 recall=0.8337  clear-on-same-rows f1=0.8473 fpr=0.0841  disagree=19915/400000
+  simulation minus clear: f1=-0.0811 fpr=-0.0002
+  simulation recalls Bot=0.032 DoS_Slowloris=0.915 FTP_Patator=0.844 WebAttack_BruteForce=0.873 WebAttack_XSS=0.891 Infiltration=0.000
+  compile_seconds=757.3
+  mean inference of 100 records=1.584990s std=0.076123s (encrypt and decrypt excluded)
+  mean encrypt=0.003859s std=0.000104s  mean decrypt=0.001364s std=0.000075s  mean end-to-end=1.590212s std=0.076164s
+  keygen_seconds=2.3957 (once, outside both means)
+  real-fhe label disagreements=6/100
+  mean inference 1.5850s is above 0.70s
+
+core+segment+window+port  trees=3 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Init_Win_bytes_forward, Destination Port
+  * q8 clear validation f1=0.7202 fpr=0.1783  test f1=0.7206 fpr=0.1778 precision=0.5725 recall=0.9719
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.7058 fpr=0.1730 precision=0.5685 recall=0.9303  clear-on-same-rows f1=0.7206 fpr=0.1778  disagree=11882/400000
+  simulation minus clear: f1=-0.0148 fpr=-0.0048
+  simulation recalls Bot=0.347 DoS_Slowloris=0.540 FTP_Patator=0.983 WebAttack_BruteForce=0.967 WebAttack_XSS=0.967 Infiltration=0.000
+  compile_seconds=756.8
+  mean inference of 100 records=1.138516s std=0.070620s (encrypt and decrypt excluded)
+  mean encrypt=0.003940s std=0.000373s  mean decrypt=0.001490s std=0.000206s  mean end-to-end=1.143946s std=0.070657s
+  keygen_seconds=2.0949 (once, outside both means)
+  real-fhe label disagreements=4/100
+  mean inference 1.1385s is above 0.70s
+
+core+segment+window+port  trees=4 depth=3 bits=8  device=cpu  gate=FAIL
+  columns: Flow Bytes/s, Total Length of Bwd Packets, Flow Packets/s, Fwd IAT Min, min_seg_size_forward, Init_Win_bytes_forward, Destination Port
+  * q8 clear validation f1=0.7202 fpr=0.1783  test f1=0.7206 fpr=0.1778 precision=0.5725 recall=0.9719
+  clear test recalls Bot=0.375 DoS_Slowloris=0.485 FTP_Patator=1.000 WebAttack_BruteForce=0.995 WebAttack_XSS=0.978 Infiltration=0.000
+  simulation rows=400000 f1=0.7139 fpr=0.1760 precision=0.5704 recall=0.9538  clear-on-same-rows f1=0.7206 fpr=0.1778  disagree=3636/400000
+  simulation minus clear: f1=-0.0067 fpr=-0.0018
+  simulation recalls Bot=0.365 DoS_Slowloris=0.491 FTP_Patator=0.982 WebAttack_BruteForce=0.981 WebAttack_XSS=0.978 Infiltration=0.000
+  compile_seconds=752.1
+  mean inference of 100 records=1.386828s std=0.069858s (encrypt and decrypt excluded)
+  mean encrypt=0.003892s std=0.000175s  mean decrypt=0.001527s std=0.000104s  mean end-to-end=1.392247s std=0.069923s
+  keygen_seconds=2.0968 (once, outside both means)
+  real-fhe label disagreements=7/100
+  mean inference 1.3868s is above 0.70s
