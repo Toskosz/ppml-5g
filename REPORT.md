@@ -1,6 +1,6 @@
 # PPML-5G: Comprehensive Evaluation Report on FHE Random Forest Intrusion Detection
 
-**Date:** 2026-12-04  
+**Date:** 2026-12-06  
 **Scope:** Latest standardized three-script FHE Random Forest benchmark results across **CIC-IDS-2017**, **CSE-CIC-IDS-2018**, **CIC-UNSW-NB15**, and **NSL-KDD (KDD99)** (`netslab-5g-oran-idd` excluded).  
 **Runtime:** Zama Concrete ML `1.9.0`, CPU TFHE (`p_error = 0.01`), `seed = 0`.
 
@@ -8,26 +8,26 @@
 
 ## 1. Executive Summary
 
-Across four public network intrusion detection benchmarks, **406 unique compiled FHE Random Forest circuits** (backed by **456 plaintext screen fits**, **256 quantized bit-width sweep evaluations**, and **912 single-record clear-inference timing benchmarks** — 100% complete across all four datasets) were evaluated against a unified deployment gate:
+Across four public network intrusion detection benchmarks, **431 unique compiled FHE Random Forest circuits** (`234` @ 5-bit, `194` @ 8-bit, `3` @ 7-bit) (backed by **456 plaintext screen fits**, **256 quantized bit-width sweep evaluations**, and **912 single-record clear-inference timing benchmarks** — 100% complete across all four datasets) were evaluated against a unified deployment gate:
 
 - **Clear Test Attack F1 ≥ 0.70**
 - **Full-Test FHE Simulation Attack F1 ≥ 0.70**
 - **Mean Real FHE Inference Latency (`server.run` on 100 shared stratified test records, CPU) ≤ 0.70 s**
 
-**All four datasets now produce passing CPU FHE Random Forest models** (**94 passing circuits total** across the 406 compiled models):
+**All four datasets now produce passing CPU FHE Random Forest models** (**94 passing circuits total** across the 431 compiled models: `73` @ 5-bit, `21` @ 8-bit):
 
 | Dataset | Split Protocol (Train / Val / Test) | Unique FHE Circuits Compiled | Passing FHE Models (5-bit / 8-bit) | Best Passing Model (by FHE Sim F1) | Fastest Passing Model | Peak Unconstrained FHE Model (Depth 5) | Plaintext Timing Run |
 |---|---|---:|---:|---|---|---|---|
-| **CIC-IDS-2017** | Optimistic 60/20/20 row split (`1.2M / 400k / 400k`; all 14 attack families) | 25 *(5-bit set 5)* | **8** (`8 / —`) | `core+seg+win+port` t=4, d=3, 5b: **F1 0.7173**, FPR 17.89%, **0.6565 s** | `core+seg+port` t=3, d=3, 5b: F1 0.7121, FPR 17.57%, **0.5498 s** | `core+seg+win+port` t=5, d=5, 5b: **F1 0.8821**, FPR 6.01%, 3.0024 s | Complete (`256/256`) |
+| **CIC-IDS-2017** | Optimistic 60/20/20 row split (`1.2M / 400k / 400k`; all 14 attack families) | 50 *(25 @ 5b, 25 @ 8b)* | **8** (`8 / 0`) | `core+seg+win+port` t=4, d=3, 5b: **F1 0.7173**, FPR 17.89%, **0.6565 s** | `core+seg+port` t=3, d=3, 5b: F1 0.7121, FPR 17.57%, **0.5498 s** | `core+seg+win+port` t=5, d=5, 5b: **F1 0.8821**, FPR 6.01%, 3.0024 s | Complete (`256/256`) |
 | **CSE-CIC-IDS-2018** | Optimistic 60/20/20 row split (`1.2M / 400k / 400k`; 13 families, `Infilteration` excluded) | 90 *(65 @ 5b, 25 @ 8b)* | **4** (`4 / 0`) | `core+port` t=3, d=3, 5b: **F1 0.7354**, FPR 11.31%, **0.6809 s** | `core+port` t=2, d=3, 5b: F1 0.7152, FPR 10.57%, **0.4842 s** | `core` t=4, d=5, 8b: **F1 0.8839**, FPR 3.24%, 4.9017 s *(5b peak: `+win+port` 0.8753 @ 3.14 s)* | Complete (`256/256`) |
 | **CIC-UNSW-NB15** | Optimistic 60/20/20 row split (`268.7k / 89.6k / 89.6k`; all 9 attack families) | 147 *(72 @ 5b, 3 @ 7b, 72 @ 8b)* | **15** (`15 / 0`) | `core+len+seg+win` t=4, d=3, 5b: **F1 0.9248**, FPR 3.90%, **0.6054 s** | `core+seg+win` t=3, d=3, 5b: F1 0.9221, FPR 3.97%, **0.5088 s** | `core+seg+win` t=5, d=5, 7b: **F1 0.9477**, FPR 2.68%, 3.1438 s *(5b peak: `+seg` 0.9474 @ 2.03 s)* | Complete (`144/144`) |
 | **NSL-KDD (KDD99)** | **Strict unseen-attack holdout** (`94.5k / 31.5k / 22.5k`; 17 novel test subtypes) | 144 *(72 @ 5b, 72 @ 8b)* | **67** (`46 / 21`) | `core+srcp+login` t=4, d=2, 8b: **F1 0.7951**, FPR 9.11%, **0.6922 s** *(5b best: `+host+login` t=3, d=3, F1 **0.7839**, FPR **3.72%**, 0.6799 s)* | `core+host+login` t=2, d=2, 5b: F1 0.7174, FPR 3.35%, **0.2769 s** | `core+host` t=4, d=5, 5b: **F1 0.7978**, FPR 3.23%, 3.0657 s | Complete (`256/256`) |
 
 ### Headline Takeaways
 
-1. **5-bit shallow forests (`depth = 2–3`, `trees = 3–4`) are the clear CPU FHE deployment sweet spot.** Across all datasets, 8-bit circuits run **1.58×–1.94× slower** than identical 5-bit shapes and suffer noticeably larger TFHE simulation noise drops. Only `NSL-KDD` passes the 0.70 s gate at 8 bits (exclusively at `depth = 2`), while `CIC-UNSW-NB15` and `CSE-CIC-IDS-2018` pass `0` models at 8 bits.
+1. **5-bit shallow forests (`depth = 2–3`, `trees = 3–4`) are the clear CPU FHE deployment sweet spot.** Across all datasets, 8-bit circuits run **1.62×–2.09× slower** (per-dataset median) than identical 5-bit shapes and suffer noticeably larger TFHE simulation noise drops. Only `NSL-KDD` passes the 0.70 s gate at 8 bits (exclusively at `depth = 2`), while `CIC-IDS-2017`, `CIC-UNSW-NB15`, and `CSE-CIC-IDS-2018` pass `0` models at 8 bits. The `CIC-IDS-2017` 8-bit set 5 run (`25/25`, now complete) confirms this: its fastest circuit takes `0.7875 s` and every depth-3 circuit takes `0.79–1.41 s`.
 2. **2-tree ensembles are structurally fragile to TFHE noise (`p_error = 0.01`).** Without majority-vote redundancy, a single Programmable Bootstrapping (PBS) error in one tree flips the binary prediction. Mean Simulation−Clear ΔF1 drops to **−0.0162** (worst **−0.0512**) at 5-bit and **−0.0362** (worst **−0.1200**) at 8-bit for `t = 2`, whereas `t = 3` and `t = 4` suppress mean ΔF1 by **4×–15×** (`−0.0041` and `−0.0011` at 5-bit).
-3. **Encrypted inference (`server.run`) accounts for 98%–99.8% of per-record latency and incurs a 766×–21,969× slowdown over plaintext (`1,010×–2,580×` across all 94 passing circuits).** Client-side encryption (`3.2–4.4 ms`) and decryption (`1.3–2.3 ms`) are negligible; clear quantized inference is remarkably flat at `0.255–0.412 ms` (median `0.273 ms`) across all `912` timed models. Meanwhile, circuit compile time scales strictly linearly with training-set calibration size at **~0.63 ms per training row** (`~60 s` for NSL-KDD, `~169 s` for CIC-UNSW-NB15, `~753–762 s` for 1.2M-row CIC-IDS-2017/2018), nearly independent of forest depth or tree count.
+3. **Encrypted inference (`server.run`) accounts for 98%–99.8% of per-record latency and incurs a 766×–34,631× slowdown over plaintext (`1,010×–2,580×` across all 94 passing circuits).** Client-side encryption (`3.2–4.6 ms`) and decryption (`1.3–2.3 ms`) are negligible; clear quantized inference is remarkably flat at `0.255–0.412 ms` (median `0.273 ms`) across all `912` timed models. Meanwhile, circuit compile time scales strictly linearly with training-set calibration size at **~0.63 ms per training row** (`~60 s` for NSL-KDD, `~169 s` for CIC-UNSW-NB15, `~753–760 s` for 1.2M-row CIC-IDS-2017/2018), nearly independent of forest depth or tree count.
 4. **Feature-set fingerprints vs. behavioral cores differ sharply by benchmark.** On `CIC-IDS-2017` and `CSE-CIC-IDS-2018`, **100% of passing FHE models require `Destination Port` (`port`)** to clear `F1 ≥ 0.70` at depth 3. By contrast, pure behavioral `core` passes comfortably on both `CIC-UNSW-NB15` (**F1 0.8887**, `0.6052 s`, FPR 5.83%) and `NSL-KDD` (**F1 0.7488** @ 5-bit `0.3028 s`, or **0.7862** @ 8-bit `0.6209 s`).
 5. **Aggregate binary F1 hides critical operational FPR and minority-family blind spots.** Passing `CIC-IDS-2017` models carry a **17.6%–18.1% benign false-positive rate** (and `0.000` `Infiltration` recall), while passing `CSE-CIC-IDS-2018` models carry **10.6%–11.4% FPR** with weak `DoS_Slowloris` (`0.17–0.19`) and `0.000` `DDoS_LOIC_UDP` recall. On `NSL-KDD`'s realistic unseen-attack test set, validation F1 (`0.96–0.98`) drops by **−0.15 to −0.24** on `Test.txt` primarily due to unseen `R2L` (`0.05–0.26` recall) and `U2R` (`0.06–0.15` recall) subtypes.
 
@@ -50,6 +50,7 @@ Every dataset follows the identical three-stage experimental protocol (`seed = 0
 |---|---|---|---|---|---:|---:|
 | **CIC-IDS-2017** | Screen | `cicids2017-models/screen_runs/20261202_161629_643711/` | 2026-12-02 16:16–16:25 | 128 shapes + 32 quant | 128 / 32 | — |
 | **CIC-IDS-2017** | FHE | `cicids2017-models/fhe_runs/20261202_162747_641889/` | 2026-12-02 16:27 → 12-03 08:40 | Set 5, 5-bit CPU | 25 | **8 / 25** |
+| **CIC-IDS-2017** | FHE | `cicids2017-models/fhe_runs/20261203_181407_445332/` | 2026-12-03 18:14 → *(see `report.txt`)* | Set 5, 8-bit CPU | 25 | 0 / 25 |
 | **CIC-IDS-2017** | Plaintext | `cicids2017-models/plaintext_runs/20261204_000218_268889/` | 2026-12-04 00:02–00:19 | All 128 shapes × {5, 8}-bit | 256 | — |
 | **CSE-CIC-IDS-2018** | Screen | `cicids2018-kdd-models/screen_runs/20261128_135323_012712/` | 2026-11-28 13:53–14:02 | 128 shapes + 32 quant | 128 / 32 | — |
 | **CSE-CIC-IDS-2018** | FHE | `cicids2018-kdd-models/fhe_runs/20261128_140534_212050/` | 2026-11-28 14:05 → 11-29 22:18 | Set 4 (partial), 5-bit CPU | 49 | 0 / 49 |
@@ -79,7 +80,7 @@ Every dataset follows the identical three-stage experimental protocol (`seed = 0
 
 ![Cross-Dataset FHE Pareto Frontier](assets/01_cross_dataset_pareto.png)
 
-Examining the joint `(latency, FHE simulation F1)` space across all 406 compiled models reveals two sharply different regimes:
+Examining the joint `(latency, FHE simulation F1)` space across all 431 compiled models reveals two sharply different regimes:
 
 - **High-margin passing benchmarks (`CIC-UNSW-NB15` and `NSL-KDD`):**
   - On `CIC-UNSW-NB15`, shallow 5-bit forests (`depth = 3`, `t = 3–4`) already capture `97.5%` of the unconstrained depth-5 ceiling (`0.9248` passing at `0.6054 s` vs. `0.9477` peak at `3.1438 s` — only a `−0.023` F1 sacrifice for a **5.2× speedup**).
@@ -93,17 +94,17 @@ Examining the joint `(latency, FHE simulation F1)` space across all 406 compiled
 
 ![Latency Scaling and Execution Overhead](assets/02_latency_scaling_and_overhead.png)
 
-Real encrypted execution across all 406 compiled circuits exposes four crisp systems laws:
+Real encrypted execution across all 431 compiled circuits exposes four crisp systems laws:
 
 1. **Latency scales linearly with active leaf capacity (`trees × 2^depth`), with dataset-dependent pruning slopes.** At `trees × 2^depth = 32` (`t=4, d=3` or `t=2, d=4`), 5-bit CPU latency clusters tightly around `0.60–0.95 s`. Notice why `CIC-UNSW-NB15` (`t=4, d=3, 5b`: mean `0.629 s`) and `CIC-IDS-2017` (`0.663 s`) clear the 0.70 s gate at `t=4, d=3` while `CSE-CIC-IDS-2018` (`0.823 s`) and `NSL-KDD` (`0.825 s`) miss it: `CIC-UNSW-NB15` and `CIC-IDS-2017` feature pure early-terminating leaves (e.g., `segment == 32` or `port` splits) that reduce the number of active TFHE comparison nodes compiled into the circuit.
-2. **8-bit quantization imposes a 1.58×–1.94× latency multiplier** over identical 5-bit forest shapes (`CSE-CIC-IDS-2018`: median **1.62×**, range `1.27×–1.73×`; `NSL-KDD`: median **1.64×**, range `1.41×–1.78×`; `CIC-UNSW-NB15`: median **1.94×**, range `1.63×–2.18×`).
-3. **Encrypt, decrypt, and keygen are negligible relative to `server.run`.** Across all 406 circuits:
-   - **Encrypt:** `3.23–4.41 ms` (median `3.58 ms`)
+2. **8-bit quantization imposes a 1.62×–2.09× latency multiplier (per-dataset median)** over identical 5-bit forest shapes (`CIC-IDS-2017`: median **2.09×**, range `1.78×–3.31×`; `CSE-CIC-IDS-2018`: median **1.62×**, range `1.27×–1.73×`; `NSL-KDD`: median **1.64×**, range `1.41×–1.78×`; `CIC-UNSW-NB15`: median **1.94×**, range `1.63×–2.18×`).
+3. **Encrypt, decrypt, and keygen are negligible relative to `server.run`.** Across all 431 circuits:
+   - **Encrypt:** `3.23–4.59 ms` (median `3.59 ms`)
    - **Decrypt:** `1.34–2.26 ms` (median `1.53 ms`)
    - **One-time keygen:** `1.50–1.98 s` (5-bit) and `2.06–2.55 s` (8-bit)
    - **Plaintext clear inference (`fhe="disable"`):** `0.255–0.412 ms` (median **`0.273 ms`** across all **`912` timed models** spanning all four datasets: `0.275 ms` CIC-IDS-2017, `0.271 ms` CSE-CIC-IDS-2018, `0.273 ms` CIC-UNSW-NB15, `0.274 ms` NSL-KDD) — invariant to dataset size, feature count, forest shape, and bit width because Concrete ML clear single-record execution is Python-dispatch bound.
-   - **Resulting FHE-over-plaintext slowdown across all `403` matched 5-bit & 8-bit FHE models:** **`766×–16,259×`** at 5-bit (`n = 234`, median **`3,048×`**) and **`1,602×–21,969×`** at 8-bit (`n = 169`, median **`5,229×`**), with all `94` passing FHE circuits sitting tightly inside **`1,010×–2,580×`**:
-     - `CIC-IDS-2017`: 5-bit `1,355×–11,676×` (median `2,591×`; passing `1,952×–2,418×`)
+   - **Resulting FHE-over-plaintext slowdown across all `428` matched 5-bit & 8-bit FHE models:** **`766×–16,259×`** at 5-bit (`n = 234`, median **`3,048×`**) and **`1,602×–34,631×`** at 8-bit (`n = 194`, median **`5,272×`**), with all `94` passing FHE circuits sitting tightly inside **`1,010×–2,580×`**:
+     - `CIC-IDS-2017`: 5-bit `1,355×–11,676×` (median `2,591×`; passing `1,952×–2,418×`), 8-bit `2,813×–34,631×` (median `5,387×`; the `34,631×` outlier is `core+seg+win+port` t=5, d=5, `9.94 s`)
      - `CSE-CIC-IDS-2018`: 5-bit `766×–16,259×` (median `3,471×`; passing `1,788×–2,569×`), 8-bit `2,956×–18,780×` (median `5,858×`)
      - `CIC-UNSW-NB15`: 5-bit `1,859×–9,740×` (median `4,138×`; passing `1,859×–2,570×`), 8-bit `3,211×–20,016×` (median `7,591×`)
      - `NSL-KDD`: 5-bit `1,010×–13,475×` (median `1,874×`; passing `1,010×–2,463×`), 8-bit `1,602×–21,969×` (median `3,080×`; passing `1,602×–2,580×`)
@@ -116,7 +117,7 @@ Real encrypted execution across all 406 compiled circuits exposes four crisp sys
 | **NSL-KDD** | 94,479 | **60.0 s** | 58.9 – 61.8 s | **0.635 ms/row** |
 | **CIC-UNSW-NB15** | 268,749 | **169.4 s** | 166.1 – 174.1 s | **0.630 ms/row** |
 | **CSE-CIC-IDS-2018** | 1,200,000 | **753.0 s** | 740.6 – 774.2 s | **0.627 ms/row** |
-| **CIC-IDS-2017** | 1,200,000 | **762.0 s** | 753.2 – 776.6 s | **0.635 ms/row** |
+| **CIC-IDS-2017** | 1,200,000 | **759.8 s** *(50 circuits: 25 @ 5b, 25 @ 8b)* | 747.9 – 776.6 s | **0.633 ms/row** |
 
 Because Concrete ML passes the entire `train` matrix to `compile(X_train)` for bit-width bound tracing, compiling a 2-tree depth-2 forest on 1.2M rows takes nearly the exact same `~12.6 minutes` as compiling a 5-tree depth-5 forest. Subsampling the calibration inputset (separate from fitting) would cut compile time by 10×–50× in future engineering passes.
 
@@ -124,17 +125,18 @@ Because Concrete ML passes the entire `train` matrix to `compile(X_train)` for b
 
 ![TFHE Noise Fragility and 5-Bit vs 8-Bit Trade-Off](assets/03_fhe_noise_and_bitwidth.png)
 
-Comparing `fhe="simulate"` against `fhe="disable"` on the exact same test rows across all 406 compiled circuits yields one of the most actionable findings of this study:
+Comparing `fhe="simulate"` against `fhe="disable"` on the exact same test rows across all 431 compiled circuits yields one of the most actionable findings of this study:
 
 | Ensemble Size | 5-Bit Count | 5-Bit Mean ΔF1 | 5-Bit Worst ΔF1 | 8-Bit Count | 8-Bit Mean ΔF1 | 8-Bit Worst ΔF1 |
 |---|---:|---:|---:|---:|---:|---:|
-| **2 Trees** | 58 | **−0.0162** | −0.0512 | 41 | **−0.0362** | **−0.1200** |
-| **3 Trees** | 64 | **−0.0041** | −0.0210 | 47 | **−0.0107** | −0.0362 |
-| **4 Trees** | 64 | **−0.0011** | −0.0182 | 48 | **−0.0067** | −0.0321 |
-| **5 Trees** | 48 | **−0.0008** | −0.0204 | 33 | **−0.0035** | −0.0135 |
+| **2 Trees** | 58 | **−0.0162** | −0.0512 | 51 | **−0.0416** | **−0.1200** |
+| **3 Trees** | 64 | **−0.0041** | −0.0210 | 53 | **−0.0122** | −0.0378 |
+| **4 Trees** | 64 | **−0.0011** | −0.0182 | 54 | **−0.0065** | −0.0321 |
+| **5 Trees** | 48 | **−0.0008** | −0.0204 | 36 | **−0.0044** | −0.0238 |
 
-- **Why 2-tree ensembles collapse under FHE noise:** Every Concrete ML TFHE circuit compiles with a per-PBS error probability `p_error = 0.01`. In a `t = 2` forest, both trees contribute equally to the summed leaf logits with zero majority-vote margin; when a single tree experiences a PBS wraparound error, the prediction flips. On `CSE-CIC-IDS-2018`, `core+port` (`t=2, d=5, 8b`) loses **−0.1200 F1** (`21,910 / 400,000 = 5.48%` label disagreements); on `CIC-IDS-2017`, `core+segment+port` (`t=2, d=5, 5b`) loses **−0.0498 F1** (`2.94%` disagreements). Moving to `t = 3` or `t = 4` cuts mean simulation loss by **75%–93%** at 5-bit and **70%–81%** at 8-bit.
-- **The 5-bit vs. 8-bit paradox:** Across 169 paired `(feature_set, trees, depth)` shapes compiled at both 5 and 8 bits:
+- **Why 2-tree ensembles collapse under FHE noise:** Every Concrete ML TFHE circuit compiles with a per-PBS error probability `p_error = 0.01`. In a `t = 2` forest, both trees contribute equally to the summed leaf logits with zero majority-vote margin; when a single tree experiences a PBS wraparound error, the prediction flips. On `CSE-CIC-IDS-2018`, `core+port` (`t=2, d=5, 8b`) loses **−0.1200 F1** (`21,910 / 400,000 = 5.48%` label disagreements); on `CIC-IDS-2017`, `core+segment+port` (`t=2, d=5, 5b`) loses **−0.0498 F1** (`2.94%` disagreements). Moving to `t = 3` or `t = 4` cuts mean simulation loss by **75%–93%** at 5-bit and **71%–84%** at 8-bit.
+- **The 5-bit vs. 8-bit paradox:** Across 194 paired `(feature_set, trees, depth)` shapes compiled at both 5 and 8 bits:
+  - On **CIC-IDS-2017** (`25` pairs): 8-bit is **2.09× slower** (median) with **no accuracy payoff**. Clear F1 barely moves (`+0.0046` mean, up to `+0.0719` on `core+segment` t=5, d=5), but 8-bit simulation noise lowers FHE simulation F1 on almost every shape (median `8b − 5b = −0.0145`, mean `−0.0136`, worst `−0.0479`). All 25 miss the latency gate.
   - On **CIC-UNSW-NB15** (`72` pairs): 8-bit is **1.94× slower** (median) and achieves **LOWER FHE simulation F1** on nearly every shape (median `8b − 5b = −0.0038`, mean `−0.0047`, worst `−0.0178`) because 8-bit simulation noise (`−0.0099` mean) erases its tiny `+0.0017` clear quantization advantage!
   - On **CSE-CIC-IDS-2018** (`25` pairs): 8-bit improves clear F1 substantially (`+0.0682` mean, up to `+0.2077` when `port` is absent), but 8-bit simulation noise (`−0.0586` mean vs. `−0.0184` at 5-bit) claws back more than half of that gain (median `8b − 5b` sim F1 is actually **−0.0045**!) while pushing every model well above `0.70 s`.
   - On **NSL-KDD** (`72` pairs): 8-bit is the sole case where 8-bit improves passing FHE simulation F1 (`+0.0340` median gain across depth-2 shapes, pushing `core+srcport+login` t=4, d=2 to `0.7951` at `0.6922 s`), but at the cost of **2.5× higher benign FPR** (`9.1%` vs. `3.7%` at 5-bit).
@@ -194,7 +196,7 @@ Two deployment-critical insights emerge from Charts 6 and 7:
 | `core+window+port` | t=5, d=5 | 0.8757 | 0.8765 | 6.71% | 0.8706 | 0.8665 | 0.8615 | 0.8585 | 8 | 0.253 / 0.365 |
 | `core+segment+window+port` | t=5, d=5 | 0.8788 | 0.8794 | 6.51% | 0.8739 | 0.8724 | 0.8674 | **0.8853** | 5 | 0.000 / 0.000 |
 
-#### FHE Results (`fhe_runs/20261202_162747_641889`, Set 5, 5-Bit CPU — 8/25 PASS; Plaintext `20261204_000218`: 256/256)
+#### FHE Results — 5-Bit (`fhe_runs/20261202_162747_641889`, Set 5, 5-Bit CPU — 8/25 PASS; Plaintext `20261204_000218`: 256/256)
 
 All **8 passing models** (all `depth = 3`, `trees ∈ {3, 4}`, `5-bit`, all requiring `port`) plus top unconstrained & near-miss models:
 
@@ -214,7 +216,30 @@ All **8 passing models** (all `depth = 3`, `trees ∈ {3, 4}`, `5-bit`, all requ
 **Key Observations:**
 - Adding `window` alone (`core+window`, `core+segment+window`) actually degrades plaintext/8-bit performance (`0.6806` float, `0.6668` q8) because `Init_Win_bytes_forward` greedily traps shallow splits without `port`.
 - At `t=2, d=3` (`0.402 s` mean), clear F1 is `0.718–0.720`, **but 2-tree TFHE noise (`mean ΔF1 = −0.0249`) drags simulation F1 down to `0.692–0.695`**, failing the `0.70` gate. Adding a 3rd or 4th tree (`0.55–0.67 s`) cuts `ΔF1` to `−0.0082` (`t=3`) and `−0.0028` (`t=4`), pushing all 8 `port`-equipped models over the gate!
-- **8-bit feasibility confirmed via complete 256-model plaintext sweep:** `plaintext_runs/20261204_000218_268889` confirms that **0** depth-2 8-bit models reach `F1 ≥ 0.70` (best: `core+window+port` at `0.6625`), and depth-3 8-bit models peak at `0.7206` clear F1 while incurring the `~1.6×` 8-bit latency penalty—making an 8-bit CPU FHE pass unlikely.
+- **8-bit feasibility confirmed by the complete 8-bit set 5 FHE run (`fhe_runs/20261203_181407_445332`, `0/25` PASS):** the earlier 256-model plaintext sweep (`plaintext_runs/20261204_000218_268889`) had already shown `0` depth-2 8-bit models reaching `F1 ≥ 0.70` (best: `core+window+port` at `0.6625`) and depth-3 8-bit models peaking at `0.7206` clear F1. The real FHE run now confirms that no 8-bit circuit clears the latency gate (see the 8-bit table below).
+
+#### FHE Results — 8-Bit (`fhe_runs/20261203_181407_445332`, Set 5, 8-Bit CPU — 0/25 PASS)
+
+All 25 circuits fail the `0.70 s` latency gate. The table shows the depth-2/3/4 shapes next to their 5-bit twins (all depth-5 circuits take `2.55–9.94 s`, `1.96–2.19×` slower than 5-bit except one outlier at `3.31×`):
+
+| Feature Set | Shape | 8b Clear F1 | 8b Sim F1 | 8b ΔF1 | 8b Sim FPR | 8b Infer (s) | 5b Sim F1 | 5b Infer (s) | 5b Gate | Latency × |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| `core+seg+win+port` | t=2, d=3 | 0.7206 | 0.6840 | −0.0366 | 17.24% | **0.7875** | 0.6953 | 0.4029 | FAIL *(F1)* | 1.95× |
+| `core+seg+port` | t=2, d=3 | 0.7206 | 0.6744 | −0.0462 | 17.39% | 0.8324 | 0.6945 | 0.4015 | FAIL *(F1)* | 2.07× |
+| `core+win+port` | t=3, d=3 | 0.7195 | 0.6968 | −0.0226 | 18.03% | 0.9840 | 0.7087 | 0.5533 | PASS | 1.78× |
+| `core+seg+win+port` | t=3, d=3 | 0.7206 | 0.7058 | −0.0148 | 17.30% | 1.1385 | 0.7117 | 0.5523 | PASS | 2.06× |
+| `core+seg+port` | t=3, d=3 | 0.7206 | 0.6985 | −0.0220 | 17.86% | 1.1574 | 0.7121 | 0.5498 | PASS | 2.11× |
+| `core+port` | t=3, d=3 | 0.7187 | 0.6928 | −0.0259 | 18.41% | 1.1792 | 0.7093 | 0.5631 | PASS | 2.09× |
+| `core+seg+win+port` | t=4, d=3 | 0.7206 | **0.7139** | −0.0067 | 17.60% | 1.3868 | 0.7173 | 0.6565 | PASS | 2.11× |
+| `core+port` | t=4, d=3 | 0.7187 | 0.7065 | −0.0122 | 18.30% | 1.3998 | 0.7145 | 0.6626 | PASS | 2.11× |
+| `core+seg+port` | t=2, d=4 | 0.8330 | 0.7528 | −0.0802 | 9.11% | 1.4923 | 0.7951 | 0.7229 | FAIL *(lat)* | 2.06× |
+| `core+seg+win+port` | t=5, d=5 | 0.8739 | 0.8635 | −0.0104 | 6.65% | 9.9392 | 0.8821 | 3.0024 | FAIL *(lat)* | 3.31× |
+
+**Key Observations:**
+- **8-bit never passes on CIC-IDS-2017.** The fastest 8-bit circuit (`t=2, d=3`) takes `0.7875 s`, `12.5%` over the cap, and it also fails on simulation F1 (`0.684`). Every `t ≥ 3, d=3` circuit takes `0.98–1.41 s`, `1.8×–2.1×` slower than its 5-bit twin.
+- **8-bit buys no accuracy at depth 3.** Clear F1 is the same to the third decimal (`0.7187–0.7206` vs. `0.7177–0.7196`), while simulation F1 falls by `0.003–0.023` because the larger TFHE circuit is noisier at `p_error = 0.01`. Per-shape 8-bit ΔF1 (simulation minus clear) is `−0.037` to `−0.049` for `t=2, d=3` and `−0.007` to `−0.012` for `t=4, d=3`.
+- **The one real gain is clear F1 on a few non-passing shapes** (`core+segment` t=5, d=5: `0.8102` → `0.8821`; `core+segment` t=2, d=4: `0.7103` → `0.7491`). These are all depth ≥ 4, so they miss the latency gate regardless.
+- **Recommendation for `CIC-IDS-2017`:** stay at 5 bits. The 5-bit `t=3–4, d=3` circuits stay the only passing family (`8/25`).
 
 ---
 
@@ -351,20 +376,16 @@ All **4 passing models** plus top unconstrained 5-bit and 8-bit models:
 
 ### Engineering & Modeling Recommendations
 
-1. **Standardize on `5-bit` quantization and `trees ∈ {3, 4}` for CPU FHE Random Forests.** Avoid `t = 2` whenever latency permits (`t = 3` or `t = 4` suppresses TFHE simulation error by 4×–15× under `p_error = 0.01`). Avoid `8-bit` for `depth ≥ 3` on CPU: it costs `1.6×–1.9×` latency and frequently degrades encrypted simulation F1 via amplified PBS noise.
+1. **Standardize on `5-bit` quantization and `trees ∈ {3, 4}` for CPU FHE Random Forests.** Avoid `t = 2` whenever latency permits (`t = 3` or `t = 4` suppresses TFHE simulation error by 4×–15× under `p_error = 0.01`). Avoid `8-bit` for `depth ≥ 3` on CPU: it costs `1.6×–2.1×` latency and frequently degrades encrypted simulation F1 via amplified PBS noise.
 2. **Add an operational benign-FPR ceiling (e.g., `≤ 5%` or `≤ 10%`) alongside the `F1 ≥ 0.70` gate.** Passing `CIC-IDS-2017` models (`17.6%–18.1%` FPR) satisfy the current gate mathematically but would generate excessive false alarms in a 5G/O-RAN Near-RT RIC or xApp deployment.
 3. **Always report pure behavioral `core` beside fingerprint-assisted sets (`port`, `segment`, `window`).** On `CIC-IDS-2017` and `CSE-CIC-IDS-2018`, shallow FHE passing depends entirely on `Destination Port`; on `CIC-UNSW-NB15`, `Fwd Seg Size Min == 32` is a dataset-specific capture constant. Keeping `core` tracked explicitly preserves scientific honesty.
 4. **Decouple Concrete ML calibration set size from training set size.** Compile time is strictly linear at `~0.63 ms / training row` (`~12.6 min` per circuit on 1.2M rows). Passing a stratified `10k–50k`-row calibration sample to `model.compile(...)` (after fitting on all 1.2M rows) would shrink compilation from `~12.6 min` to `< 30 s` per circuit with negligible bound drift.
 
 ### Remaining Experiment Runs on the Dataset Machine
 
-All four datasets now have **complete screen, 5-bit FHE, and 100% plaintext timing coverage** (`912/912` clear models). Only two optional/follow-up items remain:
+All four datasets now have **complete screen, 5-bit FHE, 8-bit set 5 FHE, and 100% plaintext timing coverage** (`912/912` clear models); `CIC-IDS-2017` 8-bit set 5 was committed on 2026-12-05 (`0ccf494`) with `0/25` passing. Matched set 5 coverage is now `25` shapes at both 5 and 8 bits for `CIC-IDS-2017` and `CSE-CIC-IDS-2018`. `CSE-CIC-IDS-2018` also keeps `40` extra 5-bit shapes from the interrupted set 4 run; treat them as exploratory when comparing bit widths. One follow-up remains:
 
-1. **Optional `CIC-IDS-2017` 8-bit set 5** (for parity with CSE-CIC-IDS-2018 and NSL-KDD, though the completed 256-model plaintext sweep already shows `0` depth-2 8-bit models reaching `F1 ≥ 0.70` and depth-3 peaking at `0.7206` clear F1):
-   ```bash
-   cd cicids2017-models && python compile_screen_fhe.py --set 5 --bits 8 --device cpu
-   ```
-2. **Evaluate session-disjoint / capture-day generalization** for the passing `CIC-IDS-2017` and `CSE-CIC-IDS-2018` shallow Random Forests (mirroring the `NSL-KDD` holdout and legacy 30-minute block discipline in `STATUS.md`) before making deployment claims beyond optimistic row-split screening.
+1. **Evaluate session-disjoint / capture-day generalization** for the passing `CIC-IDS-2017` and `CSE-CIC-IDS-2018` shallow Random Forests (mirroring the `NSL-KDD` holdout and legacy 30-minute block discipline in `STATUS.md`) before making deployment claims beyond optimistic row-split screening.
 
 ---
 
@@ -381,3 +402,5 @@ All four datasets now have **complete screen, 5-bit FHE, and 100% plaintext timi
 | [`assets/07_nslkdd_generalization_and_fpr.png`](assets/07_nslkdd_generalization_and_fpr.png) | Optimistic row splits vs. NSL-KDD unseen-attack holdout (`Val F1` vs. `Test F1`) and operational benign FPR vs. FHE F1 across all 94 passing models |
 | [`assets/08_cicunswnb15_complete_grid.png`](assets/08_cicunswnb15_complete_grid.png) | Complete 72-shape 5-bit vs. 8-bit FHE sweep heatmap on `CIC-UNSW-NB15` (simulation F1, real latency, and gate pass boundary) |
 | [`assets/09_plaintext_vs_fhe_slowdown.png`](assets/09_plaintext_vs_fhe_slowdown.png) | Encrypted-over-plaintext inference slowdown vs. forest leaf capacity and per-dataset slowdown distributions across all 4 datasets (`912` timed clear models, `403` matched FHE circuits) |
+
+> **Figure freshness:** Charts `01`, `02`, `03`, and `09` (and the "`403` matched FHE circuits" in the last row) were generated before the `CIC-IDS-2017` 8-bit set 5 run and still show `406` compiled circuits and `169` 8-bit models. The tables and text above use the updated `431` / `194` / `428`-matched counts. Regenerate those four charts to match.

@@ -1,6 +1,6 @@
 # PPML-5G experiment status
 
-Updated: 2026-12-02
+Updated: 2026-12-06
 
 ## CIC-IDS-2017 feature-set screen, FHE compile, and plaintext timing
 
@@ -50,6 +50,32 @@ the same `--set 1..5` tiers and pass rule as `cicids2018-kdd-models/`:
 - Clear test attack F1 and FHE simulation attack F1 are `>= 0.70`.
 - Mean FHE inference latency (`server.run` alone, encrypt and decrypt recorded
   beside it) across `100` shared stratified test records is `<= 0.70` seconds.
+
+### CIC-IDS-2017 completed runs
+
+| Stage | Run | Scope | Result |
+|---|---|---|---|
+| Screen | `screen_runs/20261202_161629_643711/` | 128 shapes + 32 quantized fits | done |
+| FHE | `fhe_runs/20261202_162747_641889/` | Set 5, 5 bits, CPU, 25 circuits | 8 of 25 pass |
+| FHE | `fhe_runs/20261203_181407_445332/` | Set 5, 8 bits, CPU, 25 circuits | 0 of 25 pass |
+| Plaintext | `plaintext_runs/20261204_000218_268889/` | 128 shapes x {5, 8} bits | 256 of 256 |
+
+The 8-bit run (committed in `0ccf494`, whose message says `cicids2018` by
+mistake) uses the same 25 shapes as the 5-bit run. Every circuit fails the
+0.70-second gate. The fastest is `core+segment+window+port`, 2 trees, depth 3,
+at 0.788 s, and it also misses simulation F1 (0.684). The depth-3 circuits
+with 3 or 4 trees take 0.98 to 1.41 seconds (1.8 to 2.1 times their 5-bit
+twins). Clear F1 stays at 0.7187 to 0.7206, and simulation F1 drops 0.003 to
+0.023 against 5 bits. Depth-5 circuits take 2.55 to 9.94 seconds. 5 bits stays
+the only passing width for this dataset. No more CIC-IDS-2017 runs are pending;
+the 5-bit and 8-bit set 5 runs are now matched at 25 shapes each.
+
+Across all four datasets there are now 431 compiled circuits: 234 at 5 bits,
+194 at 8 bits, and 3 at 7 bits (CIC-UNSW-NB15 set 1). 94 pass (73 at 5 bits,
+21 at 8 bits, all 21 on NSL-KDD). CSE-CIC-IDS-2018 keeps 40 extra 5-bit shapes
+from the interrupted set 4 run, so only set 5 is matched across bit widths
+there. `REPORT.md` charts 01, 02, 03, and 09 predate this run and need
+regenerating.
 
 ## NSL-KDD (KDD99) feature-set screen, FHE compile, and plaintext timing
 
