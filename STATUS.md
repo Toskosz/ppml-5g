@@ -784,3 +784,25 @@ full load, `anomaly_experiment_runs/20261030_233818_174372`, read all
   sampled test.
 - Experiments are executed outside this workspace. The CIC-IDS-2018 CSV files
   are not stored in the repository.
+
+## Ciphertext payload size limits measurement
+
+`measure_ciphertext_sizes.py` (at the `ppml-5g/` root) measures exact serialized
+TFHE input and output ciphertext sizes (`len(client.quantize_encrypt_serialize(...))`
+and `len(server.run(...))`) across the 5-bit and 8-bit model limits:
+
+```bash
+python measure_ciphertext_sizes.py
+```
+
+- Automatically scans `*/fhe_runs/*/fhe/**/cpu/` for saved `client.zip` +
+  `server.zip` artifacts (created by `gpu_utils.save_fhe_model()` and kept on
+  disk on the benchmark host; absent here only because `*.zip` is gitignored).
+  In default `--mode limits`, measures the boundary circuits spanning min/max
+  feature counts (`4` vs. `7`), tree counts (`2` vs. `4`/`5`), and every
+  distinct 5-bit/8-bit TFHE parameter set across `PASS` and `FAIL` regimes
+  (pass `--mode all-saved` to sweep all saved circuits).
+- If no saved zips exist on disk (or `--compile-limits` is passed), falls back
+  to compiling the 8 exact NSL-KDD boundary circuits (`Train.txt` / `Test.txt`,
+  `p_error=0.01`, `device='cpu'`).
+- Writes `ciphertext_size_runs/<timestamp>/{report.txt,results.csv,run.log}`.
