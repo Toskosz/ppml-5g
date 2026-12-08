@@ -1,0 +1,95 @@
+PPML-5G — Serialized TFHE Ciphertext Size Limits Report
+Generated: 2026-12-06T20:15:14-03:00
+Mode: saved_zip (limits: 32 of 331 saved 5-bit/8-bit CPU circuits)
+Measured circuits: 32 succeeded, 0 failed
+
+======================================================================================================================
+1. PER-CIRCUIT MEASUREMENTS (EXACT BYTES & DECIMAL KB)
+======================================================================================================================
+Bits Gate  Feat  T  D EvalKey(MB)    InCT(B)  InCT(KB)   OutCT(B) OutCT(KB)  Tot(KB) B64Tot(KB)  Dataset / Role
+----------------------------------------------------------------------------------------------------------------------
+   5 FAIL     4  2  2       29.61       360       0.36    65,840      65.84    66.20      88.27  cicids2018-kdd-models/core [q5_FAIL_29.61MB_minFeat_minTrees]
+   5 FAIL     4  2  4       37.28       360       0.36    65,840      65.84    66.20      88.27  cicids2018-kdd-models/core [q5_FAIL_37.28MB_minFeat_minTrees]
+   5 FAIL     4  2  5       31.10       360       0.36    65,840      65.84    66.20      88.27  cicids2018-kdd-models/core [q5_FAIL_31.10MB_minFeat_minTrees]
+   5 FAIL     4  3  5       37.30       360       0.36    98,624      98.62    98.98     131.98  kdd99-models/core [q5_FAIL_37.30MB_minFeat_minTrees]
+   5 FAIL     4  3  5       46.47       360       0.36    74,048      74.05    74.41      99.21  cicids2017-models/core [q5_FAIL_46.47MB_minFeat_minTrees]
+   5 FAIL     4  5  3       29.61       360       0.36   164,192     164.19   164.55     219.40  cicids2018-kdd-models/core [q5_FAIL_29.61MB_minFeat_maxTrees]
+   5 FAIL     4  5  4       37.28       360       0.36   164,192     164.19   164.55     219.40  cicids2018-kdd-models/core [q5_FAIL_37.28MB_minFeat_maxTrees]
+   5 FAIL     4  5  5       31.10       360       0.36   164,192     164.19   164.55     219.40  cicids2018-kdd-models/core [q5_FAIL_31.10MB_minFeat_maxTrees]
+   5 FAIL     4  5  5       37.30       360       0.36   164,192     164.19   164.55     219.40  cicunswnb15-models/core [q5_FAIL_37.30MB_minFeat_maxTrees]
+   5 FAIL     6  2  5       36.60       408       0.41    65,840      65.84    66.25      88.33  cicids2018-kdd-models/core+segment+port [q5_FAIL_36.60MB_minFeat_minTrees]
+   5 FAIL     7  2  3       29.61       432       0.43    65,840      65.84    66.27      88.36  cicids2017-models/core+segment+window+port [q5_FAIL_29.61MB_maxFeat_minTrees]
+   5 FAIL     7  2  4       37.28       432       0.43    65,840      65.84    66.27      88.36  cicids2017-models/core+segment+window+port [q5_FAIL_37.28MB_maxFeat_minTrees]
+   5 FAIL     7  2  5       37.30       432       0.43    65,840      65.84    66.27      88.36  kdd99-models/core+host+srcport+login [q5_FAIL_37.30MB_maxFeat_minTrees]
+   5 FAIL     7  4  3       29.61       432       0.43   131,408     131.41   131.84     175.79  kdd99-models/core+host+srcport+login [q5_FAIL_29.61MB_maxFeat_maxTrees]
+   5 FAIL     7  4  5       46.47       432       0.43    98,640      98.64    99.07     132.10  cicids2018-kdd-models/core+segment+window+port [q5_FAIL_46.47MB_maxFeat_minTrees]
+   5 FAIL     7  5  5       37.30       432       0.43   164,192     164.19   164.62     219.50  cicids2017-models/core+segment+window+port [q5_FAIL_37.30MB_maxFeat_maxTrees]
+   5 PASS     4  2  2       29.61       360       0.36    65,840      65.84    66.20      88.27  kdd99-models/core [q5_PASS_29.61MB_minFeat_minTrees]
+   5 PASS     4  5  2       29.61       360       0.36   164,192     164.19   164.55     219.40  kdd99-models/core [q5_PASS_29.61MB_minFeat_maxTrees]
+   5 PASS     7  2  2       29.61       432       0.43    65,840      65.84    66.27      88.36  kdd99-models/core+host+srcport+login [q5_PASS_29.61MB_maxFeat_minTrees]
+   5 PASS     7  5  2       29.61       432       0.43   164,192     164.19   164.62     219.50  kdd99-models/core+host+srcport+login [q5_PASS_29.61MB_maxFeat_maxTrees]
+   8 FAIL     4  2  3       46.52       360       0.36    65,840      65.84    66.20      88.27  kdd99-models/core [q8_FAIL_46.52MB_minFeat_minTrees]
+   8 FAIL     4  2  4       54.82       360       0.36    65,840      65.84    66.20      88.27  cicids2018-kdd-models/core [q8_FAIL_54.82MB_minFeat_minTrees]
+   8 FAIL     4  5  2       46.52       360       0.36   164,192     164.19   164.55     219.40  kdd99-models/core [q8_FAIL_46.52MB_minFeat_maxTrees]
+   8 FAIL     4  5  5       54.82       360       0.36   164,192     164.19   164.55     219.40  cicunswnb15-models/core [q8_FAIL_54.82MB_minFeat_maxTrees]
+   8 FAIL     7  2  3       46.52       432       0.43    65,840      65.84    66.27      88.36  cicids2017-models/core+segment+window+port [q8_FAIL_46.52MB_maxFeat_minTrees]
+   8 FAIL     7  2  4       54.82       432       0.43    65,840      65.84    66.27      88.36  cicids2017-models/core+segment+window+port [q8_FAIL_54.82MB_maxFeat_minTrees]
+   8 FAIL     7  5  2       46.52       432       0.43   164,192     164.19   164.62     219.50  kdd99-models/core+host+srcport+login [q8_FAIL_46.52MB_maxFeat_maxTrees]
+   8 FAIL     7  5  5       54.82       432       0.43   164,192     164.19   164.62     219.50  cicids2017-models/core+segment+window+port [q8_FAIL_54.82MB_maxFeat_maxTrees]
+   8 PASS     4  2  2       46.52       360       0.36    65,840      65.84    66.20      88.27  kdd99-models/core [q8_PASS_46.52MB_minFeat_minTrees]
+   8 PASS     4  3  2       46.52       360       0.36    98,624      98.62    98.98     131.98  kdd99-models/core [q8_PASS_46.52MB_minFeat_maxTrees]
+   8 PASS     7  2  2       46.52       432       0.43    65,840      65.84    66.27      88.36  kdd99-models/core+host+srcport+login [q8_PASS_46.52MB_maxFeat_minTrees]
+   8 PASS     7  4  2       46.52       432       0.43   131,408     131.41   131.84     175.79  kdd99-models/core+host+srcport+login [q8_PASS_46.52MB_maxFeat_maxTrees]
+(* indicates min != max across tested samples; inspect results.csv for exact min/max)
+
+======================================================================================================================
+2. LIMIT SUMMARIES (MIN .. MAX)
+======================================================================================================================
+  PASS 5-bit (n=4):
+    Eval key        : 29,606,808 .. 29,606,808 B  (29.61 .. 29.61 MB)
+    Input CT        : 360 .. 432 B  (0.36 .. 0.43 KB | 0.35 .. 0.42 KiB)
+    Output CT       : 65,840 .. 164,192 B  (65.84 .. 164.19 KB | 64.30 .. 160.34 KiB)
+    Total CT (in+out): 66,200 .. 164,624 B  (66.20 .. 164.62 KB | 64.65 .. 160.77 KiB)
+    Base64 CT (in+out): 88,268 .. 219,500 B  (88.27 .. 219.50 KB)
+  PASS 8-bit (n=4):
+    Eval key        : 46,521,240 .. 46,521,240 B  (46.52 .. 46.52 MB)
+    Input CT        : 360 .. 432 B  (0.36 .. 0.43 KB | 0.35 .. 0.42 KiB)
+    Output CT       : 65,840 .. 131,408 B  (65.84 .. 131.41 KB | 64.30 .. 128.33 KiB)
+    Total CT (in+out): 66,200 .. 131,840 B  (66.20 .. 131.84 KB | 64.65 .. 128.75 KiB)
+    Base64 CT (in+out): 88,268 .. 175,788 B  (88.27 .. 175.79 KB)
+  PASS combined (5-bit & 8-bit) (n=8):
+    Eval key        : 29,606,808 .. 46,521,240 B  (29.61 .. 46.52 MB)
+    Input CT        : 360 .. 432 B  (0.36 .. 0.43 KB | 0.35 .. 0.42 KiB)
+    Output CT       : 65,840 .. 164,192 B  (65.84 .. 164.19 KB | 64.30 .. 160.34 KiB)
+    Total CT (in+out): 66,200 .. 164,624 B  (66.20 .. 164.62 KB | 64.65 .. 160.77 KiB)
+    Base64 CT (in+out): 88,268 .. 219,500 B  (88.27 .. 219.50 KB)
+  All measured 5-bit (incl. depth-5) (n=20):
+    Eval key        : 29,606,808 .. 46,465,944 B  (29.61 .. 46.47 MB)
+    Input CT        : 360 .. 432 B  (0.36 .. 0.43 KB | 0.35 .. 0.42 KiB)
+    Output CT       : 65,840 .. 164,192 B  (65.84 .. 164.19 KB | 64.30 .. 160.34 KiB)
+    Total CT (in+out): 66,200 .. 164,624 B  (66.20 .. 164.62 KB | 64.65 .. 160.77 KiB)
+    Base64 CT (in+out): 88,268 .. 219,500 B  (88.27 .. 219.50 KB)
+  All measured 8-bit (incl. depth-5) (n=12):
+    Eval key        : 46,521,240 .. 54,817,688 B  (46.52 .. 54.82 MB)
+    Input CT        : 360 .. 432 B  (0.36 .. 0.43 KB | 0.35 .. 0.42 KiB)
+    Output CT       : 65,840 .. 164,192 B  (65.84 .. 164.19 KB | 64.30 .. 160.34 KiB)
+    Total CT (in+out): 66,200 .. 164,624 B  (66.20 .. 164.62 KB | 64.65 .. 160.77 KiB)
+    Base64 CT (in+out): 88,268 .. 219,500 B  (88.27 .. 219.50 KB)
+  All measured combined (n=32):
+    Eval key        : 29,606,808 .. 54,817,688 B  (29.61 .. 54.82 MB)
+    Input CT        : 360 .. 432 B  (0.36 .. 0.43 KB | 0.35 .. 0.42 KiB)
+    Output CT       : 65,840 .. 164,192 B  (65.84 .. 164.19 KB | 64.30 .. 160.34 KiB)
+    Total CT (in+out): 66,200 .. 164,624 B  (66.20 .. 164.62 KB | 64.65 .. 160.77 KiB)
+    Base64 CT (in+out): 88,268 .. 219,500 B  (88.27 .. 219.50 KB)
+
+======================================================================================================================
+3. DERIVED TRANSPORT / SDL BANDWIDTH (USING PASSING CIPHERTEXT LIMITS)
+======================================================================================================================
+  Paper single-instance CPU throughput range: 1.43 .. 3.61 flows/s
+  Input CT only (A1-EI -> SDL), raw binary:
+    @ 1.43 flows/s: 0.51 .. 0.62 KB/s  (0.004 .. 0.005 Mbps)
+    @ 3.61 flows/s: 1.30 .. 1.56 KB/s  (0.010 .. 0.012 Mbps)
+    @ 1,000 flows/s (horizontal UPF scale): 0.36 .. 0.43 MB/s  (2.9 .. 3.5 Mbps)
+    @ 1,000 flows/s (base64 over REST/JSON): 0.48 .. 0.58 MB/s  (3.8 .. 4.6 Mbps)
+  Total SDL write+read payload (input CT + output CT per flow), raw binary:
+    @ 1.43 .. 3.61 flows/s: 94.67 .. 594.29 KB/s  (0.757 .. 4.754 Mbps)

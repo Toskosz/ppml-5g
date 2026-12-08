@@ -1,0 +1,69 @@
+[2026-12-06T20:08:32-03:00] RAM cap already 20.0 GiB (/sys/fs/cgroup/user.slice/user-1004.slice/user@1004.service/app.slice/run-r66cabebbccc74b03bfcee61c682af51c.scope).
+[2026-12-06T20:08:32-03:00] New ciphertext-size run directory: /home/thiago.tokarski/ppml-5g/ciphertext_size_runs/20261206_200832_574748
+[2026-12-06T20:08:32-03:00] Discovered 331 saved 5-bit/8-bit CPU circuits (with client.zip + server.zip).
+[2026-12-06T20:08:32-03:00] Running saved_zip (limits: 32 of 331 saved 5-bit/8-bit CPU circuits)
+[2026-12-06T20:08:32-03:00] Measuring saved circuit [1/32] cicids2018-kdd-models core t=2 d=2 q5 gate=FAIL (q5_FAIL_29.61MB_minFeat_minTrees)
+[2026-12-06T20:08:41-03:00]   eval_key=29,606,808 B (29.61 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.36 ms, inf=432.4 ms, dec=1.42 ms
+[2026-12-06T20:08:41-03:00] Measuring saved circuit [2/32] cicids2018-kdd-models core t=5 d=3 q5 gate=FAIL (q5_FAIL_29.61MB_minFeat_maxTrees)
+[2026-12-06T20:08:50-03:00]   eval_key=29,606,808 B (29.61 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.35 ms, inf=1115.2 ms, dec=1.57 ms
+[2026-12-06T20:08:50-03:00] Measuring saved circuit [3/32] cicids2017-models core+segment+window+port t=2 d=3 q5 gate=FAIL (q5_FAIL_29.61MB_maxFeat_minTrees)
+[2026-12-06T20:08:56-03:00]   eval_key=29,606,808 B (29.61 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.74 ms, inf=591.5 ms, dec=1.53 ms
+[2026-12-06T20:08:56-03:00] Measuring saved circuit [4/32] kdd99-models core+host+srcport+login t=4 d=3 q5 gate=FAIL (q5_FAIL_29.61MB_maxFeat_maxTrees)
+[2026-12-06T20:09:03-03:00]   eval_key=29,606,808 B (29.61 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=131,408..131,408 B (131.41 KB, 128.33 KiB) | enc=3.73 ms, inf=921.1 ms, dec=1.55 ms
+[2026-12-06T20:09:04-03:00] Measuring saved circuit [5/32] cicids2018-kdd-models core t=2 d=5 q5 gate=FAIL (q5_FAIL_31.10MB_minFeat_minTrees)
+[2026-12-06T20:09:15-03:00]   eval_key=31,097,752 B (31.10 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=4.99 ms, inf=1611.8 ms, dec=1.79 ms
+[2026-12-06T20:09:15-03:00] Measuring saved circuit [6/32] cicids2018-kdd-models core t=5 d=5 q5 gate=FAIL (q5_FAIL_31.10MB_minFeat_maxTrees)
+[2026-12-06T20:09:38-03:00]   eval_key=31,097,752 B (31.10 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.35 ms, inf=3795.9 ms, dec=1.54 ms
+[2026-12-06T20:09:38-03:00] Measuring saved circuit [7/32] cicids2018-kdd-models core+segment+port t=2 d=5 q5 gate=FAIL (q5_FAIL_36.60MB_minFeat_minTrees)
+[2026-12-06T20:09:50-03:00]   eval_key=36,602,776 B (36.60 MB) | input_ct=408..408 B (0.41 KB, 0.40 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.60 ms, inf=1612.2 ms, dec=1.43 ms
+[2026-12-06T20:09:50-03:00] Measuring saved circuit [8/32] cicids2018-kdd-models core t=2 d=4 q5 gate=FAIL (q5_FAIL_37.28MB_minFeat_minTrees)
+[2026-12-06T20:09:58-03:00]   eval_key=37,278,616 B (37.28 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.42 ms, inf=1051.2 ms, dec=1.44 ms
+[2026-12-06T20:09:59-03:00] Measuring saved circuit [9/32] cicids2018-kdd-models core t=5 d=4 q5 gate=FAIL (q5_FAIL_37.28MB_minFeat_maxTrees)
+[2026-12-06T20:10:13-03:00]   eval_key=37,278,616 B (37.28 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.35 ms, inf=2245.9 ms, dec=1.71 ms
+[2026-12-06T20:10:13-03:00] Measuring saved circuit [10/32] cicids2017-models core+segment+window+port t=2 d=4 q5 gate=FAIL (q5_FAIL_37.28MB_maxFeat_minTrees)
+[2026-12-06T20:10:22-03:00]   eval_key=37,278,616 B (37.28 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.70 ms, inf=1072.8 ms, dec=1.37 ms
+[2026-12-06T20:10:22-03:00] Measuring saved circuit [11/32] kdd99-models core t=3 d=5 q5 gate=FAIL (q5_FAIL_37.30MB_minFeat_minTrees)
+[2026-12-06T20:10:39-03:00]   eval_key=37,299,096 B (37.30 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=98,624..98,624 B (98.62 KB, 96.31 KiB) | enc=3.36 ms, inf=2681.6 ms, dec=1.52 ms
+[2026-12-06T20:10:39-03:00] Measuring saved circuit [12/32] cicunswnb15-models core t=5 d=5 q5 gate=FAIL (q5_FAIL_37.30MB_minFeat_maxTrees)
+[2026-12-06T20:10:59-03:00]   eval_key=37,299,096 B (37.30 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.35 ms, inf=3259.2 ms, dec=1.58 ms
+[2026-12-06T20:10:59-03:00] Measuring saved circuit [13/32] kdd99-models core+host+srcport+login t=2 d=5 q5 gate=FAIL (q5_FAIL_37.30MB_maxFeat_minTrees)
+[2026-12-06T20:11:11-03:00]   eval_key=37,299,096 B (37.30 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=4.07 ms, inf=1710.6 ms, dec=1.52 ms
+[2026-12-06T20:11:11-03:00] Measuring saved circuit [14/32] cicids2017-models core+segment+window+port t=5 d=5 q5 gate=FAIL (q5_FAIL_37.30MB_maxFeat_maxTrees)
+[2026-12-06T20:11:34-03:00]   eval_key=37,299,096 B (37.30 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.70 ms, inf=3884.2 ms, dec=1.64 ms
+[2026-12-06T20:11:35-03:00] Measuring saved circuit [15/32] cicids2017-models core t=3 d=5 q5 gate=FAIL (q5_FAIL_46.47MB_minFeat_minTrees)
+[2026-12-06T20:11:51-03:00]   eval_key=46,465,944 B (46.47 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=74,048..74,048 B (74.05 KB, 72.31 KiB) | enc=3.43 ms, inf=2626.6 ms, dec=1.42 ms
+[2026-12-06T20:11:51-03:00] Measuring saved circuit [16/32] cicids2018-kdd-models core+segment+window+port t=4 d=5 q5 gate=FAIL (q5_FAIL_46.47MB_maxFeat_minTrees)
+[2026-12-06T20:12:11-03:00]   eval_key=46,465,944 B (46.47 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=98,640..98,640 B (98.64 KB, 96.33 KiB) | enc=3.68 ms, inf=3275.9 ms, dec=1.44 ms
+[2026-12-06T20:12:12-03:00] Measuring saved circuit [17/32] kdd99-models core t=2 d=2 q5 gate=PASS (q5_PASS_29.61MB_minFeat_minTrees)
+[2026-12-06T20:12:17-03:00]   eval_key=29,606,808 B (29.61 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.28 ms, inf=391.4 ms, dec=1.36 ms
+[2026-12-06T20:12:17-03:00] Measuring saved circuit [18/32] kdd99-models core t=5 d=2 q5 gate=PASS (q5_PASS_29.61MB_minFeat_maxTrees)
+[2026-12-06T20:12:23-03:00]   eval_key=29,606,808 B (29.61 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.30 ms, inf=619.0 ms, dec=1.57 ms
+[2026-12-06T20:12:24-03:00] Measuring saved circuit [19/32] kdd99-models core+host+srcport+login t=2 d=2 q5 gate=PASS (q5_PASS_29.61MB_maxFeat_minTrees)
+[2026-12-06T20:12:29-03:00]   eval_key=29,606,808 B (29.61 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.64 ms, inf=392.7 ms, dec=1.42 ms
+[2026-12-06T20:12:29-03:00] Measuring saved circuit [20/32] kdd99-models core+host+srcport+login t=5 d=2 q5 gate=PASS (q5_PASS_29.61MB_maxFeat_maxTrees)
+[2026-12-06T20:12:35-03:00]   eval_key=29,606,808 B (29.61 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.64 ms, inf=618.4 ms, dec=1.55 ms
+[2026-12-06T20:12:35-03:00] Measuring saved circuit [21/32] kdd99-models core t=2 d=3 q8 gate=FAIL (q8_FAIL_46.52MB_minFeat_minTrees)
+[2026-12-06T20:12:44-03:00]   eval_key=46,521,240 B (46.52 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.44 ms, inf=950.4 ms, dec=1.36 ms
+[2026-12-06T20:12:44-03:00] Measuring saved circuit [22/32] kdd99-models core t=5 d=2 q8 gate=FAIL (q8_FAIL_46.52MB_minFeat_maxTrees)
+[2026-12-06T20:12:53-03:00]   eval_key=46,521,240 B (46.52 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.43 ms, inf=985.1 ms, dec=1.55 ms
+[2026-12-06T20:12:53-03:00] Measuring saved circuit [23/32] cicids2017-models core+segment+window+port t=2 d=3 q8 gate=FAIL (q8_FAIL_46.52MB_maxFeat_minTrees)
+[2026-12-06T20:13:01-03:00]   eval_key=46,521,240 B (46.52 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.86 ms, inf=938.8 ms, dec=1.34 ms
+[2026-12-06T20:13:01-03:00] Measuring saved circuit [24/32] kdd99-models core+host+srcport+login t=5 d=2 q8 gate=FAIL (q8_FAIL_46.52MB_maxFeat_maxTrees)
+[2026-12-06T20:13:10-03:00]   eval_key=46,521,240 B (46.52 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.91 ms, inf=984.8 ms, dec=1.56 ms
+[2026-12-06T20:13:10-03:00] Measuring saved circuit [25/32] cicids2018-kdd-models core t=2 d=4 q8 gate=FAIL (q8_FAIL_54.82MB_minFeat_minTrees)
+[2026-12-06T20:13:23-03:00]   eval_key=54,817,688 B (54.82 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.43 ms, inf=1735.4 ms, dec=1.37 ms
+[2026-12-06T20:13:23-03:00] Measuring saved circuit [26/32] cicunswnb15-models core t=5 d=5 q8 gate=FAIL (q8_FAIL_54.82MB_minFeat_maxTrees)
+[2026-12-06T20:13:55-03:00]   eval_key=54,817,688 B (54.82 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.40 ms, inf=5556.9 ms, dec=1.57 ms
+[2026-12-06T20:13:55-03:00] Measuring saved circuit [27/32] cicids2017-models core+segment+window+port t=2 d=4 q8 gate=FAIL (q8_FAIL_54.82MB_maxFeat_minTrees)
+[2026-12-06T20:14:08-03:00]   eval_key=54,817,688 B (54.82 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.86 ms, inf=1754.0 ms, dec=1.37 ms
+[2026-12-06T20:14:08-03:00] Measuring saved circuit [28/32] cicids2017-models core+segment+window+port t=5 d=5 q8 gate=FAIL (q8_FAIL_54.82MB_maxFeat_maxTrees)
+[2026-12-06T20:14:45-03:00]   eval_key=54,817,688 B (54.82 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=164,192..164,192 B (164.19 KB, 160.34 KiB) | enc=3.92 ms, inf=6538.9 ms, dec=1.50 ms
+[2026-12-06T20:14:45-03:00] Measuring saved circuit [29/32] kdd99-models core t=2 d=2 q8 gate=PASS (q8_PASS_46.52MB_minFeat_minTrees)
+[2026-12-06T20:14:52-03:00]   eval_key=46,521,240 B (46.52 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.41 ms, inf=583.0 ms, dec=1.39 ms
+[2026-12-06T20:14:52-03:00] Measuring saved circuit [30/32] kdd99-models core t=3 d=2 q8 gate=PASS (q8_PASS_46.52MB_minFeat_maxTrees)
+[2026-12-06T20:14:59-03:00]   eval_key=46,521,240 B (46.52 MB) | input_ct=360..360 B (0.36 KB, 0.35 KiB) | output_ct=98,624..98,624 B (98.62 KB, 96.31 KiB) | enc=3.41 ms, inf=754.8 ms, dec=1.47 ms
+[2026-12-06T20:15:00-03:00] Measuring saved circuit [31/32] kdd99-models core+host+srcport+login t=2 d=2 q8 gate=PASS (q8_PASS_46.52MB_maxFeat_minTrees)
+[2026-12-06T20:15:06-03:00]   eval_key=46,521,240 B (46.52 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=65,840..65,840 B (65.84 KB, 64.30 KiB) | enc=3.88 ms, inf=592.2 ms, dec=1.35 ms
+[2026-12-06T20:15:06-03:00] Measuring saved circuit [32/32] kdd99-models core+host+srcport+login t=4 d=2 q8 gate=PASS (q8_PASS_46.52MB_maxFeat_maxTrees)
+[2026-12-06T20:15:14-03:00]   eval_key=46,521,240 B (46.52 MB) | input_ct=432..432 B (0.43 KB, 0.42 KiB) | output_ct=131,408..131,408 B (131.41 KB, 128.33 KiB) | enc=3.91 ms, inf=822.4 ms, dec=1.51 ms
+[2026-12-06T20:15:14-03:00] Wrote /home/thiago.tokarski/ppml-5g/ciphertext_size_runs/20261206_200832_574748/results.csv and /home/thiago.tokarski/ppml-5g/ciphertext_size_runs/20261206_200832_574748/report.txt
