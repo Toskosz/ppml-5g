@@ -236,6 +236,30 @@ Pass rule (matches `cicunswnb15-models/compile_screen_fhe.py`):
 - Mean FHE inference latency (`server.run` alone, encrypt and decrypt recorded
   beside it) across `100` shared stratified test records is `<= 0.70` seconds.
 
+### CSE-CIC-IDS-2018 class-weight and threshold ablation (pending)
+
+`cicids2018-kdd-models/class_weight_ablation.py` runs all needed CSE-CIC-IDS-2018
+class-weight, threshold, and FHE confirmation experiments in one command:
+
+```bash
+cd cicids2018-kdd-models
+python class_weight_ablation.py
+```
+
+By default this sweeps all `9` weightings (`balanced`, `none`, `attack:0.5`,
+`attack:0.25`, `attack:1.25`, `attack:1.5`, `attack:1.75`, `attack:2`,
+`attack:3`) across all `8` feature sets and all CPU-viable shapes (`depth=2`
+with `trees` `2..5` and `depth=3` with `trees` `2..3` at `5` bits; `48` shapes,
+`432` fits), evaluates both `argmax` and validation-chosen thresholds, and
+automatically compiles, TFHE-simulates (`50,000` stratified test rows), and
+times `100` real CPU FHE records for the top eligible (`F1 >= 0.70`, `FPR <= 5%`)
+circuit per distinct weighting (skipping exact clear argmax duplicates).
+Pass `--grid passing` to restrict to the `4` paper passing circuits
+(`core+port`, `core+segment+port` at `(2,3,5)` and `(3,3,5)`), `--sim-rows 0`
+for full `400k`-row simulation, `--fhe-top 0` for clear mode only, or
+`--resume class_weight_runs/<timestamp>` to resume a stopped run. Nothing here
+has been run yet.
+
 ## CIC-UNSW-NB15 feature-set screen
 
 Completed run: `cicunswnb15-models/screen_runs/20261120_125444_465319/`.
