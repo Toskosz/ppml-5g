@@ -1,0 +1,105 @@
+[2026-12-09T23:43:27-03:00] Streaming CSV 1/8: Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+[2026-12-09T23:43:28-03:00] Streaming CSV 2/8: Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+[2026-12-09T23:43:29-03:00] Streaming CSV 3/8: Friday-WorkingHours-Morning.pcap_ISCX.csv
+[2026-12-09T23:43:29-03:00] Streaming CSV 4/8: Monday-WorkingHours.pcap_ISCX.csv
+[2026-12-09T23:43:31-03:00] Streaming CSV 5/8: Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+[2026-12-09T23:43:32-03:00] Streaming CSV 6/8: Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+[2026-12-09T23:43:32-03:00] Streaming CSV 7/8: Tuesday-WorkingHours.pcap_ISCX.csv
+[2026-12-09T23:43:34-03:00] Streaming CSV 8/8: Wednesday-workingHours.pcap_ISCX.csv
+[2026-12-09T23:43:37-03:00] Streamed 2,830,743 raw rows (blank/header skipped=0, invalid numeric=3,034) -> 2,827,709 clean rows; stratified sample=2,000,000 (seed=0).
+[2026-12-09T23:43:37-03:00] train/validation/test=1200000/400000/400000; benign share of train=0.8032; balanced attack:benign weight ratio=4.081.
+[2026-12-09T23:43:38-03:00] grid=passing: 4 shapes x 2 weightings = 8 fits (0 already done).
+[2026-12-09T23:43:38-03:00] [1/8] none core+segment+port/trees3_depth3/q5: fitting...
+[2026-12-09T23:43:43-03:00]   argmax    thr=0.500000 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:43:43-03:00]   threshold thr=0.516081 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:43:43-03:00] [2/8] attack:0.5 core+segment+port/trees3_depth3/q5: fitting...
+[2026-12-09T23:43:45-03:00]   argmax    thr=0.500000 test F1=0.7302 FPR=0.0044
+[2026-12-09T23:43:45-03:00]   threshold thr=0.354822 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:43:45-03:00] [3/8] none core+segment+port/trees4_depth3/q5: fitting...
+[2026-12-09T23:43:49-03:00]   argmax    thr=0.500000 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:43:49-03:00]   threshold thr=0.516081 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:43:49-03:00] [4/8] attack:0.5 core+segment+port/trees4_depth3/q5: fitting...
+[2026-12-09T23:43:53-03:00]   argmax    thr=0.500000 test F1=0.7302 FPR=0.0044
+[2026-12-09T23:43:53-03:00]   threshold thr=0.354822 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:43:53-03:00] [5/8] none core+segment+window+port/trees3_depth3/q5: fitting...
+[2026-12-09T23:43:57-03:00]   argmax    thr=0.500000 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:43:57-03:00]   threshold thr=0.516081 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:43:57-03:00] [6/8] attack:0.5 core+segment+window+port/trees3_depth3/q5: fitting...
+[2026-12-09T23:44:00-03:00]   argmax    thr=0.500000 test F1=0.7302 FPR=0.0044
+[2026-12-09T23:44:00-03:00]   threshold thr=0.354822 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:44:00-03:00] [7/8] none core+segment+window+port/trees4_depth3/q5: fitting...
+[2026-12-09T23:44:03-03:00]   argmax    thr=0.500000 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:44:03-03:00]   threshold thr=0.516129 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:44:03-03:00] [8/8] attack:0.5 core+segment+window+port/trees4_depth3/q5: fitting...
+[2026-12-09T23:44:06-03:00]   argmax    thr=0.500000 test F1=0.7302 FPR=0.0044
+[2026-12-09T23:44:06-03:00]   threshold thr=0.354839 test F1=0.7346 FPR=0.0075
+[2026-12-09T23:44:06-03:00] FHE stage: 2 candidate circuits (top 1 per weighting).
+[2026-12-09T23:44:07-03:00] [1/2] none core+segment+port/trees3_depth3/q5: refitting for compilation...
+[2026-12-09T23:44:09-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-09T23:44:09-03:00] FHE device: cpu (requested)
+[2026-12-09T23:44:09-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-09T23:56:41-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-09T23:56:41-03:00] none core+segment+port/trees3_depth3/q5: compiled in 752.1s on device=cpu.
+[2026-12-09T23:57:11-03:00] none core+segment+port/trees3_depth3/q5: simulated 8,192/50,000
+[2026-12-09T23:57:26-03:00] none core+segment+port/trees3_depth3/q5: simulated 12,288/50,000
+[2026-12-09T23:57:41-03:00] none core+segment+port/trees3_depth3/q5: simulated 16,384/50,000
+[2026-12-09T23:57:55-03:00] none core+segment+port/trees3_depth3/q5: simulated 20,480/50,000
+[2026-12-09T23:58:25-03:00] none core+segment+port/trees3_depth3/q5: simulated 28,672/50,000
+[2026-12-09T23:58:40-03:00] none core+segment+port/trees3_depth3/q5: simulated 32,768/50,000
+[2026-12-09T23:58:54-03:00] none core+segment+port/trees3_depth3/q5: simulated 36,864/50,000
+[2026-12-09T23:59:10-03:00] none core+segment+port/trees3_depth3/q5: simulated 40,960/50,000
+[2026-12-09T23:59:24-03:00] none core+segment+port/trees3_depth3/q5: simulated 45,056/50,000
+[2026-12-09T23:59:42-03:00] none core+segment+port/trees3_depth3/q5: simulated 50,000/50,000
+[2026-12-09T23:59:42-03:00] none core+segment+port/trees3_depth3/q5: sim argmax F1=0.7289 FPR=0.0133, thr=0.516 F1=0.7289 FPR=0.0133
+[2026-12-09T23:59:42-03:00] Loading FHE client/server from 'class_weight_runs/20261209_234326_754551/fhe/none_core+segment+port_trees3_depth3_q5/cpu' for latency measurement...
+[2026-12-09T23:59:42-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-09T23:59:44-03:00] Generating evaluation keys...
+[2026-12-09T23:59:45-03:00] Evaluation keys ready in 1.510s (29,606,808 bytes).
+[2026-12-09T23:59:45-03:00] Evaluation keys deserialized once in 0.034s.
+[2026-12-09T23:59:45-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-09T23:59:52-03:00]   10/100 — avg encrypt=0.003726s, avg infer=0.653824s, avg decrypt=0.001475s
+[2026-12-09T23:59:58-03:00]   20/100 — avg encrypt=0.003618s, avg infer=0.621049s, avg decrypt=0.001472s
+[2026-12-10T00:00:04-03:00]   30/100 — avg encrypt=0.003601s, avg infer=0.609322s, avg decrypt=0.001467s
+[2026-12-10T00:00:10-03:00]   40/100 — avg encrypt=0.003592s, avg infer=0.603339s, avg decrypt=0.001461s
+[2026-12-10T00:00:15-03:00]   50/100 — avg encrypt=0.003574s, avg infer=0.600414s, avg decrypt=0.001459s
+[2026-12-10T00:00:21-03:00]   60/100 — avg encrypt=0.003565s, avg infer=0.597904s, avg decrypt=0.001457s
+[2026-12-10T00:00:27-03:00]   70/100 — avg encrypt=0.003557s, avg infer=0.596259s, avg decrypt=0.001457s
+[2026-12-10T00:00:33-03:00]   80/100 — avg encrypt=0.003555s, avg infer=0.594674s, avg decrypt=0.001458s
+[2026-12-10T00:00:39-03:00]   90/100 — avg encrypt=0.003557s, avg infer=0.593472s, avg decrypt=0.001460s
+[2026-12-10T00:00:45-03:00]   100/100 — avg encrypt=0.003552s, avg infer=0.592355s, avg decrypt=0.001458s
+[2026-12-10T00:00:45-03:00] none core+segment+port/trees3_depth3/q5: mean inference=0.592355s on 100 records.
+[2026-12-10T00:00:45-03:00] [2/2] attack:0.5 core+segment+port/trees3_depth3/q5: refitting for compilation...
+[2026-12-10T00:00:47-03:00] GPU status — available=True, enabled(runtime)=True
+[2026-12-10T00:00:47-03:00] FHE device: cpu (requested)
+[2026-12-10T00:00:47-03:00] Compiling FHE circuit with device='cpu'...
+[2026-12-10T00:13:18-03:00] FHE compilation succeeded on device='cpu'.
+[2026-12-10T00:13:18-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: compiled in 751.5s on device=cpu.
+[2026-12-10T00:13:48-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 8,192/50,000
+[2026-12-10T00:14:03-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 12,288/50,000
+[2026-12-10T00:14:17-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 16,384/50,000
+[2026-12-10T00:14:32-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 20,480/50,000
+[2026-12-10T00:15:01-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 28,672/50,000
+[2026-12-10T00:15:15-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 32,768/50,000
+[2026-12-10T00:15:30-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 36,864/50,000
+[2026-12-10T00:15:44-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 40,960/50,000
+[2026-12-10T00:15:59-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 45,056/50,000
+[2026-12-10T00:16:16-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: simulated 50,000/50,000
+[2026-12-10T00:16:16-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: sim argmax F1=0.7285 FPR=0.0058, thr=0.355 F1=0.7178 FPR=0.0318
+[2026-12-10T00:16:17-03:00] Loading FHE client/server from 'class_weight_runs/20261209_234326_754551/fhe/attack0.5_core+segment+port_trees3_depth3_q5/cpu' for latency measurement...
+[2026-12-10T00:16:17-03:00] Model compiled for device='cpu' (from fhe_device.txt).
+[2026-12-10T00:16:18-03:00] Generating evaluation keys...
+[2026-12-10T00:16:20-03:00] Evaluation keys ready in 1.514s (29,606,808 bytes).
+[2026-12-10T00:16:20-03:00] Evaluation keys deserialized once in 0.039s.
+[2026-12-10T00:16:20-03:00] Measuring encrypt / inference / decrypt on 100 records...
+[2026-12-10T00:16:26-03:00]   10/100 — avg encrypt=0.003509s, avg infer=0.631863s, avg decrypt=0.001482s
+[2026-12-10T00:16:32-03:00]   20/100 — avg encrypt=0.003512s, avg infer=0.605812s, avg decrypt=0.001486s
+[2026-12-10T00:16:38-03:00]   30/100 — avg encrypt=0.003507s, avg infer=0.598297s, avg decrypt=0.001486s
+[2026-12-10T00:16:44-03:00]   40/100 — avg encrypt=0.003510s, avg infer=0.594092s, avg decrypt=0.001483s
+[2026-12-10T00:16:49-03:00]   50/100 — avg encrypt=0.003507s, avg infer=0.591171s, avg decrypt=0.001483s
+[2026-12-10T00:16:55-03:00]   60/100 — avg encrypt=0.003507s, avg infer=0.589432s, avg decrypt=0.001480s
+[2026-12-10T00:17:01-03:00]   70/100 — avg encrypt=0.003507s, avg infer=0.588078s, avg decrypt=0.001481s
+[2026-12-10T00:17:07-03:00]   80/100 — avg encrypt=0.003508s, avg infer=0.587113s, avg decrypt=0.001479s
+[2026-12-10T00:17:13-03:00]   90/100 — avg encrypt=0.003509s, avg infer=0.586626s, avg decrypt=0.001480s
+[2026-12-10T00:17:19-03:00]   100/100 — avg encrypt=0.003508s, avg infer=0.585977s, avg decrypt=0.001480s
+[2026-12-10T00:17:19-03:00] attack:0.5 core+segment+port/trees3_depth3/q5: mean inference=0.585977s on 100 records.
+[2026-12-10T00:17:19-03:00] Ablation complete. Read class_weight_runs/20261209_234326_754551/report.txt
