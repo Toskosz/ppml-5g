@@ -1,0 +1,127 @@
+CSE-CIC-IDS-2018 class-weight and decision-threshold ablation
+seed=0 sample_rows=2000000 grid=fast bits=[5]
+eligible = validation attack F1 >= 0.70 and validation benign FPR <= 0.050
+Infilteration is excluded per STATUS.md scope.
+Models are quantized Concrete ML forests scored with fhe='disable'. Same split, features,
+scaling, seed, and forest settings as screen_feature_sets.py. Only class_weight differs.
+argmax: attack iff p(attack) >= 0.5. threshold: attack iff p(attack) >= t, with t chosen
+on validation only (max validation F1 subject to the validation FPR target).
+Flows from the same capture day/session can sit on both sides of the row split, so these
+scores are optimistic. The comparison between weightings is what matters.
+
+== Best eligible model per weighting and operating point (selected on validation) ==
+[balanced | argmax] 0/48 models eligible
+    lowest FPR with F1>=gate : core+port (2,3,5)  thr=0.500  val F1=0.7382 FPR=0.1145  test F1=0.7403 P=0.6133 R=0.9336 FPR=0.1137
+    highest F1    : core+port (2,3,5)  thr=0.500  val F1=0.7382 FPR=0.1145  test F1=0.7403 P=0.6133 R=0.9336 FPR=0.1137
+[balanced | threshold] 0/28 models eligible
+    no model reaches validation F1 >= 0.70
+    highest F1    : core (2,2,5)  thr=0.822  val F1=0.6090 FPR=0.0410  test F1=0.6110 P=0.7178 R=0.5318 FPR=0.0404
+[none | argmax] 10/48 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[none | threshold] 10/44 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.968  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.968  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.968  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:0.5 | argmax] 8/48 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:0.5 | threshold] 10/44 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.968  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.968  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.968  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:0.25 | argmax] 4/48 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:0.25 | threshold] 8/44 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.903  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.903  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.903  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:1.25 | argmax] 10/48 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:1.25 | threshold] 10/44 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.968  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.968  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.968  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:1.5 | argmax] 10/48 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:1.5 | threshold] 10/44 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=1.000  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=1.000  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=1.000  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:1.75 | argmax] 8/48 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:1.75 | threshold] 8/42 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=1.000  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=1.000  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=1.000  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:2 | argmax] 8/48 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=0.500  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:2 | threshold] 8/40 models eligible
+    best eligible : core+segment+window+port (2,3,5)  thr=1.000  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    lowest FPR with F1>=gate : core+segment+window+port (2,3,5)  thr=1.000  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+    highest F1    : core+segment+window+port (2,3,5)  thr=1.000  val F1=0.7951 FPR=0.0015  test F1=0.7951 P=0.9886 R=0.6649 FPR=0.0015
+[attack:3 | argmax] 0/48 models eligible
+    lowest FPR with F1>=gate : core+window+port (2,3,5)  thr=0.500  val F1=0.7518 FPR=0.0524  test F1=0.7529 P=0.7410 R=0.7653 FPR=0.0517
+    highest F1    : core+port (2,3,5)  thr=0.500  val F1=0.7893 FPR=0.0669  test F1=0.7919 P=0.7211 R=0.8780 FPR=0.0656
+[attack:3 | threshold] 0/24 models eligible
+    no model reaches validation F1 >= 0.70
+    highest F1    : core+window (2,3,5)  thr=0.895  val F1=0.6866 FPR=0.0455  test F1=0.6887 P=0.7356 R=0.6475 FPR=0.0450
+
+== The paper's 4 passing circuits (core+port, core+segment+port x trees {2,3}, depth 3, 5 bits) ==
+test F1 / test benign FPR at each weighting (argmax | threshold)
+core+port trees=2 depth=3 q5
+    balanced       F1=0.7403 FPR=0.1137  |  thr=0.935 F1=0.3532 FPR=0.0142
+    none           F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:0.5     F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:0.25    F1=0.6409 FPR=0.0138  |  thr=0.516 F1=0.6409 FPR=0.0138
+    attack:1.25    F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:1.5     F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:1.75    F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:2       F1=0.7919 FPR=0.0656  |  thr=0.871 F1=0.3532 FPR=0.0142
+    attack:3       F1=0.7919 FPR=0.0656  |  thr=0.903 F1=0.3532 FPR=0.0142
+core+port trees=3 depth=3 q5
+    balanced       F1=0.7403 FPR=0.1137  |  thr=0.935 F1=0.3532 FPR=0.0142
+    none           F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:0.5     F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:0.25    F1=0.6409 FPR=0.0138  |  thr=0.516 F1=0.6409 FPR=0.0138
+    attack:1.25    F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:1.5     F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:1.75    F1=0.7012 FPR=0.0514  |  thr=1.000 F1=0.0692 FPR=0.0000
+    attack:2       F1=0.7919 FPR=0.0656  |  thr=0.871 F1=0.3532 FPR=0.0142
+    attack:3       F1=0.7919 FPR=0.0656  |  thr=0.903 F1=0.3532 FPR=0.0142
+core+segment+port trees=2 depth=3 q5
+    balanced       F1=0.7403 FPR=0.1137  |  thr=0.935 F1=0.3532 FPR=0.0142
+    none           F1=0.7374 FPR=0.0142  |  thr=0.774 F1=0.7374 FPR=0.0142
+    attack:0.5     F1=0.7374 FPR=0.0142  |  thr=0.613 F1=0.7374 FPR=0.0142
+    attack:0.25    F1=0.5697 FPR=0.0007  |  thr=0.452 F1=0.7374 FPR=0.0142
+    attack:1.25    F1=0.7374 FPR=0.0142  |  thr=0.806 F1=0.7374 FPR=0.0142
+    attack:1.5     F1=0.7374 FPR=0.0142  |  thr=0.839 F1=0.7374 FPR=0.0142
+    attack:1.75    F1=0.7374 FPR=0.0142  |  thr=0.839 F1=0.7374 FPR=0.0142
+    attack:2       F1=0.7374 FPR=0.0142  |  thr=0.871 F1=0.7374 FPR=0.0142
+    attack:3       F1=0.7919 FPR=0.0656  |  thr=0.903 F1=0.3532 FPR=0.0142
+core+segment+port trees=3 depth=3 q5
+    balanced       F1=0.7403 FPR=0.1137  |  thr=0.935 F1=0.3532 FPR=0.0142
+    none           F1=0.7374 FPR=0.0142  |  thr=0.774 F1=0.7374 FPR=0.0142
+    attack:0.5     F1=0.7374 FPR=0.0142  |  thr=0.613 F1=0.7374 FPR=0.0142
+    attack:0.25    F1=0.5697 FPR=0.0007  |  thr=0.452 F1=0.7374 FPR=0.0142
+    attack:1.25    F1=0.7374 FPR=0.0142  |  thr=0.806 F1=0.7374 FPR=0.0142
+    attack:1.5     F1=0.7374 FPR=0.0142  |  thr=0.839 F1=0.7374 FPR=0.0142
+    attack:1.75    F1=0.7374 FPR=0.0142  |  thr=0.839 F1=0.7374 FPR=0.0142
+    attack:2       F1=0.7374 FPR=0.0142  |  thr=0.871 F1=0.7374 FPR=0.0142
+    attack:3       F1=0.7919 FPR=0.0656  |  thr=0.903 F1=0.3532 FPR=0.0142
+
+== FHE simulation of the top eligible circuits per weighting ==
+none           core+segment+window+port (2,3,5) sim argmax F1=0.7234 FPR=0.0307 | sim thr=0.967742 F1=0.526173 FPR=0.000692 | mean inference=0.353818 gate(argmax)=PASS gate(thr)=FAIL
+
