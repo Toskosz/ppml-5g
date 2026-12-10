@@ -41,6 +41,55 @@ python compile_screen_fhe.py --set 5 --bits 8 --device cpu
 python time_plaintext_models.py
 ```
 
+### CIC-IDS-2017 max_features ablation (pending)
+
+`cicids2017-models/max_features_ablation.py` answers the reviewer question of
+why the paper fixes `max_features=1.0` (bagged trees) instead of per-split
+feature subsampling. It refits the quantized 5-bit forests with
+`max_features` in `{1.0, sqrt}` over forest seeds `0 1 2` and compares
+clear-mode (`fhe="disable"`) validation and test attack F1 / benign FPR. Same
+data, split, scaling, and `class_weight="balanced"` as `screen_feature_sets.py`;
+the circuit shape does not change, so no FHE compile is needed. Nothing here
+has been run yet. With 4 features, `sqrt` and `0.5` both give 2 per split.
+
+```bash
+cd cicids2017-models
+python max_features_ablation.py                       # 8 paper circuits x {1.0, sqrt} x 3 seeds (fast, clear mode)
+python max_features_ablation.py --grid feasible       # all feature sets x feasible shapes
+python max_features_ablation.py --resume max_features_runs/<timestamp> --report-only
+```
+
+Output: `max_features_runs/<timestamp>/` with `ablation.csv` and `report.txt`
+(per-shape mean +- std and mean F1 change versus `1.0`).
+
+### CIC-IDS-2017 class-weight and threshold ablation (pending)
+
+`cicids2017-models/class_weight_ablation.py` answers the reviewer question of
+whether `class_weight="balanced"` causes the 17.6%-18.1% benign FPR of the
+passing depth-3 circuits. Every screen and FHE run so far used `"balanced"`.
+The script refits the quantized forests with other weightings (`balanced`,
+`none`, `attack:<w>` = `{0: 1, 1: w}`), scores each at the deployed argmax rule
+and at a validation-chosen decision threshold (highest validation F1 with
+validation benign FPR <= 5%), and flags models with validation F1 >= 0.70 and
+FPR <= 5%. Same data, split, scaling, seed, and forest settings as
+`screen_feature_sets.py`. The circuit shape (trees, depth, bits) does not
+change. Nothing here has been run yet.
+
+```bash
+cd cicids2017-models
+python class_weight_ablation.py --grid passing            # 8 paper circuits x 6 weightings (fast, clear mode)
+python class_weight_ablation.py                           # 8 sets x 8 feasible shapes x 6 weightings, 5 bits
+python class_weight_ablation.py --fhe-top 1 --fhe-records 100 --device cpu   # also compile, simulate, and time the best eligible circuits
+python class_weight_ablation.py --resume class_weight_runs/<timestamp>        # continue a stopped run
+python class_weight_ablation.py --resume class_weight_runs/<timestamp> --report-only
+```
+
+Output: `class_weight_runs/<timestamp>/` with `ablation.csv`, `report.txt`,
+`ablation_table.tex`, and `fhe_candidates.csv` when `--fhe-top` is set. The
+FHE stage compiles each circuit (about 12 minutes each on CPU). Threshold rows
+use `predict_proba`; the real-FHE timing only measures the circuit, since the
+threshold is applied after decryption.
+
 `compile_screen_fhe.py` auto-discovers the latest completed
 `screen_runs/<timestamp>/report.txt` when `--source` is omitted and supports
 the same `--set 1..5` tiers and pass rule as `cicids2018-kdd-models/`:
