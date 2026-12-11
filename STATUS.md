@@ -41,26 +41,38 @@ python compile_screen_fhe.py --set 5 --bits 8 --device cpu
 python time_plaintext_models.py
 ```
 
-### CIC-IDS-2017 max_features ablation (pending)
+### Cross-dataset max_features ablation (pending)
 
-`cicids2017-models/max_features_ablation.py` answers the reviewer question of
-why the paper fixes `max_features=1.0` (bagged trees) instead of per-split
-feature subsampling. It refits the quantized 5-bit forests with
+`max_features_ablation.py` in each of the four model directories
+(`cicids2017-models/`, `cicids2018-kdd-models/`, `cicunswnb15-models/`, and
+`kdd99-models/`, sharing `max_features_ablation_common.py`) answers the reviewer
+question of why the paper fixes `max_features=1.0` (bagged trees) instead of
+per-split feature subsampling. Each script refits the quantized forests with
 `max_features` in `{1.0, sqrt}` over forest seeds `0 1 2` and compares
-clear-mode (`fhe="disable"`) validation and test attack F1 / benign FPR. Same
-data, split, scaling, and `class_weight="balanced"` as `screen_feature_sets.py`;
-the circuit shape does not change, so no FHE compile is needed. Nothing here
-has been run yet. With 4 features, `sqrt` and `0.5` both give 2 per split.
+clear-mode (`fhe="disable"`) validation and test attack F1 / benign FPR.
+Same data, split, scaling, and `class_weight="balanced"` as each directory's
+`screen_feature_sets.py`; the circuit shape does not change, so no FHE compile
+is needed. Nothing here has been run yet. With 4 features, `sqrt` and `0.5`
+both give 2 per split.
+
+Default `--grid passing` tests all 94 passing FHE circuits in the paper
+(`8` on CIC-IDS-2017, `4` on CSE-CIC-IDS-2018, `15` on CIC-UNSW-NB15, and
+`67` on NSL-KDD: `46` at 5-bit and `21` at 8-bit).
 
 ```bash
-cd cicids2017-models
-python max_features_ablation.py                       # 8 paper circuits x {1.0, sqrt} x 3 seeds (fast, clear mode)
-python max_features_ablation.py --grid feasible       # all feature sets x feasible shapes
+cd cicids2017-models && python max_features_ablation.py
+cd cicids2018-kdd-models && python max_features_ablation.py
+cd cicunswnb15-models && python max_features_ablation.py
+cd kdd99-models && python max_features_ablation.py
+
+# Optional flags in any model directory:
+python max_features_ablation.py --grid feasible       # all feature sets x feasible shapes (5-bit default)
 python max_features_ablation.py --resume max_features_runs/<timestamp> --report-only
 ```
 
-Output: `max_features_runs/<timestamp>/` with `ablation.csv` and `report.txt`
-(per-shape mean +- std and mean F1 change versus `1.0`).
+Output: `max_features_runs/<timestamp>/` inside each model directory with
+`ablation.csv` and `report.txt` (per-shape mean +- std and mean F1 change
+versus `1.0`).
 
 ### CIC-IDS-2017 class-weight and threshold ablation (pending)
 
